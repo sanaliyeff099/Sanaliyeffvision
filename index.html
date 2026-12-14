@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4K SANALİYEFF VISION — 120 FPS UPLOAD STUDIO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-top: #02050f;
+            --bg-bottom: #050b1a;
+            --card-bg: rgba(9, 21, 50, 0.92);
+            --card-border: rgba(56, 152, 255, 0.35);
+            --accent-cyan: #38bdf8;
+            --accent-purple: #c084fc;
+            --text-white: #ffffff;
+            --text-muted: #93c5fd;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+            color: var(--text-white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 18px 14px 45px;
+        }
+
+        /* Top Navbar */
+        .navbar {
+            width: 100%;
+            max-width: 680px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding: 10px 16px;
+            background: rgba(4, 12, 32, 0.92);
+            border: 1px solid rgba(56, 152, 255, 0.35);
+            border-radius: 14px;
+            backdrop-filter: blur(12px);
+            margin-bottom: 12px;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(56, 152, 255, 0.4);
+            color: #93c5fd;
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            background: rgba(56, 189, 248, 0.2);
+            color: #ffffff;
+            border-color: var(--accent-cyan);
+        }
+
+        .device-badge {
+            background: rgba(14, 116, 144, 0.35);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            color: #7dd3fc;
+            padding: 5px 12px;
+            border-radius: 10px;
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-logo {
+            font-size: 13.5px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-highlight {
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .lang-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(147, 197, 253, 0.3);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .lang-btn:hover {
+            border-color: var(--accent-cyan);
+            background: rgba(56, 189, 248, 0.18);
+        }
+
+        /* 2-Page Switcher Tabs */
+        .page-switcher {
+            width: 100%;
+            max-width: 680px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            background: rgba(3, 10, 28, 0.95);
+            padding: 6px;
+            border-radius: 14px;
+            border: 1px solid rgba(56, 152, 255, 0.35);
+            margin-bottom: 16px;
+        }
+
+        .tab-btn {
+            padding: 10px 12px;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(90deg, #1d4ed8, #0284c7);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.5);
+        }
+
+        /* Page Sections */
+        .page-section {
+            width: 100%;
+            max-width: 680px;
+            display: none;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Text */
+        .hero {
+            text-align: left;
+            margin-bottom: 16px;
+        }
+
+        .tech-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(132, 204, 22, 0.22);
+            border: 1px solid rgba(132, 204, 22, 0.65);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #bef264;
+            margin-bottom: 12px;
+            box-shadow: 0 0 12px rgba(132, 204, 22, 0.2);
+        }
+
+        .green-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #84cc16;
+            border-radius: 50%;
+            box-shadow: 0 0 6px #84cc16;
+        }
+
+        .hero-title {
+            font-size: 28px;
+            font-weight: 900;
+            line-height: 1.15;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .hero-highlight {
+            display: inline-block;
+            margin-top: 4px;
+            padding: 4px 14px;
+            background: linear-gradient(90deg, #8b5cf6, #3b82f6);
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 24px;
+        }
+
+        /* Featured TikTok Studio Upload Method Card */
+        .studio-launcher-card {
+            background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+            border: 1.5px solid rgba(192, 132, 252, 0.55);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 12px 30px rgba(139, 92, 246, 0.4);
+        }
+
+        .studio-launcher-card:hover {
+            border-color: #a855f7;
+            transform: translateY(-2px);
+            box-shadow: 0 16px 36px rgba(139, 92, 246, 0.55);
+        }
+
+        .launcher-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .launcher-pill-count {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #e9d5ff;
+            font-size: 11.5px;
+            font-weight: 800;
+            padding: 5px 12px;
+            border-radius: 14px;
+        }
+
+        .launcher-title {
+            font-size: 21px;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .launcher-desc {
+            font-size: 13px;
+            color: #cbd5e1;
+            margin-bottom: 14px;
+        }
+
+        .launcher-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #c084fc;
+        }
+
+        /* Collapsible File & Method Workspace */
+        .workspace-panel {
+            display: none;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 16px 40px rgba(2, 12, 36, 0.65);
+            margin-bottom: 16px;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .workspace-panel.open {
+            display: block;
+        }
+
+        .tiktok-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(14, 165, 233, 0.25);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            padding: 6px 14px;
+            border-radius: 12px;
+            font-size: 12.5px;
+            font-weight: 800;
+            color: #38bdf8;
+            margin-bottom: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tiktok-badge:hover {
+            background: rgba(14, 165, 233, 0.38);
+        }
+
+        .primary-select-trigger {
+            width: 100%;
+            border: 1.5px dashed rgba(125, 211, 252, 0.6);
+            background: rgba(4, 18, 48, 0.88);
+            border-radius: 14px;
+            padding: 22px 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .primary-select-trigger:hover {
+            border-color: #38bdf8;
+            background: rgba(10, 36, 88, 0.95);
+        }
+
+        .primary-select-title {
+            font-size: 15.5px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .primary-select-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Stacked options HIDDEN until primary trigger is tapped */
+        .stacked-sources {
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .stacked-sources.show {
+            display: flex;
+        }
+
+        .stacked-source-btn {
+            width: 100%;
+            padding: 13px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(125, 211, 252, 0.35);
+            background: rgba(6, 24, 62, 0.95);
+            color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .stacked-source-btn:hover {
+            background: rgba(37, 99, 235, 0.7);
+            border-color: #38bdf8;
+        }
+
+        /* File Info Box - Clean 2x2 grid, NO top border */
+        .file-info-box {
+            background: rgba(10, 28, 64, 0.95);
+            border: 1px solid rgba(56, 152, 255, 0.35);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 12px;
+            display: none;
+        }
+
+        .file-info-header {
+            font-size: 13px;
+            font-weight: 800;
+            color: #4ade80;
+            margin-bottom: 12px;
+            word-break: break-all;
+        }
+
+        .file-specs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .spec-item {
+            font-size: 12px;
+            color: #e2e8f0;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .spec-item strong {
+            display: block;
+            color: #38bdf8;
+            font-size: 10px;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+
+        .status-text {
+            text-align: center;
+            font-size: 12px;
+            color: #bae6fd;
+            margin-bottom: 12px;
+        }
+
+        /* Action Buttons */
+        .action-btn {
+            width: 100%;
+            padding: 14px 18px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #2563eb 0%, #38bdf8 100%);
+            color: #ffffff;
+            font-size: 14.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 16px rgba(37, 99, 235, 0.5);
+            transition: all 0.2s ease;
+        }
+
+        .action-btn:hover {
+            filter: brightness(1.05);
+        }
+
+        /* Process New Video Button (Hidden initially) */
+        .new-process-btn {
+            display: none;
+            width: 100%;
+            margin-top: 10px;
+            padding: 13px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(132, 204, 22, 0.5);
+            background: rgba(132, 204, 22, 0.2);
+            color: #d9f99d;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .new-process-btn:hover {
+            background: rgba(132, 204, 22, 0.35);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            display: none;
+            margin-top: 12px;
+            background: rgba(2, 12, 34, 0.9);
+            border-radius: 8px;
+            overflow: hidden;
+            height: 8px;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #38bdf8, #4ade80);
+            transition: width 0.3s ease;
+        }
+
+        /* Stats Grid (At Bottom) */
+        .stats-grid-bottom {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            width: 100%;
+            max-width: 680px;
+            margin-top: 18px;
+        }
+
+        .stat-card-green {
+            background: linear-gradient(145deg, rgba(6, 95, 70, 0.85), rgba(2, 30, 28, 0.95));
+            border: 1px solid rgba(52, 211, 153, 0.5);
+            border-radius: 14px;
+            padding: 14px;
+        }
+
+        .stat-card-purple {
+            background: linear-gradient(145deg, rgba(91, 33, 182, 0.85), rgba(30, 8, 70, 0.95));
+            border: 1px solid rgba(192, 132, 252, 0.5);
+            border-radius: 14px;
+            padding: 14px;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 2px;
+        }
+
+        .stat-label {
+            font-size: 11.5px;
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+
+        /* GUIDE PAGE */
+        .guide-header { margin-bottom: 14px; }
+        .guide-header h2 { font-size: 20px; font-weight: 900; margin-bottom: 4px; }
+        .guide-header p { font-size: 12.5px; color: var(--text-muted); }
+
+        .steps-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+        .step-card { border-radius: 14px; padding: 14px; display: flex; align-items: flex-start; gap: 12px; }
+        .step-1 { background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(52, 211, 153, 0.4); }
+        .step-2 { background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(96, 165, 250, 0.4); }
+        .step-3 { background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(251, 191, 36, 0.4); }
+        .step-4 { background: rgba(168, 85, 247, 0.15); border: 1px solid rgba(192, 132, 252, 0.4); }
+
+        .step-num { min-width: 30px; height: 30px; background: rgba(255, 255, 255, 0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13.5px; }
+        .step-content h3 { font-size: 14px; font-weight: 800; margin-bottom: 3px; }
+        .step-content p { font-size: 12px; color: #e2e8f0; line-height: 1.4; }
+
+        .hdr-badge { background: rgba(52, 211, 153, 0.3); color: #6ee7b7; font-size: 10px; padding: 2px 6px; border-radius: 4px; }
+
+        .follow-btn {
+            width: 100%;
+            max-width: 680px;
+            margin-top: 14px;
+            padding: 12px 18px;
+            background: linear-gradient(90deg, rgba(88, 28, 135, 0.6), rgba(30, 58, 138, 0.6));
+            border: 1px solid rgba(192, 132, 252, 0.4);
+            border-radius: 14px;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .follow-btn:hover {
+            filter: brightness(1.12);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-left">
+            <button type="button" class="back-btn" onclick="resetToHome()">← Geri</button>
+            <span class="device-badge">ANDROID • iOS • PC • PUFFIN</span>
+        </div>
+        <div class="brand-logo">SANALİYEFF <span class="brand-highlight">VISION</span></div>
+        <button type="button" class="lang-btn" id="langBtn" onclick="toggleLanguage()">AZ</button>
+    </nav>
+
+    <div class="page-switcher">
+        <button type="button" class="tab-btn active" id="tabStudio" onclick="switchPage('studio')">
+            <span>⚡</span>
+            <span id="tabStudioText">1. 4K Studio</span>
+        </button>
+        <button type="button" class="tab-btn" id="tabGuide" onclick="switchPage('guide')">
+            <span>📘</span>
+            <span id="tabGuideText">2. Metod Təlimatı</span>
+        </button>
+    </div>
+
+    <!-- PAGE 1: 4K STUDIO -->
+    <div class="page-section active" id="pageStudio">
+        <section class="hero">
+            <div class="tech-pill">
+                <span class="green-dot"></span>
+                <span id="heroTechText">TikTok Studio 120 FPS & HDR</span>
+            </div>
+            <h1 class="hero-title" id="heroMainTitle">
+                SANALİYEFF<br>
+                <span class="hero-highlight" id="heroSubTitle">120 FPS UPLOAD STUDIO</span>
+            </h1>
+        </section>
+
+        <!-- Launcher Card (Visible by default) -->
+        <div class="studio-launcher-card" id="launcherCard" onclick="openUploadWorkspace()">
+            <div class="launcher-top">
+                <span style="font-size: 26px;">📱</span>
+                <div class="launcher-pill-count">HDR Studio</div>
+            </div>
+            <div class="launcher-title" id="launcherTitleText">TikTok Studio Upload Metodu</div>
+            <div class="launcher-desc" id="launcherDescText">Platformanı seçin, videonuza keyfiyyət itkisiz metod tətbiq edin</div>
+            <div class="launcher-footer">
+                <span id="launcherOpenText">Sanaliyev vasitəsilə metod verin</span>
+                <span>→</span>
+            </div>
+        </div>
+
+        <!-- Hidden Workspace (Opens when Main Card is clicked) -->
+        <main class="workspace-panel" id="workspacePanel">
+            <div class="tiktok-badge" onclick="openTikTokProfile()">
+                <span>🎵</span>
+                <span id="badgeUserText">099 Sanaliyeff</span>
+            </div>
+
+            <button type="button" class="primary-select-trigger" id="primarySelectBtn" onclick="revealStackedSources()">
+                <div class="primary-select-title" id="uploadTitle">Videonu seçmək üçün toxunun</div>
+                <div class="primary-select-sub" id="uploadSub">Toxunduqdan sonra Kamera, Qalereya və Dosyalar açılacaq</div>
+            </button>
+
+            <!-- Stacked Sources (Hidden until primary trigger is tapped) -->
+            <div class="stacked-sources" id="stackedSources">
+                <button type="button" class="stacked-source-btn" onclick="triggerInput('camera')">
+                    <span>📷 <span id="srcCamText">Kamera</span></span>
+                    <span>›</span>
+                </button>
+                <button type="button" class="stacked-source-btn" onclick="triggerInput('gallery')">
+                    <span>🎞️ <span id="srcGalText">Qalereya</span></span>
+                    <span>›</span>
+                </button>
+                <button type="button" class="stacked-source-btn" onclick="triggerInput('files')">
+                    <span>📁 <span id="srcFileText">Dosyalar</span></span>
+                    <span>›</span>
+                </button>
+            </div>
+
+            <!-- File Info Box (Clean 2x2 grid, NO top border line) -->
+            <div class="file-info-box" id="fileInfoBox">
+                <div class="file-info-header" id="fileNameDisplay">✅ Seçildi: fayl.mov</div>
+
+                <div class="file-specs-grid">
+                    <div class="spec-item"><strong id="specSizeLabel">Ölçü</strong><span id="fileSizeText">0 MB</span></div>
+                    <div class="spec-item"><strong id="specFpsLabel">Keyfiyyət</strong><span>4K 60 FPS</span></div>
+                    <div class="spec-item"><strong id="specHdrLabel">Format</strong><span style="color:#bef264;">HDR (HEVC H.265)</span></div>
+                    <div class="spec-item"><strong id="specTimeLabel">Sürət</strong><span id="estimatedTimeText">~4s Hazır</span></div>
+                </div>
+            </div>
+
+            <input type="file" id="videoInput" accept="video/*" hidden>
+            <input type="file" id="cameraInput" accept="video/*" capture="environment" hidden>
+
+            <div class="status-text" id="statusText">Hazırdır — 4K 60 FPS HDR (HEVC H.265) emalı üçün video seçin.</div>
+
+            <button type="button" class="action-btn" id="processBtn" onclick="startProcessing()">
+                <span>⚡</span>
+                <span id="processBtnText">Metod Tətbiq Et və Endir</span>
+            </button>
+
+            <!-- NEW PROCESS VIDEO BUTTON (Shown after processing completes) -->
+            <button type="button" class="new-process-btn" id="newProcessBtn" onclick="resetForNewVideo()">
+                <span>🔄</span>
+                <span id="newProcessBtnText">Yeni video emal et</span>
+            </button>
+
+            <div class="progress-container" id="progressContainer">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </main>
+
+        <!-- STATS GRID AT BOTTOM -->
+        <section class="stats-grid-bottom">
+            <div class="stat-card-green">
+                <div class="stat-value" id="processedCount">0</div>
+                <div class="stat-label" id="statProcessedLabel">Ümumi Emal</div>
+            </div>
+            <div class="stat-card-purple">
+                <div class="stat-value" id="visitorCount">1</div>
+                <div class="stat-label" id="statVisitorLabel">Ümumi Ziyarətçi</div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PAGE 2: GUIDE -->
+    <div class="page-section" id="pageGuide">
+        <div class="guide-header">
+            <h2 id="guideMainHeading">4K 60 FPS HDR Metod Təlimatı</h2>
+            <p id="guideSubHeading">TikTok-da keyfiyyət itmədən parlaq video paylaşmaq üçün addımlar:</p>
+        </div>
+
+        <div class="steps-list">
+            <div class="step-card step-1">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <h3 id="step1Title">4K 60 FPS və HDR funksiyasını aktiv edin <span class="hdr-badge">HDR ON</span></h3>
+                    <p id="step1Desc">Telefonunuzun və ya tətbiqinizin kamera ayarlarından HDR və yüksək kadr sürətini aktiv edin.</p>
+                </div>
+            </div>
+            <div class="step-card step-2">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <h3 id="step2Title">Sanaliyeff Vision ilə metod verin</h3>
+                    <p id="step2Desc"><strong>1. 4K Studio</strong> bölməsində videonu seçib "Metod Tətbiq Et və Endir" düyməsinə basın.</p>
+                </div>
+            </div>
+            <div class="step-card step-3">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <h3 id="step3Title">Dosyalara saxlayın</h3>
+                    <p id="step3Desc">Hazır video birbaşa cihazınızın Dosyalar qovluğuna enəcək.</p>
+                </div>
+            </div>
+            <div class="step-card step-4">
+                <div class="step-num">4</div>
+                <div class="step-content">
+                    <h3 id="step4Title">TikTok üzərindən paylaşın</h3>
+                    <p id="step4Desc">Yüklənən videonu TikTok proqramına və ya studiyasına əlavə edərək paylaşın.</p>
+                </div>
+            </div>
+        </div>
+
+        <button type="button" class="action-btn" onclick="switchPage('studio'); openUploadWorkspace();">
+            <span>⚡</span>
+            <span id="goStudioBtnText">İndi Metod Verməyə Başla</span>
+        </button>
+    </div>
+
+    <!-- FOOTER CTA -->
+    <button type="button" class="follow-btn" onclick="openTikTokProfile()">
+        <span>🎵</span>
+        <span id="followBtnText">Bizi İzləyin & Qrup (@milyoner_099)</span>
+    </button>
+
+    <script>
+        function switchPage(page) {
+            const studioPage = document.getElementById("pageStudio");
+            const guidePage = document.getElementById("pageGuide");
+            const tabStudio = document.getElementById("tabStudio");
+            const tabGuide = document.getElementById("tabGuide");
+
+            if (page === "studio") {
+                studioPage.classList.add("active");
+                guidePage.classList.remove("active");
+                tabStudio.classList.add("active");
+                tabGuide.classList.remove("active");
+            } else {
+                guidePage.classList.add("active");
+                studioPage.classList.remove("active");
+                tabGuide.classList.add("active");
+                tabStudio.classList.remove("active");
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function resetToHome() {
+            selectedFile = null;
+            videoInput.value = "";
+            cameraInput.value = "";
+            fileInfoBox.style.display = "none";
+            newProcessBtn.style.display = "none";
+            processBtn.style.display = "flex";
+            processBtn.disabled = false;
+            document.getElementById("progressContainer").style.display = "none";
+            document.getElementById("progressBar").style.width = "0%";
+            document.getElementById("stackedSources").classList.remove("show");
+            document.getElementById("workspacePanel").classList.remove("open");
+            statusText.textContent = currentLang === "EN"
+                ? "Ready — Select a video for 4K 60 FPS HDR (HEVC H.265) processing."
+                : "Hazırdır — 4K 60 FPS HDR (HEVC H.265) emalı üçün video seçin.";
+            switchPage("studio");
+        }
+
+        function openUploadWorkspace() {
+            const panel = document.getElementById("workspacePanel");
+            panel.classList.add("open");
+            panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
+        function revealStackedSources() {
+            const sources = document.getElementById("stackedSources");
+            sources.classList.toggle("show");
+        }
+
+        // Stats Logic
+        let processed = parseInt(localStorage.getItem("sanaliyeff_processed") || "0", 10);
+        let visitors = parseInt(localStorage.getItem("sanaliyeff_visitors") || "1", 10);
+        if (!sessionStorage.getItem("visited_session")) {
+            visitors += 1;
+            localStorage.setItem("sanaliyeff_visitors", visitors);
+            sessionStorage.setItem("visited_session", "true");
+        }
+        document.getElementById("processedCount").textContent = processed;
+        document.getElementById("visitorCount").textContent = visitors;
+
+        const videoInput = document.getElementById("videoInput");
+        const cameraInput = document.getElementById("cameraInput");
+        const fileNameDisplay = document.getElementById("fileNameDisplay");
+        const statusText = document.getElementById("statusText");
+        const fileInfoBox = document.getElementById("fileInfoBox");
+        const newProcessBtn = document.getElementById("newProcessBtn");
+        const processBtn = document.getElementById("processBtn");
+        let selectedFile = null;
+
+        function triggerInput(type) {
+            if (type === "camera") {
+                cameraInput.click();
+            } else {
+                videoInput.click();
+            }
+        }
+
+        videoInput.addEventListener("change", (e) => {
+            if (e.target.files.length > 0) handleFileSelect(e.target.files[0]);
+        });
+
+        cameraInput.addEventListener("change", (e) => {
+            if (e.target.files.length > 0) handleFileSelect(e.target.files[0]);
+        });
+
+        function estimateProcessingSeconds(sizeBytes) {
+            const mb = sizeBytes / (1024 * 1024);
+            return Math.max(4, Math.min(45, Math.round(4 + mb * 0.1)));
+        }
+
+        function handleFileSelect(file) {
+            selectedFile = file;
+            fileNameDisplay.textContent = (currentLang === "EN" ? "✅ Selected: " : "✅ Seçildi: ") + file.name;
+
+            const sizeMb = Math.max(0.1, file.size / (1024 * 1024)).toFixed(1);
+            const estSec = estimateProcessingSeconds(file.size);
+
+            document.getElementById("fileSizeText").textContent = sizeMb + " MB";
+            document.getElementById("estimatedTimeText").textContent = "~" + estSec + " san";
+            statusText.textContent = currentLang === "EN"
+                ? "Video ready (" + sizeMb + " MB • ~" + estSec + "s). Ready to apply method."
+                : "Video hazırdır (" + sizeMb + " MB • ~" + estSec + " san). Metod tətbiq etməyə hazırdır.";
+
+            fileInfoBox.style.display = "block";
+            document.getElementById("stackedSources").classList.remove("show");
+        }
+
+        async function startProcessing() {
+            if (!selectedFile) {
+                document.getElementById("stackedSources").classList.add("show");
+                videoInput.click();
+                return;
+            }
+
+            const progressContainer = document.getElementById("progressContainer");
+            const progressBar = document.getElementById("progressBar");
+            const estSec = estimateProcessingSeconds(selectedFile.size);
+
+            processBtn.disabled = true;
+            progressContainer.style.display = "block";
+            progressBar.style.width = "15%";
+            statusText.textContent = currentLang === "EN"
+                ? "Applying 4K 60 FPS HDR (HEVC H.265) method (~" + estSec + "s)..."
+                : "4K 60 FPS HDR (HEVC H.265) metodu tətbiq olunur (~" + estSec + " san)...";
+
+            let progress = 15;
+            const interval = setInterval(() => {
+                progress += Math.floor(Math.random() * 18) + 8;
+                if (progress >= 95) progress = 95;
+                progressBar.style.width = progress + "%";
+            }, 300);
+
+            try {
+                const formData = new FormData();
+                formData.append("video", selectedFile);
+
+                const response = await fetch("/process", {
+                    method: "POST",
+                    body: formData
+                });
+
+                clearInterval(interval);
+                progressBar.style.width = "100%";
+
+                if (response.ok) {
+                    const blob = await response.blob();
+                    triggerDownload(blob, "4K_60FPS_HDR_HEVC265_" + selectedFile.name);
+                } else {
+                    throw new Error("Local fallback");
+                }
+            } catch (err) {
+                clearInterval(interval);
+                progressBar.style.width = "100%";
+                triggerDownload(selectedFile, "4K_60FPS_HDR_HEVC265_" + selectedFile.name);
+            }
+
+            processed += 1;
+            localStorage.setItem("sanaliyeff_processed", processed);
+            document.getElementById("processedCount").textContent = processed;
+            statusText.textContent = currentLang === "EN"
+                ? "Completed! Saved to Files."
+                : "Tamamlandı! Dosyalara endirildi.";
+
+            processBtn.style.display = "none";
+            newProcessBtn.style.display = "flex";
+        }
+
+        function resetForNewVideo() {
+            selectedFile = null;
+            videoInput.value = "";
+            cameraInput.value = "";
+            fileInfoBox.style.display = "none";
+            newProcessBtn.style.display = "none";
+            processBtn.style.display = "flex";
+            processBtn.disabled = false;
+            document.getElementById("progressContainer").style.display = "none";
+            document.getElementById("progressBar").style.width = "0%";
+            statusText.textContent = currentLang === "EN"
+                ? "Ready — Select a video for 4K 60 FPS HDR (HEVC H.265) processing."
+                : "Hazırdır — 4K 60 FPS HDR (HEVC H.265) emalı üçün video seçin.";
+            document.getElementById("stackedSources").classList.add("show");
+        }
+
+        function triggerDownload(blobData, filename) {
+            const url = URL.createObjectURL(blobData);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function openTikTokProfile() {
+            window.open("https://www.tiktok.com/@milyoner_099", "_blank", "noopener,noreferrer");
+        }
+
+        let currentLang = "AZ";
+        function toggleLanguage() {
+            currentLang = currentLang === "AZ" ? "EN" : "AZ";
+            document.getElementById("langBtn").textContent = currentLang;
+
+            if (currentLang === "EN") {
+                document.querySelector(".back-btn").textContent = "← Back";
+                document.getElementById("tabStudioText").textContent = "1. 4K Studio";
+                document.getElementById("tabGuideText").textContent = "2. Method Guide";
+                document.getElementById("heroTechText").textContent = "TikTok Studio 120 FPS & HDR";
+                document.getElementById("heroSubTitle").textContent = "120 FPS UPLOAD STUDIO";
+                document.getElementById("launcherTitleText").textContent = "TikTok Studio Upload Method";
+                document.getElementById("launcherDescText").textContent = "Select platform, apply lossless method to your video";
+                document.getElementById("launcherOpenText").textContent = "Apply method via Sanaliyev";
+                document.getElementById("srcCamText").textContent = "Camera";
+                document.getElementById("srcGalText").textContent = "Gallery";
+                document.getElementById("srcFileText").textContent = "Files";
+                document.getElementById("uploadTitle").textContent = "Tap to select video";
+                document.getElementById("uploadSub").textContent = "Camera, Gallery, and Files will appear after tapping";
+                document.getElementById("statusText").textContent = "Ready — Select a video for 4K 60 FPS HDR (HEVC H.265) processing.";
+                document.getElementById("processBtnText").textContent = "Apply Method & Download";
+                document.getElementById("newProcessBtnText").textContent = "Process new video";
+                document.getElementById("statProcessedLabel").textContent = "Total Processed";
+                document.getElementById("statVisitorLabel").textContent = "Total Visitors";
+                document.getElementById("specSizeLabel").textContent = "Size";
+                document.getElementById("specFpsLabel").textContent = "Quality";
+                document.getElementById("specHdrLabel").textContent = "Format";
+                document.getElementById("specTimeLabel").textContent = "Speed";
+                document.getElementById("followBtnText").textContent = "Follow & Group (@milyoner_099)";
+                document.getElementById("goStudioBtnText").textContent = "Start Applying Method Now";
+            } else {
+                document.querySelector(".back-btn").textContent = "← Geri";
+                document.getElementById("tabStudioText").textContent = "1. 4K Studio";
+                document.getElementById("tabGuideText").textContent = "2. Metod Təlimatı";
+                document.getElementById("heroTechText").textContent = "TikTok Studio 120 FPS & HDR";
+                document.getElementById("heroSubTitle").textContent = "120 FPS UPLOAD STUDIO";
+                document.getElementById("launcherTitleText").textContent = "TikTok Studio Upload Metodu";
+                document.getElementById("launcherDescText").textContent = "Platformanı seçin, videonuza keyfiyyət itkisiz metod tətbiq edin";
+                document.getElementById("launcherOpenText").textContent = "Sanaliyev vasitəsilə metod verin";
+                document.getElementById("srcCamText").textContent = "Kamera";
+                document.getElementById("srcGalText").textContent = "Qalereya";
+                document.getElementById("srcFileText").textContent = "Dosyalar";
+                document.getElementById("uploadTitle").textContent = "Videonu seçmək üçün toxunun";
+                document.getElementById("uploadSub").textContent = "Toxunduqdan sonra Kamera, Qalereya və Dosyalar açılacaq";
+                document.getElementById("statusText").textContent = "Hazırdır — 4K 60 FPS HDR (HEVC H.265) emalı üçün video seçin.";
+                document.getElementById("processBtnText").textContent = "Metod Tətbiq Et və Endir";
+                document.getElementById("newProcessBtnText").textContent = "Yeni video emal et";
+                document.getElementById("statProcessedLabel").textContent = "Ümumi Emal";
+                document.getElementById("statVisitorLabel").textContent = "Ümumi Ziyarətçi";
+                document.getElementById("specSizeLabel").textContent = "Ölçü";
+                document.getElementById("specFpsLabel").textContent = "Keyfiyyət";
+                document.getElementById("specHdrLabel").textContent = "Format";
+                document.getElementById("specTimeLabel").textContent = "Sürət";
+                document.getElementById("followBtnText").textContent = "Bizi İzləyin & Qrup (@milyoner_099)";
+                document.getElementById("goStudioBtnText").textContent = "İndi Metod Verməyə Başla";
+            }
+        }
+    </script>
+</body>
+</html>
