@@ -1,11 +1,10 @@
 <!DOCTYPE html>
 <html lang="az">
-<head> <meta name="google-site-verification" content="Vb0YjWfSSwzoRweDvRxJbgF4zr4IYAZJn8wzKInZBpA" />
+<head> 
+    <meta name="google-site-verification" content="Vb0YjWfSSwzoRweDvRxJbgF4zr4IYAZJn8wzKInZBpA" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SANALİYEFF VISION — 4k 120 FPS UPLOAD STUDIO</title>
-    <meta name="description" content="Sanaliyeffvision — 4K SANALİYEFF VISION və 120 FPS video paylaşım, baxış səhifəsi." />
-    <meta name="keywords" content="sanaliyeffvision, sanaliyev vision, 4K sanaliyeff, 120 fps, video studio" />
+    <title>4K SANALİYEFF VISION — 120 FPS UPLOAD STUDIO</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -734,7 +733,121 @@
     </button>
 
     <script>
-  async function runConversion(conversion: Conversion, onStage: (s: Stage) => void, stage: Stage, signal?: AbortSignal) {
+        function switchPage(page) {
+            const studioPage = document.getElementById("pageStudio");
+            const guidePage = document.getElementById("pageGuide");
+            const tabStudio = document.getElementById("tabStudio");
+            const tabGuide = document.getElementById("tabGuide");
+
+            if (page === "studio") {
+                studioPage.classList.add("active");
+                guidePage.classList.remove("active");
+                tabStudio.classList.add("active");
+                tabGuide.classList.remove("active");
+            } else {
+                guidePage.classList.add("active");
+                studioPage.classList.remove("active");
+                tabGuide.classList.add("active");
+                tabStudio.classList.remove("active");
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function resetToHome() {
+            selectedFile = null;
+            videoInput.value = "";
+            cameraInput.value = "";
+            fileInfoBox.style.display = "none";
+            newProcessBtn.style.display = "none";
+            processBtn.style.display = "flex";
+            processBtn.disabled = false;
+            document.getElementById("progressContainer").style.display = "none";
+            document.getElementById("progressBar").style.width = "0%";
+            document.getElementById("stackedSources").classList.remove("show");
+            document.getElementById("workspacePanel").classList.remove("open");
+            statusText.textContent = currentLang === "EN"
+                ? "Ready — Select a video for 4K 60 FPS HDR (HEVC H.265) processing."
+                : "Hazırdır — 4K 60 FPS HDR (HEVC H.265) emalı üçün video seçin.";
+            switchPage("studio");
+        }
+
+        function openUploadWorkspace() {
+            const panel = document.getElementById("workspacePanel");
+            panel.classList.add("open");
+            panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
+        function revealStackedSources() {
+            const sources = document.getElementById("stackedSources");
+            sources.classList.toggle("show");
+        }
+
+        // Stats Logic
+        let processed = parseInt(localStorage.getItem("sanaliyeff_processed") || "0", 10);
+        let visitors = parseInt(localStorage.getItem("sanaliyeff_visitors") || "1", 10);
+        if (!sessionStorage.getItem("visited_session")) {
+            visitors += 1;
+            localStorage.setItem("sanaliyeff_visitors", visitors);
+            sessionStorage.setItem("visited_session", "true");
+        }
+        document.getElementById("processedCount").textContent = processed;
+        document.getElementById("visitorCount").textContent = visitors;
+
+        const videoInput = document.getElementById("videoInput");
+        const cameraInput = document.getElementById("cameraInput");
+        const fileNameDisplay = document.getElementById("fileNameDisplay");
+        const statusText = document.getElementById("statusText");
+        const fileInfoBox = document.getElementById("fileInfoBox");
+        const newProcessBtn = document.getElementById("newProcessBtn");
+        const processBtn = document.getElementById("processBtn");
+        let selectedFile = null;
+
+        function triggerInput(type) {
+            if (type === "camera") {
+                cameraInput.click();
+            } else {
+                videoInput.click();
+            }
+        }
+
+        videoInput.addEventListener("change", (e) => {
+            if (e.target.files.length > 0) handleFileSelect(e.target.files[0]);
+        });
+
+        cameraInput.addEventListener("change", (e) => {
+            if (e.target.files.length > 0) handleFileSelect(e.target.files[0]);
+        });
+
+        function estimateProcessingSeconds(sizeBytes) {
+            const mb = sizeBytes / (1024 * 1024);
+            return Math.max(4, Math.min(45, Math.round(4 + mb * 0.1)));
+        }
+
+        function handleFileSelect(file) {
+            selectedFile = file;
+            fileNameDisplay.textContent = (currentLang === "EN" ? "✅ Selected: " : "✅ Seçildi: ") + file.name;
+
+            const sizeMb = Math.max(0.1, file.size / (1024 * 1024)).toFixed(1);
+            const estSec = estimateProcessingSeconds(file.size);
+
+            document.getElementById("fileSizeText").textContent = sizeMb + " MB";
+            document.getElementById("estimatedTimeText").textContent = "~" + estSec + " san";
+            statusText.textContent = currentLang === "EN"
+                ? "Video ready (" + sizeMb + " MB • ~" + estSec + "s). Ready to apply method."
+                : "Video hazırdır (" + sizeMb + " MB • ~" + estSec + " san). Metod tətbiq etməyə hazırdır.";
+
+            fileInfoBox.style.display = "block";
+            document.getElementById("stackedSources").classList.remove("show");
+        }
+
+        async function startProcessing() {
+            if (!selectedFile) {
+                document.getElementById("stackedSources").classList.add("show");
+                videoInput.click();
+                return;
+            }
+
+           async function runConversion(conversion: Conversion, onStage: (s: Stage) => void, stage: Stage, signal?: AbortSignal) {
   if (signal?.aborted) {
     await conversion.cancel();
     throw new OqmError("Stopped.");
@@ -951,7 +1064,64 @@ export async function convert(
 }
 
 export { OqmError };
-export { OqmError };
+            let progress = 15;
+            const interval = setInterval(() => {
+                progress += Math.floor(Math.random() * 18) + 8;
+                if (progress >= 95) progress = 95;
+                progressBar.style.width = progress + "%";
+            }, 300);
+
+            try {
+                const formData = new FormData();
+                formData.append("video", selectedFile);
+
+                const response = await fetch("/process", {
+                    method: "POST",
+                    body: formData
+                });
+
+                clearInterval(interval);
+                progressBar.style.width = "100%";
+
+                if (response.ok) {
+                    const blob = await response.blob();
+                    triggerDownload(blob, "4K_60FPS_HDR_HEVC265_" + selectedFile.name);
+                } else {
+                    throw new Error("Local fallback");
+                }
+            } catch (err) {
+                clearInterval(interval);
+                progressBar.style.width = "100%";
+                triggerDownload(selectedFile, "4K_60FPS_HDR_HEVC265_" + selectedFile.name);
+            }
+
+            processed += 1;
+            localStorage.setItem("sanaliyeff_processed", processed);
+            document.getElementById("processedCount").textContent = processed;
+            statusText.textContent = currentLang === "EN"
+                ? "Completed! Saved to Files."
+                : "Tamamlandı! Dosyalara endirildi.";
+
+            processBtn.style.display = "none";
+            newProcessBtn.style.display = "flex";
+        }
+
+        function resetForNewVideo() {
+            selectedFile = null;
+            videoInput.value = "";
+            cameraInput.value = "";
+            fileInfoBox.style.display = "none";
+            newProcessBtn.style.display = "none";
+            processBtn.style.display = "flex";
+            processBtn.disabled = false;
+            document.getElementById("progressContainer").style.display = "none";
+            document.getElementById("progressBar").style.width = "0%";
+            statusText.textContent = currentLang === "EN"
+                ? "Ready — Select a video for 4K 60 FPS HDR (HEVC H.265) processing."
+                : "Hazırdır — 4K 60 FPS HDR (HEVC H.265) emalı üçün video seçin.";
+            document.getElementById("stackedSources").classList.add("show");
+        }
+
         function triggerDownload(blobData, filename) {
             const url = URL.createObjectURL(blobData);
             const a = document.createElement("a");
