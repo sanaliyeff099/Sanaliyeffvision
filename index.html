@@ -848,11 +848,7 @@
                 return;
             }
 
-async function runConversion(conversion: Conversion, onStage: (s: Stage) => void, stage: Stage, signal?: AbortSignal) {
-  if (signal?.aborted) {
-    await conversion.cancel();
-    throw new OqmError("Stopped.");
-  }
+
   const discarded = conversion.discardedTracks.filter((d) => d.track.type === "video" || d.track.type === "audio");
   if (!conversion.isValid || discarded.length) {
     const why = discarded.map((d) => `${d.track.type}: ${d.reason.replace(/_/g, " ")}`).join(", ");
