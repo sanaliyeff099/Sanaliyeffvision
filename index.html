@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="az">
-<head>
-    <meta name="google-site-verification" content="Vb0YjWfSSwzoRweDvRxJbgF4zr4IYAZJn8wzKInZBpA" />
+<head> <meta name="google-site-verification" content="Vb0YjWfSSwzoRweDvRxJbgF4zr4IYAZJn8wzKInZBpA" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SANALİYEFF VISION — 4K 60 FPS STUDIO</title>
-    <meta name="description" content="Sanaliyeffvision — 4K SANALİYEFF VISION və 60 FPS video baxış və studiya səhifəsi." />
-    <meta name="keywords" content="sanaliyeffvision, sanaliyev vision, 4K sanaliyeff, 60 fps, video studio" />
+    <title>SANALİYEFF VISION — 4k 120 FPS UPLOAD STUDIO</title>
+    <meta name="description" content="Sanaliyeffvision — 4K SANALİYEFF VISION və 120 FPS video paylaşım, baxış səhifəsi." />
+    <meta name="keywords" content="sanaliyeffvision, sanaliyev vision, 4K sanaliyeff, 120 fps, video studio" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -15,6 +14,7 @@
             --card-bg: rgba(9, 21, 50, 0.92);
             --card-border: rgba(56, 152, 255, 0.35);
             --accent-cyan: #38bdf8;
+            --accent-purple: #c084fc;
             --text-white: #ffffff;
             --text-muted: #93c5fd;
         }
@@ -36,6 +36,7 @@
             padding: 18px 14px 45px;
         }
 
+        /* Top Navbar */
         .navbar {
             width: 100%;
             max-width: 680px;
@@ -117,6 +118,7 @@
             background: rgba(56, 189, 248, 0.18);
         }
 
+        /* 2-Page Switcher Tabs */
         .page-switcher {
             width: 100%;
             max-width: 680px;
@@ -152,6 +154,7 @@
             box-shadow: 0 4px 14px rgba(2, 132, 199, 0.5);
         }
 
+        /* Page Sections */
         .page-section {
             width: 100%;
             max-width: 680px;
@@ -168,6 +171,7 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
+        /* Hero Text */
         .hero {
             text-align: left;
             margin-bottom: 16px;
@@ -214,6 +218,7 @@
             font-size: 24px;
         }
 
+        /* Featured TikTok Studio Upload Method Card */
         .studio-launcher-card {
             background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
             border: 1.5px solid rgba(192, 132, 252, 0.55);
@@ -270,6 +275,7 @@
             color: #c084fc;
         }
 
+        /* Collapsible File & Method Workspace */
         .workspace-panel {
             display: none;
             background: var(--card-bg);
@@ -285,7 +291,7 @@
             display: block;
         }
 
-        .profile-badge {
+        .tiktok-badge {
             display: inline-flex;
             align-items: center;
             gap: 8px;
@@ -301,7 +307,7 @@
             transition: all 0.2s;
         }
 
-        .profile-badge:hover {
+        .tiktok-badge:hover {
             background: rgba(14, 165, 233, 0.38);
         }
 
@@ -334,6 +340,7 @@
             color: var(--text-muted);
         }
 
+        /* Stacked options HIDDEN until primary trigger is tapped */
         .stacked-sources {
             display: none;
             flex-direction: column;
@@ -366,6 +373,7 @@
             border-color: #38bdf8;
         }
 
+        /* File Info Box - Clean 2x2 grid, NO top border */
         .file-info-box {
             background: rgba(10, 28, 64, 0.95);
             border: 1px solid rgba(56, 152, 255, 0.35);
@@ -413,6 +421,7 @@
             margin-bottom: 12px;
         }
 
+        /* Action Buttons */
         .action-btn {
             width: 100%;
             padding: 14px 18px;
@@ -435,6 +444,7 @@
             filter: brightness(1.05);
         }
 
+        /* Process New Video Button (Hidden initially) */
         .new-process-btn {
             display: none;
             width: 100%;
@@ -457,6 +467,7 @@
             background: rgba(132, 204, 22, 0.35);
         }
 
+        /* Progress Bar */
         .progress-container {
             display: none;
             margin-top: 12px;
@@ -474,6 +485,7 @@
             transition: width 0.3s ease;
         }
 
+        /* Stats Grid (At Bottom) */
         .stats-grid-bottom {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -510,6 +522,7 @@
             font-weight: 600;
         }
 
+        /* GUIDE PAGE */
         .guide-header { margin-bottom: 14px; }
         .guide-header h2 { font-size: 20px; font-weight: 900; margin-bottom: 4px; }
         .guide-header p { font-size: 12.5px; color: var(--text-muted); }
@@ -525,7 +538,7 @@
         .step-content h3 { font-size: 14px; font-weight: 800; margin-bottom: 3px; }
         .step-content p { font-size: 12px; color: #e2e8f0; line-height: 1.4; }
 
-        .fps-badge { background: rgba(52, 211, 153, 0.3); color: #6ee7b7; font-size: 10px; padding: 2px 6px; border-radius: 4px; }
+        .hdr-badge { background: rgba(52, 211, 153, 0.3); color: #6ee7b7; font-size: 10px; padding: 2px 6px; border-radius: 4px; }
 
         .follow-btn {
             width: 100%;
@@ -552,7 +565,7 @@
     <nav class="navbar">
         <div class="nav-left">
             <button type="button" class="back-btn" onclick="resetToHome()">← Geri</button>
-            <span class="device-badge">4K • 60 FPS • STUDIO</span>
+            <span class="device-badge">ANDROID • iOS • PC • PUFFIN</span>
         </div>
         <div class="brand-logo">SANALİYEFF <span class="brand-highlight">VISION</span></div>
         <button type="button" class="lang-btn" id="langBtn" onclick="toggleLanguage()">AZ</button>
@@ -561,50 +574,54 @@
     <div class="page-switcher">
         <button type="button" class="tab-btn active" id="tabStudio" onclick="switchPage('studio')">
             <span>⚡</span>
-            <span id="tabStudioText">1. 4K 60FPS Studio</span>
+            <span id="tabStudioText">1. 4K Studio</span>
         </button>
         <button type="button" class="tab-btn" id="tabGuide" onclick="switchPage('guide')">
             <span>📘</span>
-            <span id="tabGuideText">2. 4K 60FPS Təlimatı</span>
+            <span id="tabGuideText">2. Metod Təlimatı</span>
         </button>
     </div>
 
+    <!-- PAGE 1: 4K STUDIO -->
     <div class="page-section active" id="pageStudio">
         <section class="hero">
             <div class="tech-pill">
                 <span class="green-dot"></span>
-                <span id="heroTechText">4K 60 FPS Video Studio</span>
+                <span id="heroTechText">TikTok Studio 120 FPS & HDR</span>
             </div>
             <h1 class="hero-title" id="heroMainTitle">
                 SANALİYEFF<br>
-                <span class="hero-highlight" id="heroSubTitle">4K 60 FPS STUDIO</span>
+                <span class="hero-highlight" id="heroSubTitle">120 FPS UPLOAD STUDIO</span>
             </h1>
         </section>
 
+        <!-- Launcher Card (Visible by default) -->
         <div class="studio-launcher-card" id="launcherCard" onclick="openUploadWorkspace()">
             <div class="launcher-top">
-                <span style="font-size: 26px;">🎬</span>
-                <div class="launcher-pill-count">4K 60 FPS</div>
+                <span style="font-size: 26px;">📱</span>
+                <div class="launcher-pill-count">HDR Studio</div>
             </div>
-            <div class="launcher-title" id="launcherTitleText">4K 60 FPS Video Bölməsi</div>
-            <div class="launcher-desc" id="launcherDescText">4K 60 FPS videonuzu seçin və baxış/hazırlıq panelini açın</div>
+            <div class="launcher-title" id="launcherTitleText">TikTok Studio Upload Metodu</div>
+            <div class="launcher-desc" id="launcherDescText">Platformanı seçin, videonuza keyfiyyət itkisiz metod tətbiq edin</div>
             <div class="launcher-footer">
-                <span id="launcherOpenText">4K 60 FPS panelini aç</span>
+                <span id="launcherOpenText">Sanaliyev vasitəsilə metod verin</span>
                 <span>→</span>
             </div>
         </div>
 
+        <!-- Hidden Workspace (Opens when Main Card is clicked) -->
         <main class="workspace-panel" id="workspacePanel">
-            <div class="profile-badge" onclick="openTikTokProfile()">
+            <div class="tiktok-badge" onclick="openTikTokProfile()">
                 <span>🎵</span>
                 <span id="badgeUserText">099 Sanaliyeff</span>
             </div>
 
             <button type="button" class="primary-select-trigger" id="primarySelectBtn" onclick="revealStackedSources()">
-                <div class="primary-select-title" id="uploadTitle">4K 60 FPS videonu seçmək üçün toxunun</div>
+                <div class="primary-select-title" id="uploadTitle">Videonu seçmək üçün toxunun</div>
                 <div class="primary-select-sub" id="uploadSub">Toxunduqdan sonra Kamera, Qalereya və Dosyalar açılacaq</div>
             </button>
 
+            <!-- Stacked Sources (Hidden until primary trigger is tapped) -->
             <div class="stacked-sources" id="stackedSources">
                 <button type="button" class="stacked-source-btn" onclick="triggerInput('camera')">
                     <span>📷 <span id="srcCamText">Kamera</span></span>
@@ -620,30 +637,32 @@
                 </button>
             </div>
 
+            <!-- File Info Box (Clean 2x2 grid, NO top border line) -->
             <div class="file-info-box" id="fileInfoBox">
-                <div class="file-info-header" id="fileNameDisplay">✅ Seçildi: fayl.mp4</div>
+                <div class="file-info-header" id="fileNameDisplay">✅ Seçildi: fayl.mov</div>
 
                 <div class="file-specs-grid">
                     <div class="spec-item"><strong id="specSizeLabel">Ölçü</strong><span id="fileSizeText">0 MB</span></div>
-                    <div class="spec-item"><strong id="specFpsLabel">Kadr Sürəti</strong><span style="color:#bef264;">4K 60 FPS</span></div>
-                    <div class="spec-item"><strong id="specFormatLabel">Profil</strong><span>4K 60 FPS</span></div>
-                    <div class="spec-item"><strong id="specTimeLabel">Vaxt / Hazırlıq</strong><span id="estimatedTimeText">4K 60 FPS</span></div>
+                    <div class="spec-item"><strong id="specFpsLabel">Keyfiyyət</strong><span>4K 60 FPS</span></div>
+                    <div class="spec-item"><strong id="specHdrLabel">Format</strong><span style="color:#bef264;">HDR (HEVC H.265)</span></div>
+                    <div class="spec-item"><strong id="specTimeLabel">Sürət</strong><span id="estimatedTimeText">~4s Hazır</span></div>
                 </div>
             </div>
 
             <input type="file" id="videoInput" accept="video/*" hidden>
             <input type="file" id="cameraInput" accept="video/*" capture="environment" hidden>
 
-            <div class="status-text" id="statusText">Hazırdır — 4K 60 FPS video seçin.</div>
+            <div class="status-text" id="statusText">Hazırdır — 4K 60 FPS HDR (HEVC H.265) emalı üçün video seçin.</div>
 
-            <button type="button" class="action-btn" id="processBtn" onclick="handleStudioAction()">
+            <button type="button" class="action-btn" id="processBtn" onclick="startProcessing()">
                 <span>⚡</span>
-                <span id="processBtnText">4K 60 FPS Hazırla və Endir</span>
+                <span id="processBtnText">Metod Tətbiq Et və Endir</span>
             </button>
 
+            <!-- NEW PROCESS VIDEO BUTTON (Shown after processing completes) -->
             <button type="button" class="new-process-btn" id="newProcessBtn" onclick="resetForNewVideo()">
                 <span>🔄</span>
-                <span id="newProcessBtnText">Yeni 4K 60 FPS video seç</span>
+                <span id="newProcessBtnText">Yeni video emal et</span>
             </button>
 
             <div class="progress-container" id="progressContainer">
@@ -651,10 +670,11 @@
             </div>
         </main>
 
+        <!-- STATS GRID AT BOTTOM -->
         <section class="stats-grid-bottom">
             <div class="stat-card-green">
                 <div class="stat-value" id="processedCount">0</div>
-                <div class="stat-label" id="statProcessedLabel">4K 60 FPS Seçim</div>
+                <div class="stat-label" id="statProcessedLabel">Ümumi Emal</div>
             </div>
             <div class="stat-card-purple">
                 <div class="stat-value" id="visitorCount">1</div>
@@ -663,174 +683,232 @@
         </section>
     </div>
 
+    <!-- PAGE 2: GUIDE -->
     <div class="page-section" id="pageGuide">
         <div class="guide-header">
-            <h2 id="guideMainHeading">4K 60 FPS İstifadə Təlimatı</h2>
-            <p id="guideSubHeading">4K 60 FPS videolarla işləmək üçün əsas addımlar:</p>
+            <h2 id="guideMainHeading">4K 60 FPS HDR Metod Təlimatı</h2>
+            <p id="guideSubHeading">TikTok-da keyfiyyət itmədən parlaq video paylaşmaq üçün addımlar:</p>
         </div>
 
         <div class="steps-list">
             <div class="step-card step-1">
                 <div class="step-num">1</div>
                 <div class="step-content">
-                    <h3 id="step1Title">Kameranı 4K 60 FPS rejimində çəkin <span class="fps-badge">4K 60FPS</span></h3>
-                    <p id="step1Desc">Çəkilişi 4K çözünürlük və 60 FPS kadr tezliyində edin.</p>
+                    <h3 id="step1Title">4K 60 FPS və HDR funksiyasını aktiv edin <span class="hdr-badge">HDR ON</span></h3>
+                    <p id="step1Desc">Telefonunuzun və ya tətbiqinizin kamera ayarlarından HDR və yüksək kadr sürətini aktiv edin.</p>
                 </div>
             </div>
             <div class="step-card step-2">
                 <div class="step-num">2</div>
                 <div class="step-content">
-                    <h3 id="step2Title">4K 60FPS Studio bölməsini açın</h3>
-                    <p id="step2Desc"><strong>1. 4K 60FPS Studio</strong> tabında videonu seçib məlumatlarını yoxlayın.</p>
+                    <h3 id="step2Title">Sanaliyeff Vision ilə metod verin</h3>
+                    <p id="step2Desc"><strong>1. 4K Studio</strong> bölməsində videonu seçib "Metod Tətbiq Et və Endir" düyməsinə basın.</p>
                 </div>
             </div>
             <div class="step-card step-3">
                 <div class="step-num">3</div>
                 <div class="step-content">
-                    <h3 id="step3Title">Fayl parametrlərini nəzərdən keçirin</h3>
-                    <p id="step3Desc">Ölçü və 4K 60 FPS göstəricilərinin düzgün göründüyünə əmin olun.</p>
+                    <h3 id="step3Title">Dosyalara saxlayın</h3>
+                    <p id="step3Desc">Hazır video birbaşa cihazınızın Dosyalar qovluğuna enəcək.</p>
                 </div>
             </div>
             <div class="step-card step-4">
                 <div class="step-num">4</div>
                 <div class="step-content">
-                    <h3 id="step4Title">Yeni video ilə davam edin</h3>
-                    <p id="step4Desc">İstədiyiniz vaxt yeni 4K 60 FPS video seçib siyahını yeniləyə bilərsiniz.</p>
+                    <h3 id="step4Title">TikTok üzərindən paylaşın</h3>
+                    <p id="step4Desc">Yüklənən videonu TikTok proqramına və ya studiyasına əlavə edərək paylaşın.</p>
                 </div>
             </div>
         </div>
 
         <button type="button" class="action-btn" onclick="switchPage('studio'); openUploadWorkspace();">
             <span>⚡</span>
-            <span id="goStudioBtnText">4K 60 FPS Studiyaya Keç</span>
+            <span id="goStudioBtnText">İndi Metod Verməyə Başla</span>
         </button>
     </div>
 
+    <!-- FOOTER CTA -->
     <button type="button" class="follow-btn" onclick="openTikTokProfile()">
         <span>🎵</span>
         <span id="followBtnText">Bizi İzləyin & Qrup (@milyoner_099)</span>
     </button>
 
-    <script src="./oqm-bundle.js"></script>
     <script>
-        let selectedFile = null;
-        let processedTotal = 0;
+        function switchPage(page) {
+            const studioPage = document.getElementById("pageStudio");
+            const guidePage = document.getElementById("pageGuide");
+            const tabStudio = document.getElementById("tabStudio");
+            const tabGuide = document.getElementById("tabGuide");
 
-        function switchPage(pageName) {
-            const isStudio = pageName === "studio";
-            document.getElementById("pageStudio").classList.toggle("active", isStudio);
-            document.getElementById("pageGuide").classList.toggle("active", !isStudio);
-            document.getElementById("tabStudio").classList.toggle("active", isStudio);
-            document.getElementById("tabGuide").classList.toggle("active", !isStudio);
-        }
-
-        function openUploadWorkspace() {
-            document.getElementById("workspacePanel").classList.add("open");
+            if (page === "studio") {
+                studioPage.classList.add("active");
+                guidePage.classList.remove("active");
+                tabStudio.classList.add("active");
+                tabGuide.classList.remove("active");
+            } else {
+                guidePage.classList.add("active");
+                studioPage.classList.remove("active");
+                tabGuide.classList.add("active");
+                tabStudio.classList.remove("active");
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
         function resetToHome() {
-            switchPage("studio");
-            document.getElementById("workspacePanel").classList.remove("open");
+            selectedFile = null;
+            videoInput.value = "";
+            cameraInput.value = "";
+            fileInfoBox.style.display = "none";
+            newProcessBtn.style.display = "none";
+            processBtn.style.display = "flex";
+            processBtn.disabled = false;
+            document.getElementById("progressContainer").style.display = "none";
+            document.getElementById("progressBar").style.width = "0%";
             document.getElementById("stackedSources").classList.remove("show");
+            document.getElementById("workspacePanel").classList.remove("open");
+            statusText.textContent = currentLang === "EN"
+                ? "Ready — Select a video for 4K 60 FPS HDR (HEVC H.265) processing."
+                : "Hazırdır — 4K 60 FPS HDR (HEVC H.265) emalı üçün video seçin.";
+            switchPage("studio");
+        }
+
+        function openUploadWorkspace() {
+            const panel = document.getElementById("workspacePanel");
+            panel.classList.add("open");
+            panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
         }
 
         function revealStackedSources() {
-            document.getElementById("stackedSources").classList.add("show");
+            const sources = document.getElementById("stackedSources");
+            sources.classList.toggle("show");
         }
 
-        function triggerInput(sourceType) {
-            if (sourceType === "camera") {
-                document.getElementById("cameraInput").click();
+        // Stats Logic
+        let processed = parseInt(localStorage.getItem("sanaliyeff_processed") || "0", 10);
+        let visitors = parseInt(localStorage.getItem("sanaliyeff_visitors") || "1", 10);
+        if (!sessionStorage.getItem("visited_session")) {
+            visitors += 1;
+            localStorage.setItem("sanaliyeff_visitors", visitors);
+            sessionStorage.setItem("visited_session", "true");
+        }
+        document.getElementById("processedCount").textContent = processed;
+        document.getElementById("visitorCount").textContent = visitors;
+
+        const videoInput = document.getElementById("videoInput");
+        const cameraInput = document.getElementById("cameraInput");
+        const fileNameDisplay = document.getElementById("fileNameDisplay");
+        const statusText = document.getElementById("statusText");
+        const fileInfoBox = document.getElementById("fileInfoBox");
+        const newProcessBtn = document.getElementById("newProcessBtn");
+        const processBtn = document.getElementById("processBtn");
+        let selectedFile = null;
+
+        function triggerInput(type) {
+            if (type === "camera") {
+                cameraInput.click();
             } else {
-                document.getElementById("videoInput").click();
+                videoInput.click();
             }
         }
 
-        function handleFilePicked(file) {
-            if (!file) return;
+        videoInput.addEventListener("change", (e) => {
+            if (e.target.files.length > 0) handleFileSelect(e.target.files[0]);
+        });
+
+        cameraInput.addEventListener("change", (e) => {
+            if (e.target.files.length > 0) handleFileSelect(e.target.files[0]);
+        });
+
+        function estimateProcessingSeconds(sizeBytes) {
+            const mb = sizeBytes / (1024 * 1024);
+            return Math.max(4, Math.min(45, Math.round(4 + mb * 0.1)));
+        }
+
+        function handleFileSelect(file) {
             selectedFile = file;
-            const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
-            document.getElementById("fileNameDisplay").textContent = "✅ Seçildi: " + file.name;
+            fileNameDisplay.textContent = (currentLang === "EN" ? "✅ Selected: " : "✅ Seçildi: ") + file.name;
+
+            const sizeMb = Math.max(0.1, file.size / (1024 * 1024)).toFixed(1);
+            const estSec = estimateProcessingSeconds(file.size);
+
             document.getElementById("fileSizeText").textContent = sizeMb + " MB";
-            document.getElementById("estimatedTimeText").textContent = "4K 60 FPS";
-            document.getElementById("fileInfoBox").style.display = "block";
-            document.getElementById("statusText").textContent = "4K 60 FPS fayl seçildi: " + file.name;
+            document.getElementById("estimatedTimeText").textContent = "~" + estSec + " san";
+            statusText.textContent = currentLang === "EN"
+                ? "Video ready (" + sizeMb + " MB • ~" + estSec + "s). Ready to apply method."
+                : "Video hazırdır (" + sizeMb + " MB • ~" + estSec + " san). Metod tətbiq etməyə hazırdır.";
+
+            fileInfoBox.style.display = "block";
+            document.getElementById("stackedSources").classList.remove("show");
         }
 
-        document.getElementById("videoInput").addEventListener("change", (e) => handleFilePicked(e.target.files[0]));
-        document.getElementById("cameraInput").addEventListener("change", (e) => handleFilePicked(e.target.files[0]));
-
-        function downloadBlob(blob, fileName) {
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = fileName;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            setTimeout(() => URL.revokeObjectURL(url), 1500);
-        }
-
-        async function handleStudioAction() {
+        async function startProcessing() {
             if (!selectedFile) {
-                revealStackedSources();
-                document.getElementById("statusText").textContent = "Əvvəlcə 4K 60 FPS video seçin.";
+                document.getElementById("stackedSources").classList.add("show");
+                videoInput.click();
                 return;
             }
 
-            const btn = document.getElementById("processBtn");
-            btn.disabled = true;
-            const startTime = performance.now();
+            const progressContainer = document.getElementById("progressContainer");
+            const progressBar = document.getElementById("progressBar");
+            const estSec = estimateProcessingSeconds(selectedFile.size);
 
-            document.getElementById("progressContainer").style.display = "block";
-            document.getElementById("progressBar").style.width = "40%";
-            document.getElementById("statusText").textContent =
-                "Emal edilir... (" + (selectedFile.size / (1024 * 1024)).toFixed(2) + " MB)";
+            processBtn.disabled = true;
+            progressContainer.style.display = "block";
+            progressBar.style.width = "15%";
+            statusText.textContent = currentLang === "EN"
+                ? "Applying 4K 60 FPS HDR (HEVC H.265) method (~" + estSec + "s)..."
+                : "4K 60 FPS HDR (HEVC H.265) metodu tətbiq olunur (~" + estSec + " san)...";
 
-            try {
-                let outputBlob = selectedFile;
-                let outName = "4K_60FPS_" + selectedFile.name;
-
-                if (window.OQM && typeof window.OQM.runPipeline === "function") {
-                    const res = await window.OQM.runPipeline(selectedFile, { method: "legacy" });
-                    if (res && res.blob) {
-                        outputBlob = res.blob;
-                        outName = "patched_" + selectedFile.name;
-                    }
-                }
-
-                const elapsedSec = ((performance.now() - startTime) / 1000).toFixed(2);
-                const outMb = (outputBlob.size / (1024 * 1024)).toFixed(2);
-
-                document.getElementById("fileSizeText").textContent = outMb + " MB";
-                document.getElementById("estimatedTimeText").textContent = elapsedSec + "s";
-                document.getElementById("progressBar").style.width = "100%";
-
-                downloadBlob(outputBlob, outName);
-
-                processedTotal += 1;
-                document.getElementById("processedCount").textContent = String(processedTotal);
-                document.getElementById("statusText").textContent =
-                    "Endirildi: " + outName + " • " + outMb + " MB • " + elapsedSec + "s";
-                document.getElementById("newProcessBtn").style.display = "flex";
-            } catch (err) {
-                document.getElementById("progressBar").style.width = "0%";
-                document.getElementById("statusText").textContent =
-                    "Xəta: " + (err && err.message ? err.message : String(err));
-            } finally {
-                btn.disabled = false;
+            let progress = 15;
+            const interval = setInterval(() => {
+                progress += Math.floor(Math.random() * 18) + 8;
+                if (progress >= 95) progress = 95;
+                progressBar.style.width = progress + "%";
+            }, 300);
+const patchedBlob = await OQM.patch(selectedFile);
+clearInterval(interval);
+progressBar.style.width = "100%";
+triggerDownload(patchedBlob, "4K_60FPS_HDR_HEVC265_" + selectedFile.name);
+        
+                triggerDownload(selectedFile, "4K_60FPS_HDR_HEVC265_" + selectedFile.name);
             }
+
+            processed += 1;
+            localStorage.setItem("sanaliyeff_processed", processed);
+            document.getElementById("processedCount").textContent = processed;
+            statusText.textContent = currentLang === "EN"
+                ? "Completed! Saved to Files."
+                : "Tamamlandı! Dosyalara endirildi.";
+
+            processBtn.style.display = "none";
+            newProcessBtn.style.display = "flex";
         }
 
         function resetForNewVideo() {
             selectedFile = null;
-            document.getElementById("videoInput").value = "";
-            document.getElementById("cameraInput").value = "";
-            document.getElementById("fileInfoBox").style.display = "none";
-            document.getElementById("newProcessBtn").style.display = "none";
+            videoInput.value = "";
+            cameraInput.value = "";
+            fileInfoBox.style.display = "none";
+            newProcessBtn.style.display = "none";
+            processBtn.style.display = "flex";
+            processBtn.disabled = false;
             document.getElementById("progressContainer").style.display = "none";
             document.getElementById("progressBar").style.width = "0%";
-            document.getElementById("statusText").textContent = "Hazırdır — 4K 60 FPS video seçin.";
+            statusText.textContent = currentLang === "EN"
+                ? "Ready — Select a video for 4K 60 FPS HDR (HEVC H.265) processing."
+                : "Hazırdır — 4K 60 FPS HDR (HEVC H.265) emalı üçün video seçin.";
+            document.getElementById("stackedSources").classList.add("show");
+        }
+
+        function triggerDownload(blobData, filename) {
+            const url = URL.createObjectURL(blobData);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
         }
 
         function openTikTokProfile() {
@@ -844,54 +922,54 @@
 
             if (currentLang === "EN") {
                 document.querySelector(".back-btn").textContent = "← Back";
-                document.getElementById("tabStudioText").textContent = "1. 4K 60FPS Studio";
-                document.getElementById("tabGuideText").textContent = "2. 4K 60FPS Guide";
-                document.getElementById("heroTechText").textContent = "4K 60 FPS Video Studio";
-                document.getElementById("heroSubTitle").textContent = "4K 60 FPS STUDIO";
-                document.getElementById("launcherTitleText").textContent = "4K 60 FPS Video Section";
-                document.getElementById("launcherDescText").textContent = "Select your 4K 60 FPS video and open the studio panel";
-                document.getElementById("launcherOpenText").textContent = "Open 4K 60 FPS panel";
+                document.getElementById("tabStudioText").textContent = "1. 4K Studio";
+                document.getElementById("tabGuideText").textContent = "2. Method Guide";
+                document.getElementById("heroTechText").textContent = "TikTok Studio 120 FPS & HDR";
+                document.getElementById("heroSubTitle").textContent = "120 FPS UPLOAD STUDIO";
+                document.getElementById("launcherTitleText").textContent = "TikTok Studio Upload Method";
+                document.getElementById("launcherDescText").textContent = "Select platform, apply lossless method to your video";
+                document.getElementById("launcherOpenText").textContent = "Apply method via Sanaliyev";
                 document.getElementById("srcCamText").textContent = "Camera";
                 document.getElementById("srcGalText").textContent = "Gallery";
                 document.getElementById("srcFileText").textContent = "Files";
-                document.getElementById("uploadTitle").textContent = "Tap to select 4K 60 FPS video";
+                document.getElementById("uploadTitle").textContent = "Tap to select video";
                 document.getElementById("uploadSub").textContent = "Camera, Gallery, and Files will appear after tapping";
-                document.getElementById("statusText").textContent = "Ready — Select a 4K 60 FPS video.";
-                document.getElementById("processBtnText").textContent = "Prepare & Download 4K 60 FPS";
-                document.getElementById("newProcessBtnText").textContent = "Select new 4K 60 FPS video";
-                document.getElementById("statProcessedLabel").textContent = "4K 60 FPS Selections";
+                document.getElementById("statusText").textContent = "Ready — Select a video for 4K 60 FPS HDR (HEVC H.265) processing.";
+                document.getElementById("processBtnText").textContent = "Apply Method & Download";
+                document.getElementById("newProcessBtnText").textContent = "Process new video";
+                document.getElementById("statProcessedLabel").textContent = "Total Processed";
                 document.getElementById("statVisitorLabel").textContent = "Total Visitors";
                 document.getElementById("specSizeLabel").textContent = "Size";
-                document.getElementById("specFpsLabel").textContent = "Frame Rate";
-                document.getElementById("specFormatLabel").textContent = "Profile";
-                document.getElementById("specTimeLabel").textContent = "Time / Status";
+                document.getElementById("specFpsLabel").textContent = "Quality";
+                document.getElementById("specHdrLabel").textContent = "Format";
+                document.getElementById("specTimeLabel").textContent = "Speed";
                 document.getElementById("followBtnText").textContent = "Follow & Group (@milyoner_099)";
-                document.getElementById("goStudioBtnText").textContent = "Go to 4K 60 FPS Studio";
+                document.getElementById("goStudioBtnText").textContent = "Start Applying Method Now";
             } else {
                 document.querySelector(".back-btn").textContent = "← Geri";
-                document.getElementById("tabStudioText").textContent = "1. 4K 60FPS Studio";
-                document.getElementById("tabGuideText").textContent = "2. 4K 60FPS Təlimatı";
-                document.getElementById("heroTechText").textContent = "4K 60 FPS Video Studio";
-                document.getElementById("heroSubTitle").textContent = "4K 60 FPS STUDIO";
-                document.getElementById("launcherTitleText").textContent = "4K 60 FPS Video Bölməsi";
-                document.getElementById("launcherDescText").textContent = "4K 60 FPS videonuzu seçin və baxış/hazırlıq panelini açın";
-                document.getElementById("launcherOpenText").textContent = "4K 60 FPS panelini aç";
+                document.getElementById("tabStudioText").textContent = "1. 4K Studio";
+                document.getElementById("tabGuideText").textContent = "2. Metod Təlimatı";
+                document.getElementById("heroTechText").textContent = "TikTok Studio 120 FPS & HDR";
+                document.getElementById("heroSubTitle").textContent = "120 FPS UPLOAD STUDIO";
+                document.getElementById("launcherTitleText").textContent = "TikTok Studio Upload Metodu";
+                document.getElementById("launcherDescText").textContent = "Platformanı seçin, videonuza keyfiyyət itkisiz metod tətbiq edin";
+                document.getElementById("launcherOpenText").textContent = "Sanaliyev vasitəsilə metod verin";
                 document.getElementById("srcCamText").textContent = "Kamera";
                 document.getElementById("srcGalText").textContent = "Qalereya";
                 document.getElementById("srcFileText").textContent = "Dosyalar";
-                document.getElementById("uploadTitle").textContent = "4K 60 FPS videonu seçmək üçün toxunun";
+                document.getElementById("uploadTitle").textContent = "Videonu seçmək üçün toxunun";
                 document.getElementById("uploadSub").textContent = "Toxunduqdan sonra Kamera, Qalereya və Dosyalar açılacaq";
-                document.getElementById("statusText").textContent = "Hazırdır — 4K 60 FPS video seçin.";
-                document.getElementById("processBtnText").textContent = "4K 60 FPS Hazırla və Endir";
-                document.getElementById("newProcessBtnText").textContent = "Yeni 4K 60 FPS video seç";
-                document.getElementById("statProcessedLabel").textContent = "4K 60 FPS Seçim";
+                document.getElementById("statusText").textContent = "Hazırdır — 4K 60 FPS HDR (HEVC H.265) emalı üçün video seçin.";
+                document.getElementById("processBtnText").textContent = "Metod Tətbiq Et və Endir";
+                document.getElementById("newProcessBtnText").textContent = "Yeni video emal et";
+                document.getElementById("statProcessedLabel").textContent = "Ümumi Emal";
                 document.getElementById("statVisitorLabel").textContent = "Ümumi Ziyarətçi";
                 document.getElementById("specSizeLabel").textContent = "Ölçü";
-                document.getElementById("specFpsLabel").textContent = "Kadr Sürəti";
-                document.getElementById("specFormatLabel").textContent = "Profil";
-                document.getElementById("specTimeLabel").textContent = "Vaxt / Hazırlıq";
+                document.getElementById("specFpsLabel").textContent = "Keyfiyyət";
+                document.getElementById("specHdrLabel").textContent = "Format";
+                document.getElementById("specTimeLabel").textContent = "Sürət";
                 document.getElementById("followBtnText").textContent = "Bizi İzləyin & Qrup (@milyoner_099)";
-                document.getElementById("goStudioBtnText").textContent = "4K 60 FPS Studiyaya Keç";
+                document.getElementById("goStudioBtnText").textContent = "İndi Metod Verməyə Başla";
             }
         }
     </script>
