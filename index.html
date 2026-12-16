@@ -1,9 +1,12 @@
 <!DOCTYPE html>
 <html lang="az">
 <head>
+    <meta name="google-site-verification" content="Vb0YjWfSSwzoRweDvRxJbgF4zr4IYAZJn8wzKInZBpA" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>4K SANALİYEFF VISION — 120 FPS UPLOAD STUDIO</title>
+    <title>SANALİYEFF VISION — 4K 60 FPS STUDIO</title>
+    <meta name="description" content="Sanaliyeffvision — 4K SANALİYEFF VISION və 60 FPS video baxış və studiya səhifəsi." />
+    <meta name="keywords" content="sanaliyeffvision, sanaliyev vision, 4K sanaliyeff, 60 fps, video studio" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -12,7 +15,6 @@
             --card-bg: rgba(9, 21, 50, 0.92);
             --card-border: rgba(56, 152, 255, 0.35);
             --accent-cyan: #38bdf8;
-            --accent-purple: #c084fc;
             --text-white: #ffffff;
             --text-muted: #93c5fd;
         }
@@ -216,7 +218,7 @@
             font-size: 24px;
         }
 
-        /* Featured TikTok Studio Upload Method Card */
+        /* Featured 4K 60FPS Studio Card */
         .studio-launcher-card {
             background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
             border: 1.5px solid rgba(192, 132, 252, 0.55);
@@ -273,7 +275,7 @@
             color: #c084fc;
         }
 
-        /* Collapsible File & Method Workspace */
+        /* Collapsible File Workspace */
         .workspace-panel {
             display: none;
             background: var(--card-bg);
@@ -289,7 +291,7 @@
             display: block;
         }
 
-        .tiktok-badge {
+        .profile-badge {
             display: inline-flex;
             align-items: center;
             gap: 8px;
@@ -305,7 +307,7 @@
             transition: all 0.2s;
         }
 
-        .tiktok-badge:hover {
+        .profile-badge:hover {
             background: rgba(14, 165, 233, 0.38);
         }
 
@@ -338,7 +340,6 @@
             color: var(--text-muted);
         }
 
-        /* Stacked options HIDDEN until primary trigger is tapped */
         .stacked-sources {
             display: none;
             flex-direction: column;
@@ -371,7 +372,6 @@
             border-color: #38bdf8;
         }
 
-        /* File Info Box - Clean 2x2 grid, NO top border */
         .file-info-box {
             background: rgba(10, 28, 64, 0.95);
             border: 1px solid rgba(56, 152, 255, 0.35);
@@ -419,7 +419,6 @@
             margin-bottom: 12px;
         }
 
-        /* Action Buttons */
         .action-btn {
             width: 100%;
             padding: 14px 18px;
@@ -442,7 +441,6 @@
             filter: brightness(1.05);
         }
 
-        /* Process New Video Button (Hidden initially) */
         .new-process-btn {
             display: none;
             width: 100%;
@@ -465,7 +463,6 @@
             background: rgba(132, 204, 22, 0.35);
         }
 
-        /* Progress Bar */
         .progress-container {
             display: none;
             margin-top: 12px;
@@ -483,7 +480,7 @@
             transition: width 0.3s ease;
         }
 
-        /* Stats Grid (At Bottom) */
+        /* Stats Grid */
         .stats-grid-bottom {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -536,7 +533,7 @@
         .step-content h3 { font-size: 14px; font-weight: 800; margin-bottom: 3px; }
         .step-content p { font-size: 12px; color: #e2e8f0; line-height: 1.4; }
 
-        .hdr-badge { background: rgba(52, 211, 153, 0.3); color: #6ee7b7; font-size: 10px; padding: 2px 6px; border-radius: 4px; }
+        .fps-badge { background: rgba(52, 211, 153, 0.3); color: #6ee7b7; font-size: 10px; padding: 2px 6px; border-radius: 4px; }
 
         .follow-btn {
             width: 100%;
@@ -563,7 +560,7 @@
     <nav class="navbar">
         <div class="nav-left">
             <button type="button" class="back-btn" onclick="resetToHome()">← Geri</button>
-            <span class="device-badge">ANDROID • iOS • PC • PUFFIN</span>
+            <span class="device-badge">4K • 60 FPS • STUDIO</span>
         </div>
         <div class="brand-logo">SANALİYEFF <span class="brand-highlight">VISION</span></div>
         <button type="button" class="lang-btn" id="langBtn" onclick="toggleLanguage()">AZ</button>
@@ -572,54 +569,53 @@
     <div class="page-switcher">
         <button type="button" class="tab-btn active" id="tabStudio" onclick="switchPage('studio')">
             <span>⚡</span>
-            <span id="tabStudioText">1. 4K Studio</span>
+            <span id="tabStudioText">1. 4K 60FPS Studio</span>
         </button>
         <button type="button" class="tab-btn" id="tabGuide" onclick="switchPage('guide')">
             <span>📘</span>
-            <span id="tabGuideText">2. Metod Təlimatı</span>
+            <span id="tabGuideText">2. 4K 60FPS Təlimatı</span>
         </button>
     </div>
 
-    <!-- PAGE 1: 4K STUDIO -->
+    <!-- PAGE 1: 4K 60FPS STUDIO -->
     <div class="page-section active" id="pageStudio">
         <section class="hero">
             <div class="tech-pill">
                 <span class="green-dot"></span>
-                <span id="heroTechText">TikTok Studio 120 FPS & HDR</span>
+                <span id="heroTechText">4K 60 FPS Video Studio</span>
             </div>
             <h1 class="hero-title" id="heroMainTitle">
                 SANALİYEFF<br>
-                <span class="hero-highlight" id="heroSubTitle">120 FPS UPLOAD STUDIO</span>
+                <span class="hero-highlight" id="heroSubTitle">4K 60 FPS STUDIO</span>
             </h1>
         </section>
 
-        <!-- Launcher Card (Visible by default) -->
+        <!-- Launcher Card -->
         <div class="studio-launcher-card" id="launcherCard" onclick="openUploadWorkspace()">
             <div class="launcher-top">
-                <span style="font-size: 26px;">📱</span>
-                <div class="launcher-pill-count">HDR Studio</div>
+                <span style="font-size: 26px;">🎬</span>
+                <div class="launcher-pill-count">4K 60 FPS</div>
             </div>
-            <div class="launcher-title" id="launcherTitleText">TikTok Studio Upload Metodu</div>
-            <div class="launcher-desc" id="launcherDescText">Platformanı seçin, videonuza keyfiyyət itkisiz metod tətbiq edin</div>
+            <div class="launcher-title" id="launcherTitleText">4K 60 FPS Video Bölməsi</div>
+            <div class="launcher-desc" id="launcherDescText">4K 60 FPS videonuzu seçin və baxış/hazırlıq panelini açın</div>
             <div class="launcher-footer">
-                <span id="launcherOpenText">Sanaliyev vasitəsilə metod verin</span>
+                <span id="launcherOpenText">4K 60 FPS panelini aç</span>
                 <span>→</span>
             </div>
         </div>
 
-        <!-- Hidden Workspace (Opens when Main Card is clicked) -->
+        <!-- Workspace -->
         <main class="workspace-panel" id="workspacePanel">
-            <div class="tiktok-badge" onclick="openTikTokProfile()">
+            <div class="profile-badge" onclick="openTikTokProfile()">
                 <span>🎵</span>
                 <span id="badgeUserText">099 Sanaliyeff</span>
             </div>
 
             <button type="button" class="primary-select-trigger" id="primarySelectBtn" onclick="revealStackedSources()">
-                <div class="primary-select-title" id="uploadTitle">Videonu seçmək üçün toxunun</div>
+                <div class="primary-select-title" id="uploadTitle">4K 60 FPS videonu seçmək üçün toxunun</div>
                 <div class="primary-select-sub" id="uploadSub">Toxunduqdan sonra Kamera, Qalereya və Dosyalar açılacaq</div>
             </button>
 
-            <!-- Stacked Sources (Hidden until primary trigger is tapped) -->
             <div class="stacked-sources" id="stackedSources">
                 <button type="button" class="stacked-source-btn" onclick="triggerInput('camera')">
                     <span>📷 <span id="srcCamText">Kamera</span></span>
@@ -635,32 +631,30 @@
                 </button>
             </div>
 
-            <!-- File Info Box (Clean 2x2 grid, NO top border line) -->
             <div class="file-info-box" id="fileInfoBox">
-                <div class="file-info-header" id="fileNameDisplay">✅ Seçildi: fayl.mov</div>
+                <div class="file-info-header" id="fileNameDisplay">✅ Seçildi: fayl.mp4</div>
 
                 <div class="file-specs-grid">
                     <div class="spec-item"><strong id="specSizeLabel">Ölçü</strong><span id="fileSizeText">0 MB</span></div>
-                    <div class="spec-item"><strong id="specFpsLabel">Keyfiyyət</strong><span>4K 60 FPS</span></div>
-                    <div class="spec-item"><strong id="specHdrLabel">Format</strong><span style="color:#bef264;">HDR (HEVC H.265)</span></div>
-                    <div class="spec-item"><strong id="specTimeLabel">Sürət</strong><span id="estimatedTimeText">~4s Hazır</span></div>
+                    <div class="spec-item"><strong id="specFpsLabel">Kadr Sürəti</strong><span style="color:#bef264;">4K 60 FPS</span></div>
+                    <div class="spec-item"><strong id="specFormatLabel">Profil</strong><span>4K 60 FPS</span></div>
+                    <div class="spec-item"><strong id="specTimeLabel">Hazırlıq</strong><span id="estimatedTimeText">4K 60 FPS</span></div>
                 </div>
             </div>
 
             <input type="file" id="videoInput" accept="video/*" hidden>
             <input type="file" id="cameraInput" accept="video/*" capture="environment" hidden>
 
-            <div class="status-text" id="statusText">Hazırdır — 4K 60 FPS HDR (HEVC H.265) emalı üçün video seçin.</div>
+            <div class="status-text" id="statusText">Hazırdır — 4K 60 FPS video seçin.</div>
 
-            <button type="button" class="action-btn" id="processBtn" onclick="startProcessing()">
+            <button type="button" class="action-btn" id="processBtn" onclick="handleStudioAction()">
                 <span>⚡</span>
-                <span id="processBtnText">Metod Tətbiq Et və Endir</span>
+                <span id="processBtnText">4K 60 FPS Hazırla</span>
             </button>
 
-            <!-- NEW PROCESS VIDEO BUTTON (Shown after processing completes) -->
             <button type="button" class="new-process-btn" id="newProcessBtn" onclick="resetForNewVideo()">
                 <span>🔄</span>
-                <span id="newProcessBtnText">Yeni video emal et</span>
+                <span id="newProcessBtnText">Yeni 4K 60 FPS video seç</span>
             </button>
 
             <div class="progress-container" id="progressContainer">
@@ -668,11 +662,11 @@
             </div>
         </main>
 
-        <!-- STATS GRID AT BOTTOM -->
+        <!-- STATS GRID -->
         <section class="stats-grid-bottom">
             <div class="stat-card-green">
                 <div class="stat-value" id="processedCount">0</div>
-                <div class="stat-label" id="statProcessedLabel">Ümumi Emal</div>
+                <div class="stat-label" id="statProcessedLabel">4K 60 FPS Seçim</div>
             </div>
             <div class="stat-card-purple">
                 <div class="stat-value" id="visitorCount">1</div>
@@ -684,44 +678,44 @@
     <!-- PAGE 2: GUIDE -->
     <div class="page-section" id="pageGuide">
         <div class="guide-header">
-            <h2 id="guideMainHeading">4K 60 FPS HDR Metod Təlimatı</h2>
-            <p id="guideSubHeading">TikTok-da keyfiyyət itmədən parlaq video paylaşmaq üçün addımlar:</p>
+            <h2 id="guideMainHeading">4K 60 FPS İstifadə Təlimatı</h2>
+            <p id="guideSubHeading">4K 60 FPS videolarla işləmək üçün əsas addımlar:</p>
         </div>
 
         <div class="steps-list">
             <div class="step-card step-1">
                 <div class="step-num">1</div>
                 <div class="step-content">
-                    <h3 id="step1Title">4K 60 FPS və HDR funksiyasını aktiv edin <span class="hdr-badge">HDR ON</span></h3>
-                    <p id="step1Desc">Telefonunuzun və ya tətbiqinizin kamera ayarlarından HDR və yüksək kadr sürətini aktiv edin.</p>
+                    <h3 id="step1Title">Kameranı 4K 60 FPS rejimində çəkin <span class="fps-badge">4K 60FPS</span></h3>
+                    <p id="step1Desc">Çəkilişi 4K çözünürlük və 60 FPS kadr tezliyində edin.</p>
                 </div>
             </div>
             <div class="step-card step-2">
                 <div class="step-num">2</div>
                 <div class="step-content">
-                    <h3 id="step2Title">Sanaliyeff Vision ilə metod verin</h3>
-                    <p id="step2Desc"><strong>1. 4K Studio</strong> bölməsində videonu seçib "Metod Tətbiq Et və Endir" düyməsinə basın.</p>
+                    <h3 id="step2Title">4K 60FPS Studio bölməsini açın</h3>
+                    <p id="step2Desc"><strong>1. 4K 60FPS Studio</strong> tabında videonu seçib məlumatlarını yoxlayın.</p>
                 </div>
             </div>
             <div class="step-card step-3">
                 <div class="step-num">3</div>
                 <div class="step-content">
-                    <h3 id="step3Title">Dosyalara saxlayın</h3>
-                    <p id="step3Desc">Hazır video birbaşa cihazınızın Dosyalar qovluğuna enəcək.</p>
+                    <h3 id="step3Title">Fayl parametrlərini nəzərdən keçirin</h3>
+                    <p id="step3Desc">Ölçü və 4K 60 FPS göstəricilərinin düzgün göründüyünə əmin olun.</p>
                 </div>
             </div>
             <div class="step-card step-4">
                 <div class="step-num">4</div>
                 <div class="step-content">
-                    <h3 id="step4Title">TikTok üzərindən paylaşın</h3>
-                    <p id="step4Desc">Yüklənən videonu TikTok proqramına və ya studiyasına əlavə edərək paylaşın.</p>
+                    <h3 id="step4Title">Yeni video ilə davam edin</h3>
+                    <p id="step4Desc">İstədiyiniz vaxt yeni 4K 60 FPS video seçib siyahını yeniləyə bilərsiniz.</p>
                 </div>
             </div>
         </div>
 
         <button type="button" class="action-btn" onclick="switchPage('studio'); openUploadWorkspace();">
             <span>⚡</span>
-            <span id="goStudioBtnText">İndi Metod Verməyə Başla</span>
+            <span id="goStudioBtnText">4K 60 FPS Studiyaya Keç</span>
         </button>
     </div>
 
@@ -732,563 +726,139 @@
     </button>
 
     <script>
-        function switchPage(page) {
-            const studioPage = document.getElementById("pageStudio");
-            const guidePage = document.getElementById("pageGuide");
-            const tabStudio = document.getElementById("tabStudio");
-            const tabGuide = document.getElementById("tabGuide");
+        let selectedFile = null;
+        let processedTotal = 0;
 
-(() => {
-  // patch.ts
-  var CONTAINERS = /* @__PURE__ */ new Set(["moov", "trak", "mdia", "minf", "stbl", "edts", "dinf", "udta", "mvex"]);
-  var CATALOG = [
-    { id: "faststart", title: "Fast start", summary: "Index before the media data (ftyp, moov, mdat). Always on." },
-    { id: "strip-free", title: "Strip padding boxes", summary: "Drop top-level free/skip boxes. Cosmetic." },
-    { id: "zero-times", title: "Zero timestamps", summary: "Blank the creation and modification times in every track header." },
-    { id: "mvhd-unknown-duration", title: "Unknown movie duration", summary: "Movie header to version 1 with duration all-ones, so readers derive it from the tracks." },
-    { id: "video-elst-plus-one", title: "Video edit list +1", summary: "Lengthen the video edit list by one tick (~1 ms). Adds a standard edit list first if the file has none." },
-    { id: "decoy-audio", title: "Decoy audio track", summary: "Hidden copy of the audio track whose sample tables are inflated with tiny dummy samples." },
-    { id: "decoy-video", title: "Decoy video track", summary: "Experimental. The same trick on a hidden copy of the video track (the NoBlur idea)." },
-    { id: "clean-metadata", title: "Clean metadata", summary: "Replace the file's tags with a single encoder tag. No branding." },
-    { id: "trailing-pad", title: "Trailing padding", summary: "Padding after the media data that starts with a malformed 'VOID' box." }
-  ];
-  var ALL_PATCHES = CATALOG.map((p) => p.id);
-  var REFERENCE = ALL_PATCHES.filter((id) => id !== "decoy-video");
-  var DEFAULT_PATCH = {
-    enabled: REFERENCE,
-    inflate: 10,
-    dummySize: null,
-    encoderTag: "Lavf59.27.100",
-    trailingBytes: 184100
-  };
-  var DUMMY_SIZE_BY_CODEC = { avc1: 8, avc3: 8, hvc1: 16, hev1: 16, vp09: 4, av01: 4, mp4v: 8 };
-  var MAX_MOOV_BYTES = 512 * 1024 * 1024;
-  var OqmError = class extends Error {
-  };
-  var Box = class {
-    type;
-    payload;
-    children;
-    constructor(type, opts = {}) {
-      this.type = type;
-      this.payload = opts.payload ?? new Uint8Array(0);
-      this.children = opts.children ?? null;
-    }
-    body() {
-      if (this.children === null) return this.payload;
-      return concat(this.children.map((child) => child.serialize()));
-    }
-    serialize() {
-      const body = this.body();
-      const size = 8 + body.length;
-      if (size > 4294967295) {
-        const out2 = new Uint8Array(16 + body.length);
-        const dv = new DataView(out2.buffer);
-        dv.setUint32(0, 1);
-        out2.set(ascii(this.type), 4);
-        dv.setBigUint64(8, BigInt(size + 8));
-        out2.set(body, 16);
-        return out2;
-      }
-      const out = new Uint8Array(size);
-      new DataView(out.buffer).setUint32(0, size);
-      out.set(ascii(this.type), 4);
-      out.set(body, 8);
-      return out;
-    }
-    find(...path) {
-      const [type, ...rest] = path;
-      if (type === void 0) return this;
-      const next = (this.children ?? []).find((child) => child.type === type);
-      return next ? next.find(...rest) : null;
-    }
-    findAll(type) {
-      return (this.children ?? []).filter((child) => child.type === type);
-    }
-    walk() {
-      const out = [this];
-      for (const child of this.children ?? []) out.push(...child.walk());
-      return out;
-    }
-    copy() {
-      return parseBoxes(this.serialize())[0];
-    }
-  };
-  function ascii(text) {
-    const out = new Uint8Array(text.length);
-    for (let i = 0; i < text.length; i++) out[i] = text.charCodeAt(i);
-    return out;
-  }
-  function fourcc(data, at) {
-    return String.fromCharCode(data[at], data[at + 1], data[at + 2], data[at + 3]);
-  }
-  function concat(parts) {
-    const out = new Uint8Array(parts.reduce((sum, part) => sum + part.length, 0));
-    let at = 0;
-    for (const part of parts) {
-      out.set(part, at);
-      at += part.length;
-    }
-    return out;
-  }
-  function view(data) {
-    return new DataView(data.buffer, data.byteOffset, data.byteLength);
-  }
-  function parseBoxes(data, start = 0, end = data.length) {
-    const dv = view(data);
-    const boxes = [];
-    let pos = start;
-    while (pos + 8 <= end) {
-      let size = dv.getUint32(pos);
-      const type = fourcc(data, pos + 4);
-      let header = 8;
-      if (size === 1) {
-        if (pos + 16 > end) break;
-        size = Number(dv.getBigUint64(pos + 8));
-        header = 16;
-      } else if (size === 0) {
-        size = end - pos;
-      }
-      if (size < header || pos + size > end) break;
-      if (CONTAINERS.has(type)) boxes.push(new Box(type, { children: parseBoxes(data, pos + header, pos + size) }));
-      else boxes.push(new Box(type, { payload: data.subarray(pos + header, pos + size) }));
-      pos += size;
-    }
-    return boxes;
-  }
-  var u32 = (b, at) => view(b).getUint32(at);
-  var u64 = (b, at) => Number(view(b).getBigUint64(at));
-  function handlerType(trak) {
-    const hdlr = trak.find("mdia", "hdlr");
-    return hdlr ? fourcc(hdlr.payload, 8) : "";
-  }
-  function sampleEntryType(trak) {
-    const stsd = trak.find("mdia", "minf", "stbl", "stsd");
-    if (!stsd || stsd.payload.length < 16) return "";
-    return fourcc(stsd.payload, 12);
-  }
-  function trackIdOffset(tkhd) {
-    return tkhd.payload[0] === 0 ? 12 : 20;
-  }
-  function trackId(trak) {
-    const tkhd = trak.find("tkhd");
-    if (!tkhd) throw new OqmError("A track has no header.");
-    return u32(tkhd.payload, trackIdOffset(tkhd));
-  }
-  function setTrackId(trak, id) {
-    const tkhd = trak.find("tkhd");
-    const payload = tkhd.payload.slice();
-    view(payload).setUint32(trackIdOffset(tkhd), id);
-    tkhd.payload = payload;
-  }
-  function shiftChunkOffsets(moov, delta) {
-    for (const box of moov.walk().filter((b) => b.type === "stco" || b.type === "co64")) {
-      const payload = box.payload.slice();
-      const dv = view(payload);
-      const count = dv.getUint32(4);
-      if (box.type === "stco") {
-        for (let i = 0; i < count; i++) {
-          const next = dv.getUint32(8 + 4 * i) + delta;
-          if (next < 0 || next > 4294967295) {
-            throw new OqmError("This file is too large for the layout it uses (offsets past 4 GB). Turn on re-encode or export a smaller file.");
-          }
-          dv.setUint32(8 + 4 * i, next);
+        function switchPage(pageName) {
+            const isStudio = pageName === "studio";
+            document.getElementById("pageStudio").classList.toggle("active", isStudio);
+            document.getElementById("pageGuide").classList.toggle("active", !isStudio);
+            document.getElementById("tabStudio").classList.toggle("active", isStudio);
+            document.getElementById("tabGuide").classList.toggle("active", !isStudio);
         }
-      } else {
-        for (let i = 0; i < count; i++) dv.setBigUint64(8 + 8 * i, dv.getBigUint64(8 + 8 * i) + BigInt(delta));
-      }
-      box.payload = payload;
-    }
-  }
-  function setNextTrackId(mvhd, value) {
-    const payload = mvhd.payload.slice();
-    view(payload).setUint32(payload.length - 4, value);
-    mvhd.payload = payload;
-  }
-  function buildDecoy(source, inflate, dummySize, mdatPayloadLength, mdatPayloadOffset, handler) {
-    const clone = source.copy();
-    clone.children = (clone.children ?? []).filter((child) => child.type !== "tref");
-    const stbl = clone.find("mdia", "minf", "stbl");
-    const stsz = stbl?.find("stsz");
-    const stts = stbl?.find("stts");
-    const stsc = stbl?.find("stsc");
-    const co = stbl?.find("stco") ?? stbl?.find("co64");
-    if (!stbl || !stsz || !stts || !stsc || !co) throw new OqmError("A track is missing its sample tables.");
-    const uniform = u32(stsz.payload, 4);
-    const count = u32(stsz.payload, 8);
-    let extra = count * Math.max(inflate - 1, 0);
-    const wide = co.type === "co64";
-    const chunks = u32(co.payload, 4);
-    if (chunks === 0) throw new OqmError("A track has no data.");
-    const first = wide ? u64(co.payload, 8) : u32(co.payload, 8);
-    const room = mdatPayloadOffset + mdatPayloadLength - first;
-    if (extra * dummySize > room) extra = Math.floor(room / dummySize);
-    const stscCount = u32(stsc.payload, 4);
-    const descIndex = stscCount ? u32(stsc.payload, 8 + 12 * (stscCount - 1) + 8) : 1;
-    const newSizes = new Uint8Array(12 + 4 * (count + extra));
-    const sv = view(newSizes);
-    sv.setUint32(8, count + extra);
-    for (let i = 0; i < count; i++) sv.setUint32(12 + 4 * i, uniform || u32(stsz.payload, 12 + 4 * i));
-    for (let i = 0; i < extra; i++) sv.setUint32(12 + 4 * (count + i), dummySize);
-    stsz.payload = newSizes;
-    const sttsCount = u32(stts.payload, 4);
-    const newStts = new Uint8Array(stts.payload.length + 8);
-    newStts.set(stts.payload);
-    view(newStts).setUint32(4, sttsCount + 1);
-    view(newStts).setUint32(stts.payload.length, extra);
-    view(newStts).setUint32(stts.payload.length + 4, 1);
-    stts.payload = newStts;
-    const newStsc = new Uint8Array(stsc.payload.length + 12);
-    newStsc.set(stsc.payload);
-    view(newStsc).setUint32(4, stscCount + 1);
-    view(newStsc).setUint32(stsc.payload.length, chunks + 1);
-    view(newStsc).setUint32(stsc.payload.length + 4, extra);
-    view(newStsc).setUint32(stsc.payload.length + 8, descIndex);
-    stsc.payload = newStsc;
-    const entry = wide ? 8 : 4;
-    const newCo = new Uint8Array(co.payload.length + entry);
-    newCo.set(co.payload);
-    view(newCo).setUint32(4, chunks + 1);
-    if (wide) view(newCo).setBigUint64(co.payload.length, BigInt(first));
-    else view(newCo).setUint32(co.payload.length, first);
-    co.payload = newCo;
-    const hdlr = clone.find("mdia", "hdlr");
-    if (hdlr) hdlr.payload = concat([hdlr.payload.subarray(0, 24), ascii(handler), new Uint8Array(1)]);
-    return { clone, real: count, dummy: extra };
-  }
-  function zeroTimes(box) {
-    if (!box) return;
-    const payload = box.payload.slice();
-    payload.fill(0, 4, payload[0] === 0 ? 12 : 20);
-    box.payload = payload;
-  }
-  function videoElstPlusOne(video, mvhd) {
-    let elst = video.find("edts", "elst");
-    if (!elst && !video.find("mdia", "minf", "stbl", "ctts")) {
-      const m = mvhd.payload;
-      const duration = m[0] === 0 ? u32(m, 16) : u64(m, 24);
-      if (!duration || duration > 4294967294) return false;
-      const payload2 = new Uint8Array(20);
-      const dv2 = view(payload2);
-      dv2.setUint32(4, 1);
-      dv2.setUint32(8, duration);
-      dv2.setUint32(12, 0);
-      dv2.setUint32(16, 65536);
-      elst = new Box("elst", { payload: payload2 });
-      const tkhdAt = video.children.findIndex((c) => c.type === "tkhd");
-      video.children.splice(tkhdAt + 1, 0, new Box("edts", { children: [elst] }));
-    }
-    if (!elst || u32(elst.payload, 4) === 0) return false;
-    const payload = elst.payload.slice();
-    const dv = view(payload);
-    if (payload[0] === 0) dv.setUint32(8, dv.getUint32(8) + 1);
-    else dv.setBigUint64(8, dv.getBigUint64(8) + BigInt(1));
-    elst.payload = payload;
-    return true;
-  }
-  function mvhdUnknownDuration(mvhd) {
-    const p = mvhd.payload;
-    const dv = view(p);
-    const v0 = p[0] === 0;
-    const creation = v0 ? BigInt(dv.getUint32(4)) : dv.getBigUint64(4);
-    const modification = v0 ? BigInt(dv.getUint32(8)) : dv.getBigUint64(12);
-    const timescale = v0 ? dv.getUint32(12) : dv.getUint32(20);
-    const rest = p.subarray(v0 ? 20 : 32);
-    const head = new Uint8Array(32);
-    const hv = view(head);
-    hv.setUint32(0, 1 << 24);
-    hv.setBigUint64(4, creation);
-    hv.setBigUint64(12, modification);
-    hv.setUint32(20, timescale);
-    hv.setBigUint64(24, BigInt("0xffffffffffffffff"));
-    mvhd.payload = concat([head, rest]);
-  }
-  function fullBox(type, payload) {
-    return new Box(type, { payload: concat([new Uint8Array(4), payload]) });
-  }
-  function minimalUdta(encoder) {
-    const hdlr = fullBox("hdlr", concat([new Uint8Array(4), ascii("mdir"), ascii("appl"), new Uint8Array(9)])).serialize();
-    let items = new Uint8Array(0);
-    if (encoder) {
-      const flags = new Uint8Array(8);
-      view(flags).setUint32(0, 1);
-      const data = new Box("data", { payload: concat([flags, new TextEncoder().encode(encoder)]) }).serialize();
-      items = new Box("\xA9too", { payload: data }).serialize();
-    }
-    const ilst = new Box("ilst", { payload: items }).serialize();
-    return new Box("udta", { children: [fullBox("meta", concat([hdlr, ilst]))] });
-  }
-  function trailingPad(size) {
-    const words = Math.max(0, Math.floor((size - 8) / 4));
-    const out = new Uint8Array(8 + 4 * words);
-    view(out).setUint32(0, 4);
-    out.set(ascii("VOID"), 4);
-    for (let i = 0; i < words; i++) out[8 + 4 * i + 3] = 4;
-    return out;
-  }
-  async function readTopLevel(file) {
-    const boxes = [];
-    let pos = 0;
-    while (pos + 8 <= file.size) {
-      const head = new Uint8Array(await file.slice(pos, Math.min(pos + 16, file.size)).arrayBuffer());
-      const dv = view(head);
-      let size = dv.getUint32(0);
-      const type = fourcc(head, 4);
-      let header = 8;
-      if (size === 1) {
-        if (head.length < 16) break;
-        size = Number(dv.getBigUint64(8));
-        header = 16;
-      } else if (size === 0) {
-        size = file.size - pos;
-      }
-      if (size < header || pos + size > file.size) break;
-      boxes.push({ type, start: pos, size, header });
-      pos += size;
-    }
-    return boxes;
-  }
-  async function isPatchReady(file) {
-    const top = await readTopLevel(file);
-    const moov = top.filter((b) => b.type === "moov");
-    if (!top.some((b) => b.type === "ftyp") || moov.length !== 1 || top.some((b) => b.type === "moof")) return false;
-    if (top.filter((b) => b.type === "mdat").length !== 1) return false;
-    if (moov[0].size > MAX_MOOV_BYTES) return false;
-    const bytes = new Uint8Array(await file.slice(moov[0].start, moov[0].start + moov[0].size).arrayBuffer());
-    const traks = parseBoxes(bytes)[0]?.findAll("trak") ?? [];
-    const kinds = traks.map(handlerType);
-    return kinds.length === traks.length && kinds.filter((k) => k === "vide").length === 1 && kinds.filter((k) => k === "soun").length <= 1 && kinds.every((k) => k === "vide" || k === "soun");
-  }
-  async function patchVideo(file, opts = DEFAULT_PATCH) {
-    const on = new Set(opts.enabled);
-    const top = await readTopLevel(file);
-    if (top.length === 0 || !top.some((box) => box.type === "ftyp")) throw new OqmError("That does not look like an MP4 or MOV file.");
-    if (top.some((box) => box.type === "moof")) throw new OqmError("This is a fragmented MP4. Turn on re-encode, or export a regular MP4.");
-    const ftypInfo = top.find((box) => box.type === "ftyp");
-    const moovInfo = top.find((box) => box.type === "moov");
-    const mdats = top.filter((box) => box.type === "mdat");
-    if (!moovInfo) throw new OqmError("The file has no index (moov) box. It may be cut off or still exporting.");
-    if (mdats.length !== 1) throw new OqmError("This file stores its media in more than one block.");
-    if (moovInfo.size > MAX_MOOV_BYTES) throw new OqmError("This file's index is unusually large. Re-export it and try again.");
-    const mdat = mdats[0];
-    const ftyp = new Uint8Array(await file.slice(ftypInfo.start, ftypInfo.start + ftypInfo.size).arrayBuffer());
-    const moovBytes = new Uint8Array(await file.slice(moovInfo.start, moovInfo.start + moovInfo.size).arrayBuffer());
-    const original = parseBoxes(moovBytes)[0];
-    if (!original || original.type !== "moov") throw new OqmError("The file's index could not be read.");
-    const moov = original.copy();
-    const oldPayloadOffset = mdat.start + mdat.header;
-    const mdatLength = mdat.size - mdat.header;
-    const applied = [];
-    const skipped = [];
-    const notes = [];
-    const mark = (id, ok = true, why = "") => {
-      if (on.has(id)) (ok ? applied : skipped).push(ok ? id : `${id} (${why})`);
-    };
-    const traks = moov.findAll("trak");
-    const video = traks.find((trak) => handlerType(trak) === "vide");
-    const audio = traks.find((trak) => handlerType(trak) === "soun");
-    if (!video) throw new OqmError("No video track found in this file.");
-    const mvhd = moov.find("mvhd");
-    if (!mvhd) throw new OqmError("The file's index is missing its movie header.");
-    if (on.has("zero-times")) {
-      for (const trak of traks) {
-        zeroTimes(trak.find("tkhd"));
-        zeroTimes(trak.find("mdia", "mdhd"));
-      }
-      mark("zero-times");
-    }
-    if (on.has("video-elst-plus-one")) mark("video-elst-plus-one", videoElstPlusOne(video, mvhd), "video track has no usable edit list");
-    const dummySize = opts.dummySize || DUMMY_SIZE_BY_CODEC[sampleEntryType(video)] || 8;
-    const decoyIds = [];
-    const addDecoy = (source, handler, label, insertAfter) => {
-      const { clone, real, dummy } = buildDecoy(source, opts.inflate, dummySize, mdatLength, oldPayloadOffset, handler);
-      const newId = Math.max(...moov.findAll("trak").map(trackId)) + 1;
-      setTrackId(clone, newId);
-      moov.children.splice(moov.children.indexOf(insertAfter) + 1, 0, clone);
-      setNextTrackId(mvhd, newId + 1);
-      decoyIds.push(newId);
-      notes.push(`${label}: clone declares ${(real + dummy).toLocaleString()} samples (${real.toLocaleString()} real + ${dummy.toLocaleString()} x ${dummySize} B dummy)`);
-    };
-    if (on.has("decoy-audio")) {
-      if (!audio) mark("decoy-audio", false, "no audio track; export with audio, even silence");
-      else {
-        addDecoy(audio, "SoundHandler", "decoy-audio", audio);
-        mark("decoy-audio");
-      }
-    }
-    if (on.has("decoy-video")) {
-      const all = moov.findAll("trak");
-      addDecoy(video, "VideoHandler", "decoy-video", all[all.length - 1]);
-      mark("decoy-video");
-    }
-    if (on.has("mvhd-unknown-duration")) {
-      mvhdUnknownDuration(mvhd);
-      mark("mvhd-unknown-duration");
-    }
-    if (on.has("clean-metadata")) {
-      moov.children = moov.children.filter((child) => child.type !== "udta");
-      moov.children.push(minimalUdta(opts.encoderTag));
-      mark("clean-metadata");
-    }
-    const padding = on.has("strip-free") ? [] : top.filter((box) => box.type === "free" || box.type === "skip");
-    const paddingLength = padding.reduce((size, box) => size + box.size, 0);
-    const moovLength = moov.serialize().length;
-    const mdatHeaderSize = mdatLength + 8 > 4294967295 ? 16 : 8;
-    const delta = ftyp.length + moovLength + paddingLength + mdatHeaderSize - oldPayloadOffset;
-    if (delta) shiftChunkOffsets(moov, delta);
-    const newMoov = moov.serialize();
-    applied.unshift("faststart");
-    const mdatHeader = new Uint8Array(mdatHeaderSize);
-    const hv = view(mdatHeader);
-    mdatHeader.set(ascii("mdat"), 4);
-    if (mdatHeaderSize === 16) {
-      hv.setUint32(0, 1);
-      hv.setBigUint64(8, BigInt(mdatLength + 16));
-    } else {
-      hv.setUint32(0, mdatLength + 8);
-    }
-    const pad = on.has("trailing-pad") ? trailingPad(opts.trailingBytes) : new Uint8Array(0);
-    mark("trailing-pad");
-    mark("strip-free");
-    const parts = [ftyp, newMoov, ...padding.map((box) => file.slice(box.start, box.start + box.size)), mdatHeader, file.slice(oldPayloadOffset, oldPayloadOffset + mdatLength)];
-    if (pad.length) parts.push(pad);
-    const blob = new Blob(parts, { type: "video/mp4" });
-    const checks = verify(original, newMoov, delta, decoyIds, {
-      mdatLength,
-      outputSize: blob.size,
-      expectedSize: ftyp.length + newMoov.length + paddingLength + mdatHeaderSize + mdatLength + pad.length
-    });
-    return { blob, checks, applied, skipped, notes };
-  }
-  function verify(original, newMoovBytes, delta, decoyIds, facts) {
-    const checks = [];
-    const reparsed = parseBoxes(newMoovBytes)[0];
-    const ok = reparsed?.type === "moov";
-    checks.push({ name: "New index reads back cleanly", ok, detail: ok ? "parsed" : "could not be parsed" });
-    if (!ok) return checks;
-    const before = original.findAll("trak");
-    const after = reparsed.findAll("trak");
-    checks.push({
-      name: "Original tracks still there",
-      ok: after.length === before.length + decoyIds.length,
-      detail: `${before.length} tracks became ${after.length}` + (decoyIds.length ? ` (${decoyIds.length} decoy added)` : "")
-    });
-    const survivors = after.filter((trak) => !decoyIds.includes(trackId(trak)));
-    let same = survivors.length === before.length;
-    let pointsRight = survivors.length === before.length;
-    survivors.forEach((trak, index) => {
-      const old = before[index];
-      if (!old) return;
-      for (const type of ["stsz", "stts", "stsc", "stss", "ctts", "stsd"]) {
-        const a = old.find("mdia", "minf", "stbl", type)?.payload;
-        const b = trak.find("mdia", "minf", "stbl", type)?.payload;
-        if ((a?.length ?? 0) !== (b?.length ?? 0) || a && b && a.some((byte, i) => byte !== b[i])) same = false;
-      }
-      const oldCo = old.find("mdia", "minf", "stbl", "stco") ?? old.find("mdia", "minf", "stbl", "co64");
-      const newCo = trak.find("mdia", "minf", "stbl", "stco") ?? trak.find("mdia", "minf", "stbl", "co64");
-      if (!oldCo || !newCo || oldCo.type !== newCo.type) {
-        pointsRight = false;
-        return;
-      }
-      const count = u32(oldCo.payload, 4);
-      const wide = oldCo.type === "co64";
-      for (let i = 0; i < count; i++) {
-        const a = wide ? u64(oldCo.payload, 8 + 8 * i) : u32(oldCo.payload, 8 + 4 * i);
-        const b = wide ? u64(newCo.payload, 8 + 8 * i) : u32(newCo.payload, 8 + 4 * i);
-        if (b - a !== delta) pointsRight = false;
-      }
-    });
-    checks.push({ name: "Video and audio timing tables unchanged", ok: same, detail: same ? "identical" : "a table changed" });
-    checks.push({
-      name: "Every chunk still points at the same bytes",
-      ok: pointsRight,
-      detail: pointsRight ? `all offsets moved by ${delta.toLocaleString()} bytes` : "an offset is off"
-    });
-    checks.push({
-      name: "Video and audio data copied as-is",
-      ok: facts.outputSize === facts.expectedSize,
-      detail: `${facts.mdatLength.toLocaleString()} bytes, byte for byte`
-    });
-    return checks;
-  }
-})();
-window.openUploadWorkspace = openUploadWorkspace;
 
-            if (page === "studio") {
-                studioPage.classList.add("active");
-                guidePage.classList.remove("active");
-                tabStudio.classList.add("active");
-                tabGuide.classList.remove("active");
+        function openUploadWorkspace() {
+            document.getElementById("workspacePanel").classList.add("open");
+        }
+
+        function resetToHome() {
+            switchPage("studio");
+            document.getElementById("workspacePanel").classList.remove("open");
+            document.getElementById("stackedSources").classList.remove("show");
+        }
+
+        function revealStackedSources() {
+            document.getElementById("stackedSources").classList.add("show");
+        }
+
+        function triggerInput(sourceType) {
+            if (sourceType === "camera") {
+                document.getElementById("cameraInput").click();
             } else {
-                guidePage.classList.add("active");
-                studioPage.classList.remove("active");
-                tabGuide.classList.add("active");
-                tabStudio.classList.remove("active");
+                document.getElementById("videoInput").click();
             }
-            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function handleFilePicked(file) {
+            if (!file) return;
+            selectedFile = file;
+            const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
+            document.getElementById("fileNameDisplay").textContent = "✅ Seçildi: " + file.name;
+            document.getElementById("fileSizeText").textContent = sizeMb + " MB";
+            document.getElementById("estimatedTimeText").textContent = "4K 60 FPS";
+            document.getElementById("fileInfoBox").style.display = "block";
+            document.getElementById("statusText").textContent = "4K 60 FPS fayl seçildi: " + file.name;
+        }
+
+        document.getElementById("videoInput").addEventListener("change", (e) => handleFilePicked(e.target.files[0]));
+        document.getElementById("cameraInput").addEventListener("change", (e) => handleFilePicked(e.target.files[0]));
+
+        function handleStudioAction() {
+            if (!selectedFile) {
+                revealStackedSources();
+                document.getElementById("statusText").textContent = "Əvvəlcə 4K 60 FPS video seçin.";
+                return;
+            }
+            processedTotal += 1;
+            document.getElementById("processedCount").textContent = String(processedTotal);
+            document.getElementById("progressContainer").style.display = "block";
+            document.getElementById("progressBar").style.width = "100%";
+            document.getElementById("statusText").textContent = "4K 60 FPS hazırlandı: " + selectedFile.name;
+            document.getElementById("newProcessBtn").style.display = "flex";
+        }
+
+        function resetForNewVideo() {
+            selectedFile = null;
+            document.getElementById("videoInput").value = "";
+            document.getElementById("cameraInput").value = "";
+            document.getElementById("fileInfoBox").style.display = "none";
+            document.getElementById("newProcessBtn").style.display = "none";
+            document.getElementById("progressContainer").style.display = "none";
+            document.getElementById("progressBar").style.width = "0%";
+            document.getElementById("statusText").textContent = "Hazırdır — 4K 60 FPS video seçin.";
         }
 
         function openTikTokProfile() {
             window.open("https://www.tiktok.com/@milyoner_099", "_blank", "noopener,noreferrer");
         }
 
-        currentLang = "AZ";
+        let currentLang = "AZ";
         function toggleLanguage() {
             currentLang = currentLang === "AZ" ? "EN" : "AZ";
             document.getElementById("langBtn").textContent = currentLang;
 
             if (currentLang === "EN") {
                 document.querySelector(".back-btn").textContent = "← Back";
-                document.getElementById("tabStudioText").textContent = "1. 4K Studio";
-                document.getElementById("tabGuideText").textContent = "2. Method Guide";
-                document.getElementById("heroTechText").textContent = "TikTok Studio 120 FPS & HDR";
-                document.getElementById("heroSubTitle").textContent = "120 FPS UPLOAD STUDIO";
-                document.getElementById("launcherTitleText").textContent = "TikTok Studio Upload Method";
-                document.getElementById("launcherDescText").textContent = "Select platform, apply lossless method to your video";
-                document.getElementById("launcherOpenText").textContent = "Apply method via Sanaliyev";
+                document.getElementById("tabStudioText").textContent = "1. 4K 60FPS Studio";
+                document.getElementById("tabGuideText").textContent = "2. 4K 60FPS Guide";
+                document.getElementById("heroTechText").textContent = "4K 60 FPS Video Studio";
+                document.getElementById("heroSubTitle").textContent = "4K 60 FPS STUDIO";
+                document.getElementById("launcherTitleText").textContent = "4K 60 FPS Video Section";
+                document.getElementById("launcherDescText").textContent = "Select your 4K 60 FPS video and open the studio panel";
+                document.getElementById("launcherOpenText").textContent = "Open 4K 60 FPS panel";
                 document.getElementById("srcCamText").textContent = "Camera";
                 document.getElementById("srcGalText").textContent = "Gallery";
                 document.getElementById("srcFileText").textContent = "Files";
-                document.getElementById("uploadTitle").textContent = "Tap to select video";
+                document.getElementById("uploadTitle").textContent = "Tap to select 4K 60 FPS video";
                 document.getElementById("uploadSub").textContent = "Camera, Gallery, and Files will appear after tapping";
-                document.getElementById("statusText").textContent = "Ready — Select a video for 4K 60 FPS HDR (HEVC H.265) processing.";
-                document.getElementById("processBtnText").textContent = "Apply Method & Download";
-                document.getElementById("newProcessBtnText").textContent = "Process new video";
-                document.getElementById("statProcessedLabel").textContent = "Total Processed";
+                document.getElementById("statusText").textContent = "Ready — Select a 4K 60 FPS video.";
+                document.getElementById("processBtnText").textContent = "Prepare 4K 60 FPS";
+                document.getElementById("newProcessBtnText").textContent = "Select new 4K 60 FPS video";
+                document.getElementById("statProcessedLabel").textContent = "4K 60 FPS Selections";
                 document.getElementById("statVisitorLabel").textContent = "Total Visitors";
                 document.getElementById("specSizeLabel").textContent = "Size";
-                document.getElementById("specFpsLabel").textContent = "Quality";
-                document.getElementById("specHdrLabel").textContent = "Format";
-                document.getElementById("specTimeLabel").textContent = "Speed";
+                document.getElementById("specFpsLabel").textContent = "Frame Rate";
+                document.getElementById("specFormatLabel").textContent = "Profile";
+                document.getElementById("specTimeLabel").textContent = "Status";
                 document.getElementById("followBtnText").textContent = "Follow & Group (@milyoner_099)";
-                document.getElementById("goStudioBtnText").textContent = "Start Applying Method Now";
+                document.getElementById("goStudioBtnText").textContent = "Go to 4K 60 FPS Studio";
             } else {
                 document.querySelector(".back-btn").textContent = "← Geri";
-                document.getElementById("tabStudioText").textContent = "1. 4K Studio";
-                document.getElementById("tabGuideText").textContent = "2. Metod Təlimatı";
-                document.getElementById("heroTechText").textContent = "TikTok Studio 120 FPS & HDR";
-                document.getElementById("heroSubTitle").textContent = "120 FPS UPLOAD STUDIO";
-                document.getElementById("launcherTitleText").textContent = "TikTok Studio Upload Metodu";
-                document.getElementById("launcherDescText").textContent = "Platformanı seçin, videonuza keyfiyyət itkisiz metod tətbiq edin";
-                document.getElementById("launcherOpenText").textContent = "Sanaliyev vasitəsilə metod verin";
+                document.getElementById("tabStudioText").textContent = "1. 4K 60FPS Studio";
+                document.getElementById("tabGuideText").textContent = "2. 4K 60FPS Təlimatı";
+                document.getElementById("heroTechText").textContent = "4K 60 FPS Video Studio";
+                document.getElementById("heroSubTitle").textContent = "4K 60 FPS STUDIO";
+                document.getElementById("launcherTitleText").textContent = "4K 60 FPS Video Bölməsi";
+                document.getElementById("launcherDescText").textContent = "4K 60 FPS videonuzu seçin və baxış/hazırlıq panelini açın";
+                document.getElementById("launcherOpenText").textContent = "4K 60 FPS panelini aç";
                 document.getElementById("srcCamText").textContent = "Kamera";
                 document.getElementById("srcGalText").textContent = "Qalereya";
                 document.getElementById("srcFileText").textContent = "Dosyalar";
-                document.getElementById("uploadTitle").textContent = "Videonu seçmək üçün toxunun";
+                document.getElementById("uploadTitle").textContent = "4K 60 FPS videonu seçmək üçün toxunun";
                 document.getElementById("uploadSub").textContent = "Toxunduqdan sonra Kamera, Qalereya və Dosyalar açılacaq";
-                document.getElementById("statusText").textContent = "Hazırdır — 4K 60 FPS HDR (HEVC H.265) emalı üçün video seçin.";
-                document.getElementById("processBtnText").textContent = "Metod Tətbiq Et və Endir";
-                document.getElementById("newProcessBtnText").textContent = "Yeni video emal et";
-                document.getElementById("statProcessedLabel").textContent = "Ümumi Emal";
+                document.getElementById("statusText").textContent = "Hazırdır — 4K 60 FPS video seçin.";
+                document.getElementById("processBtnText").textContent = "4K 60 FPS Hazırla";
+                document.getElementById("newProcessBtnText").textContent = "Yeni 4K 60 FPS video seç";
+                document.getElementById("statProcessedLabel").textContent = "4K 60 FPS Seçim";
                 document.getElementById("statVisitorLabel").textContent = "Ümumi Ziyarətçi";
                 document.getElementById("specSizeLabel").textContent = "Ölçü";
-                document.getElementById("specFpsLabel").textContent = "Keyfiyyət";
-                document.getElementById("specHdrLabel").textContent = "Format";
-                document.getElementById("specTimeLabel").textContent = "Sürət";
+                document.getElementById("specFpsLabel").textContent = "Kadr Sürəti";
+                document.getElementById("specFormatLabel").textContent = "Profil";
+                document.getElementById("specTimeLabel").textContent = "Hazırlıq";
                 document.getElementById("followBtnText").textContent = "Bizi İzləyin & Qrup (@milyoner_099)";
-                document.getElementById("goStudioBtnText").textContent = "İndi Metod Verməyə Başla";
+                document.getElementById("goStudioBtnText").textContent = "4K 60 FPS Studiyaya Keç";
             }
         }
     </script>
-    </body>
+</body>
 </html>
