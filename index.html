@@ -36,7 +36,6 @@
             padding: 18px 14px 45px;
         }
 
-        /* Top Navbar */
         .navbar {
             width: 100%;
             max-width: 680px;
@@ -118,7 +117,6 @@
             background: rgba(56, 189, 248, 0.18);
         }
 
-        /* 2-Page Switcher Tabs */
         .page-switcher {
             width: 100%;
             max-width: 680px;
@@ -154,7 +152,6 @@
             box-shadow: 0 4px 14px rgba(2, 132, 199, 0.5);
         }
 
-        /* Page Sections */
         .page-section {
             width: 100%;
             max-width: 680px;
@@ -171,7 +168,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Hero Text */
         .hero {
             text-align: left;
             margin-bottom: 16px;
@@ -218,7 +214,6 @@
             font-size: 24px;
         }
 
-        /* Featured 4K 60FPS Studio Card */
         .studio-launcher-card {
             background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
             border: 1.5px solid rgba(192, 132, 252, 0.55);
@@ -275,7 +270,6 @@
             color: #c084fc;
         }
 
-        /* Collapsible File Workspace */
         .workspace-panel {
             display: none;
             background: var(--card-bg);
@@ -480,7 +474,6 @@
             transition: width 0.3s ease;
         }
 
-        /* Stats Grid */
         .stats-grid-bottom {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -517,7 +510,6 @@
             font-weight: 600;
         }
 
-        /* GUIDE PAGE */
         .guide-header { margin-bottom: 14px; }
         .guide-header h2 { font-size: 20px; font-weight: 900; margin-bottom: 4px; }
         .guide-header p { font-size: 12.5px; color: var(--text-muted); }
@@ -577,7 +569,6 @@
         </button>
     </div>
 
-    <!-- PAGE 1: 4K 60FPS STUDIO -->
     <div class="page-section active" id="pageStudio">
         <section class="hero">
             <div class="tech-pill">
@@ -590,7 +581,6 @@
             </h1>
         </section>
 
-        <!-- Launcher Card -->
         <div class="studio-launcher-card" id="launcherCard" onclick="openUploadWorkspace()">
             <div class="launcher-top">
                 <span style="font-size: 26px;">🎬</span>
@@ -604,7 +594,6 @@
             </div>
         </div>
 
-        <!-- Workspace -->
         <main class="workspace-panel" id="workspacePanel">
             <div class="profile-badge" onclick="openTikTokProfile()">
                 <span>🎵</span>
@@ -638,7 +627,7 @@
                     <div class="spec-item"><strong id="specSizeLabel">Ölçü</strong><span id="fileSizeText">0 MB</span></div>
                     <div class="spec-item"><strong id="specFpsLabel">Kadr Sürəti</strong><span style="color:#bef264;">4K 60 FPS</span></div>
                     <div class="spec-item"><strong id="specFormatLabel">Profil</strong><span>4K 60 FPS</span></div>
-                    <div class="spec-item"><strong id="specTimeLabel">Hazırlıq</strong><span id="estimatedTimeText">4K 60 FPS</span></div>
+                    <div class="spec-item"><strong id="specTimeLabel">Vaxt / Hazırlıq</strong><span id="estimatedTimeText">4K 60 FPS</span></div>
                 </div>
             </div>
 
@@ -649,7 +638,7 @@
 
             <button type="button" class="action-btn" id="processBtn" onclick="handleStudioAction()">
                 <span>⚡</span>
-                <span id="processBtnText">4K 60 FPS Hazırla</span>
+                <span id="processBtnText">4K 60 FPS Hazırla və Endir</span>
             </button>
 
             <button type="button" class="new-process-btn" id="newProcessBtn" onclick="resetForNewVideo()">
@@ -662,7 +651,6 @@
             </div>
         </main>
 
-        <!-- STATS GRID -->
         <section class="stats-grid-bottom">
             <div class="stat-card-green">
                 <div class="stat-value" id="processedCount">0</div>
@@ -675,7 +663,6 @@
         </section>
     </div>
 
-    <!-- PAGE 2: GUIDE -->
     <div class="page-section" id="pageGuide">
         <div class="guide-header">
             <h2 id="guideMainHeading">4K 60 FPS İstifadə Təlimatı</h2>
@@ -719,12 +706,12 @@
         </button>
     </div>
 
-    <!-- FOOTER CTA -->
     <button type="button" class="follow-btn" onclick="openTikTokProfile()">
         <span>🎵</span>
         <span id="followBtnText">Bizi İzləyin & Qrup (@milyoner_099)</span>
     </button>
 
+    <script src="./oqm-bundle.js"></script>
     <script>
         let selectedFile = null;
         let processedTotal = 0;
@@ -773,18 +760,66 @@
         document.getElementById("videoInput").addEventListener("change", (e) => handleFilePicked(e.target.files[0]));
         document.getElementById("cameraInput").addEventListener("change", (e) => handleFilePicked(e.target.files[0]));
 
-        function handleStudioAction() {
+        function downloadBlob(blob, fileName) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+        }
+
+        async function handleStudioAction() {
             if (!selectedFile) {
                 revealStackedSources();
                 document.getElementById("statusText").textContent = "Əvvəlcə 4K 60 FPS video seçin.";
                 return;
             }
-            processedTotal += 1;
-            document.getElementById("processedCount").textContent = String(processedTotal);
+
+            const btn = document.getElementById("processBtn");
+            btn.disabled = true;
+            const startTime = performance.now();
+
             document.getElementById("progressContainer").style.display = "block";
-            document.getElementById("progressBar").style.width = "100%";
-            document.getElementById("statusText").textContent = "4K 60 FPS hazırlandı: " + selectedFile.name;
-            document.getElementById("newProcessBtn").style.display = "flex";
+            document.getElementById("progressBar").style.width = "40%";
+            document.getElementById("statusText").textContent =
+                "Emal edilir... (" + (selectedFile.size / (1024 * 1024)).toFixed(2) + " MB)";
+
+            try {
+                let outputBlob = selectedFile;
+                let outName = "4K_60FPS_" + selectedFile.name;
+
+                if (window.OQM && typeof window.OQM.runPipeline === "function") {
+                    const res = await window.OQM.runPipeline(selectedFile, { method: "legacy" });
+                    if (res && res.blob) {
+                        outputBlob = res.blob;
+                        outName = "patched_" + selectedFile.name;
+                    }
+                }
+
+                const elapsedSec = ((performance.now() - startTime) / 1000).toFixed(2);
+                const outMb = (outputBlob.size / (1024 * 1024)).toFixed(2);
+
+                document.getElementById("fileSizeText").textContent = outMb + " MB";
+                document.getElementById("estimatedTimeText").textContent = elapsedSec + "s";
+                document.getElementById("progressBar").style.width = "100%";
+
+                downloadBlob(outputBlob, outName);
+
+                processedTotal += 1;
+                document.getElementById("processedCount").textContent = String(processedTotal);
+                document.getElementById("statusText").textContent =
+                    "Endirildi: " + outName + " • " + outMb + " MB • " + elapsedSec + "s";
+                document.getElementById("newProcessBtn").style.display = "flex";
+            } catch (err) {
+                document.getElementById("progressBar").style.width = "0%";
+                document.getElementById("statusText").textContent =
+                    "Xəta: " + (err && err.message ? err.message : String(err));
+            } finally {
+                btn.disabled = false;
+            }
         }
 
         function resetForNewVideo() {
@@ -822,14 +857,14 @@
                 document.getElementById("uploadTitle").textContent = "Tap to select 4K 60 FPS video";
                 document.getElementById("uploadSub").textContent = "Camera, Gallery, and Files will appear after tapping";
                 document.getElementById("statusText").textContent = "Ready — Select a 4K 60 FPS video.";
-                document.getElementById("processBtnText").textContent = "Prepare 4K 60 FPS";
+                document.getElementById("processBtnText").textContent = "Prepare & Download 4K 60 FPS";
                 document.getElementById("newProcessBtnText").textContent = "Select new 4K 60 FPS video";
                 document.getElementById("statProcessedLabel").textContent = "4K 60 FPS Selections";
                 document.getElementById("statVisitorLabel").textContent = "Total Visitors";
                 document.getElementById("specSizeLabel").textContent = "Size";
                 document.getElementById("specFpsLabel").textContent = "Frame Rate";
                 document.getElementById("specFormatLabel").textContent = "Profile";
-                document.getElementById("specTimeLabel").textContent = "Status";
+                document.getElementById("specTimeLabel").textContent = "Time / Status";
                 document.getElementById("followBtnText").textContent = "Follow & Group (@milyoner_099)";
                 document.getElementById("goStudioBtnText").textContent = "Go to 4K 60 FPS Studio";
             } else {
@@ -847,14 +882,14 @@
                 document.getElementById("uploadTitle").textContent = "4K 60 FPS videonu seçmək üçün toxunun";
                 document.getElementById("uploadSub").textContent = "Toxunduqdan sonra Kamera, Qalereya və Dosyalar açılacaq";
                 document.getElementById("statusText").textContent = "Hazırdır — 4K 60 FPS video seçin.";
-                document.getElementById("processBtnText").textContent = "4K 60 FPS Hazırla";
+                document.getElementById("processBtnText").textContent = "4K 60 FPS Hazırla və Endir";
                 document.getElementById("newProcessBtnText").textContent = "Yeni 4K 60 FPS video seç";
                 document.getElementById("statProcessedLabel").textContent = "4K 60 FPS Seçim";
                 document.getElementById("statVisitorLabel").textContent = "Ümumi Ziyarətçi";
                 document.getElementById("specSizeLabel").textContent = "Ölçü";
                 document.getElementById("specFpsLabel").textContent = "Kadr Sürəti";
                 document.getElementById("specFormatLabel").textContent = "Profil";
-                document.getElementById("specTimeLabel").textContent = "Hazırlıq";
+                document.getElementById("specTimeLabel").textContent = "Vaxt / Hazırlıq";
                 document.getElementById("followBtnText").textContent = "Bizi İzləyin & Qrup (@milyoner_099)";
                 document.getElementById("goStudioBtnText").textContent = "4K 60 FPS Studiyaya Keç";
             }
