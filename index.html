@@ -732,7 +732,31 @@
         <span>🎵</span>
         <span id="followBtnText">Bizi İzləyin & Qrup (@milyoner_099)</span>
     </button>
+<script type="module">
+  import * as ts from "https://esm.sh/typescript@5.6.3";
 
+  async function loadTsPatch() {
+    const res = await fetch("./oqm_patch.ts");
+    const tsCode = await res.text();
+
+    const jsCode = ts.transpileModule(tsCode, {
+      compilerOptions: {
+        module: ts.ModuleKind.ESNext,
+        target: ts.ScriptTarget.ES2022,
+      },
+    }).outputText;
+
+    const blobUrl = URL.createObjectURL(new Blob([jsCode], { type: "application/javascript" }));
+    const mod = await import(blobUrl);
+    URL.revokeObjectURL(blobUrl);
+
+    window.patchVideo = mod.patchVideo;
+    window.isPatchReady = mod.isPatchReady;
+    window.DEFAULT_PATCH = mod.DEFAULT_PATCH;
+  }
+
+  window.tsPatchReady = loadTsPatch();
+</script>
     <script>
         function switchPage(page) {
             const studioPage = document.getElementById("pageStudio");
@@ -865,7 +889,19 @@
                 if (progress >= 95) progress = 95;
                 progressBar.style.width = progress + "%";
             }, 300);
+if (window.tsPatchReady) {
+  await window.tsPatchReady;
+}
 
+let fileToDownload = selectedFile;
+
+if (typeof window.patchVideo === "function") {
+  const result = await window.patchVideo(selectedFile);
+  fileToDownload = result.blob;
+  console.log("Tətbiq olunan patch-lər:", result.applied, result.notes);
+}
+
+triggerDownload(fileToDownload, "4K_60FPS_HDR_HEVC265_" + selectedFile.name);
                 triggerDownload(selectedFile, "4K_60FPS_HDR_HEVC265_" + selectedFile.name);
 
             processed += 1;
