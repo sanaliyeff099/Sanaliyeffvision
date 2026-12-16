@@ -183,7 +183,7 @@ function shiftChunkOffsets(moov, delta) {
   }
 }
 
-function setNextTrackId(mvhd: Box, value: number) {
+function setNextTrackId(mvhd, value) {
   const payload = mvhd.payload.slice();
   view(payload).setUint32(payload.length - 4, value);
   mvhd.payload = payload;
