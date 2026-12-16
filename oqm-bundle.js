@@ -8,7 +8,7 @@
 
 const CONTAINERS = new Set(["moov", "trak", "mdia", "minf", "stbl", "edts", "dinf", "udta", "mvex"]);
 
-export const CATALOG
+export const CATALOG = [] 
 export const ALL_PATCHES = CATALOG.map((p) => p.id);
 /** The full set the desktop app ships ("reference"): everything except the experimental video decoy. */
 export const REFERENCE = ALL_PATCHES.filter((id) => id !== "decoy-video");
