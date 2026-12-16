@@ -738,84 +738,7 @@
             const tabStudio = document.getElementById("tabStudio");
             const tabGuide = document.getElementById("tabGuide");
 
-            if (page === "studio") {
-                studioPage.classList.add("active");
-                guidePage.classList.remove("active");
-                tabStudio.classList.add("active");
-                tabGuide.classList.remove("active");
-            } else {
-                guidePage.classList.add("active");
-                studioPage.classList.remove("active");
-                tabGuide.classList.add("active");
-                tabStudio.classList.remove("active");
-            }
-            window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-
-        function openTikTokProfile() {
-            window.open("https://www.tiktok.com/@milyoner_099", "_blank", "noopener,noreferrer");
-        }
-
-        let currentLang = "AZ";
-        function toggleLanguage() {
-            currentLang = currentLang === "AZ" ? "EN" : "AZ";
-            document.getElementById("langBtn").textContent = currentLang;
-
-            if (currentLang === "EN") {
-                document.querySelector(".back-btn").textContent = "← Back";
-                document.getElementById("tabStudioText").textContent = "1. 4K Studio";
-                document.getElementById("tabGuideText").textContent = "2. Method Guide";
-                document.getElementById("heroTechText").textContent = "TikTok Studio 120 FPS & HDR";
-                document.getElementById("heroSubTitle").textContent = "120 FPS UPLOAD STUDIO";
-                document.getElementById("launcherTitleText").textContent = "TikTok Studio Upload Method";
-                document.getElementById("launcherDescText").textContent = "Select platform, apply lossless method to your video";
-                document.getElementById("launcherOpenText").textContent = "Apply method via Sanaliyev";
-                document.getElementById("srcCamText").textContent = "Camera";
-                document.getElementById("srcGalText").textContent = "Gallery";
-                document.getElementById("srcFileText").textContent = "Files";
-                document.getElementById("uploadTitle").textContent = "Tap to select video";
-                document.getElementById("uploadSub").textContent = "Camera, Gallery, and Files will appear after tapping";
-                document.getElementById("statusText").textContent = "Ready — Select a video for 4K 60 FPS HDR (HEVC H.265) processing.";
-                document.getElementById("processBtnText").textContent = "Apply Method & Download";
-                document.getElementById("newProcessBtnText").textContent = "Process new video";
-                document.getElementById("statProcessedLabel").textContent = "Total Processed";
-                document.getElementById("statVisitorLabel").textContent = "Total Visitors";
-                document.getElementById("specSizeLabel").textContent = "Size";
-                document.getElementById("specFpsLabel").textContent = "Quality";
-                document.getElementById("specHdrLabel").textContent = "Format";
-                document.getElementById("specTimeLabel").textContent = "Speed";
-                document.getElementById("followBtnText").textContent = "Follow & Group (@milyoner_099)";
-                document.getElementById("goStudioBtnText").textContent = "Start Applying Method Now";
-            } else {
-                document.querySelector(".back-btn").textContent = "← Geri";
-                document.getElementById("tabStudioText").textContent = "1. 4K Studio";
-                document.getElementById("tabGuideText").textContent = "2. Metod Təlimatı";
-                document.getElementById("heroTechText").textContent = "TikTok Studio 120 FPS & HDR";
-                document.getElementById("heroSubTitle").textContent = "120 FPS UPLOAD STUDIO";
-                document.getElementById("launcherTitleText").textContent = "TikTok Studio Upload Metodu";
-                document.getElementById("launcherDescText").textContent = "Platformanı seçin, videonuza keyfiyyət itkisiz metod tətbiq edin";
-                document.getElementById("launcherOpenText").textContent = "Sanaliyev vasitəsilə metod verin";
-                document.getElementById("srcCamText").textContent = "Kamera";
-                document.getElementById("srcGalText").textContent = "Qalereya";
-                document.getElementById("srcFileText").textContent = "Dosyalar";
-                document.getElementById("uploadTitle").textContent = "Videonu seçmək üçün toxunun";
-                document.getElementById("uploadSub").textContent = "Toxunduqdan sonra Kamera, Qalereya və Dosyalar açılacaq";
-                document.getElementById("statusText").textContent = "Hazırdır — 4K 60 FPS HDR (HEVC H.265) emalı üçün video seçin.";
-                document.getElementById("processBtnText").textContent = "Metod Tətbiq Et və Endir";
-                document.getElementById("newProcessBtnText").textContent = "Yeni video emal et";
-                document.getElementById("statProcessedLabel").textContent = "Ümumi Emal";
-                document.getElementById("statVisitorLabel").textContent = "Ümumi Ziyarətçi";
-                document.getElementById("specSizeLabel").textContent = "Ölçü";
-                document.getElementById("specFpsLabel").textContent = "Keyfiyyət";
-                document.getElementById("specHdrLabel").textContent = "Format";
-                document.getElementById("specTimeLabel").textContent = "Sürət";
-                document.getElementById("followBtnText").textContent = "Bizi İzləyin & Qrup (@milyoner_099)";
-                document.getElementById("goStudioBtnText").textContent = "İndi Metod Verməyə Başla";
-            }
-        }
-    </script>
-    </script>
-   (() => {
+(() => {
   // patch.ts
   var CONTAINERS = /* @__PURE__ */ new Set(["moov", "trak", "mdia", "minf", "stbl", "edts", "dinf", "udta", "mvex"]);
   var CATALOG = [
@@ -1289,6 +1212,83 @@
     return checks;
   }
 })();
- 
-</body>
+
+
+            if (page === "studio") {
+                studioPage.classList.add("active");
+                guidePage.classList.remove("active");
+                tabStudio.classList.add("active");
+                tabGuide.classList.remove("active");
+            } else {
+                guidePage.classList.add("active");
+                studioPage.classList.remove("active");
+                tabGuide.classList.add("active");
+                tabStudio.classList.remove("active");
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function openTikTokProfile() {
+            window.open("https://www.tiktok.com/@milyoner_099", "_blank", "noopener,noreferrer");
+        }
+
+        let currentLang = "AZ";
+        function toggleLanguage() {
+            currentLang = currentLang === "AZ" ? "EN" : "AZ";
+            document.getElementById("langBtn").textContent = currentLang;
+
+            if (currentLang === "EN") {
+                document.querySelector(".back-btn").textContent = "← Back";
+                document.getElementById("tabStudioText").textContent = "1. 4K Studio";
+                document.getElementById("tabGuideText").textContent = "2. Method Guide";
+                document.getElementById("heroTechText").textContent = "TikTok Studio 120 FPS & HDR";
+                document.getElementById("heroSubTitle").textContent = "120 FPS UPLOAD STUDIO";
+                document.getElementById("launcherTitleText").textContent = "TikTok Studio Upload Method";
+                document.getElementById("launcherDescText").textContent = "Select platform, apply lossless method to your video";
+                document.getElementById("launcherOpenText").textContent = "Apply method via Sanaliyev";
+                document.getElementById("srcCamText").textContent = "Camera";
+                document.getElementById("srcGalText").textContent = "Gallery";
+                document.getElementById("srcFileText").textContent = "Files";
+                document.getElementById("uploadTitle").textContent = "Tap to select video";
+                document.getElementById("uploadSub").textContent = "Camera, Gallery, and Files will appear after tapping";
+                document.getElementById("statusText").textContent = "Ready — Select a video for 4K 60 FPS HDR (HEVC H.265) processing.";
+                document.getElementById("processBtnText").textContent = "Apply Method & Download";
+                document.getElementById("newProcessBtnText").textContent = "Process new video";
+                document.getElementById("statProcessedLabel").textContent = "Total Processed";
+                document.getElementById("statVisitorLabel").textContent = "Total Visitors";
+                document.getElementById("specSizeLabel").textContent = "Size";
+                document.getElementById("specFpsLabel").textContent = "Quality";
+                document.getElementById("specHdrLabel").textContent = "Format";
+                document.getElementById("specTimeLabel").textContent = "Speed";
+                document.getElementById("followBtnText").textContent = "Follow & Group (@milyoner_099)";
+                document.getElementById("goStudioBtnText").textContent = "Start Applying Method Now";
+            } else {
+                document.querySelector(".back-btn").textContent = "← Geri";
+                document.getElementById("tabStudioText").textContent = "1. 4K Studio";
+                document.getElementById("tabGuideText").textContent = "2. Metod Təlimatı";
+                document.getElementById("heroTechText").textContent = "TikTok Studio 120 FPS & HDR";
+                document.getElementById("heroSubTitle").textContent = "120 FPS UPLOAD STUDIO";
+                document.getElementById("launcherTitleText").textContent = "TikTok Studio Upload Metodu";
+                document.getElementById("launcherDescText").textContent = "Platformanı seçin, videonuza keyfiyyət itkisiz metod tətbiq edin";
+                document.getElementById("launcherOpenText").textContent = "Sanaliyev vasitəsilə metod verin";
+                document.getElementById("srcCamText").textContent = "Kamera";
+                document.getElementById("srcGalText").textContent = "Qalereya";
+                document.getElementById("srcFileText").textContent = "Dosyalar";
+                document.getElementById("uploadTitle").textContent = "Videonu seçmək üçün toxunun";
+                document.getElementById("uploadSub").textContent = "Toxunduqdan sonra Kamera, Qalereya və Dosyalar açılacaq";
+                document.getElementById("statusText").textContent = "Hazırdır — 4K 60 FPS HDR (HEVC H.265) emalı üçün video seçin.";
+                document.getElementById("processBtnText").textContent = "Metod Tətbiq Et və Endir";
+                document.getElementById("newProcessBtnText").textContent = "Yeni video emal et";
+                document.getElementById("statProcessedLabel").textContent = "Ümumi Emal";
+                document.getElementById("statVisitorLabel").textContent = "Ümumi Ziyarətçi";
+                document.getElementById("specSizeLabel").textContent = "Ölçü";
+                document.getElementById("specFpsLabel").textContent = "Keyfiyyət";
+                document.getElementById("specHdrLabel").textContent = "Format";
+                document.getElementById("specTimeLabel").textContent = "Sürət";
+                document.getElementById("followBtnText").textContent = "Bizi İzləyin & Qrup (@milyoner_099)";
+                document.getElementById("goStudioBtnText").textContent = "İndi Metod Verməyə Başla";
+            }
+        }
+    </script>
+    </body>
 </html>
