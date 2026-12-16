@@ -840,7 +840,7 @@
             fileInfoBox.style.display = "block";
             document.getElementById("stackedSources").classList.remove("show");
         }
-
+let interval = null;
         async function startProcessing() {
             if (!selectedFile) {
                 document.getElementById("stackedSources").classList.add("show");
