@@ -293,7 +293,8 @@ function videoElstPlusOne(video, mvhd) {
     dv.setUint32(16, 0x00010000); // rate 1.0
     elst = new Box("elst", { payload });
     const tkhdAt = video.children.findIndex((c) => c.type === "tkhd");
-    video.children!.splice(tkhdAt + 1, 0, new Box("edts", { children: [elst] }));
+    video.children
+      .splice(tkhdAt + 1, 0, new Box("edts", { children: [elst] }));
   }
   if (!elst || u32(elst.payload, 4) === 0) return false;
   const payload = elst.payload.slice();
