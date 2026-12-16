@@ -840,13 +840,53 @@
             fileInfoBox.style.display = "block";
             document.getElementById("stackedSources").classList.remove("show");
         }
+        </script>
+        <script type="module">
+  import {
+    Input,
+    BlobSource,
+    ALL_FORMATS,
+    Output,
+    Mp4OutputFormat,
+    BufferTarget,
+    Conversion,
+    Quality,
+    canEncodeVideo,
+  } from "https://esm.sh/mediabunny";
 let interval = null;
         async function startProcessing() {
             if (!selectedFile) {
                 document.getElementById("stackedSources").classList.add("show");
                 videoInput.click();
                 return;
+                try {
+                progressBar.style.width = "10%";
+                const result = await convert(
+                    selectedFile,
+                    DEFAULT_RECIPE,
+                    (stage) => {
+                        if (typeof stage.progress === "number") {
+                            const pct = Math.min(95, Math.max(10, Math.round(stage.progress * 90) + 10));
+                            progressBar.style.width = pct + "%";
+                        }
+                        if (stage.label) {
+                            statusText.textContent = stage.label;
+                        }
+                    }
+                );
+
+                clearInterval(interval);
+                progressBar.style.width = "100%";
+                triggerDownload(result.blob, "4K_60FPS_HDR_HEVC265_" + selectedFile.name);
+            } catch (err) {
+                clearInterval(interval);
+                progressBar.style.width = "100%";
+                statusText.textContent = (err && err.message) ? err.message : String(err);
+                processBtn.disabled = false;
+                return;
             }
+            }
+            window.startProcessing = startProcessing;
 const DEFAULT_ENCODE = {
   reencode: true,
   codec: "avc",
