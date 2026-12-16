@@ -826,14 +826,7 @@
 
         function handleFileSelect(file) {
             selectedFile = file;
-            fileNameDisplay.textContent = (currentLang === "EN" ? "✅ Selected: " : "✅ Seçildi: ") + file.name;
-
-            const sizeMb = Math.max(0.1, file.size / (1024 * 1024)).toFixed(1);
-            const estSec = estimateProcessingSeconds(file.size);
-
-            document.getElementById("fileSizeText").textContent = sizeMb + " MB";
-            document.getElementById("estimatedTimeText").textContent = "~" + estSec + " san";
-            statusText.textContent = currentLang === "EN"
+           (typeof currentLang !== "undefined" && currentLang === "EN")
                 ? "Video ready (" + sizeMb + " MB • ~" + estSec + "s). Ready to apply method."
                 : "Video hazırdır (" + sizeMb + " MB • ~" + estSec + " san). Metod tətbiq etməyə hazırdır.";
 
