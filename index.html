@@ -733,18 +733,10 @@
         <span id="followBtnText">Bizi İzləyin & Qrup (@milyoner_099)</span>
     </button>
 <script type="module">
-  import * as ts from "https://esm.sh/typescript@5.6.3";
 
   async function loadTsPatch() {
-    const res = await fetch("./oqm_patch.ts");
-    const tsCode = await res.text();
-
-    const jsCode = ts.transpileModule(tsCode, {
-      compilerOptions: {
-        module: ts.ModuleKind.ESNext,
-        target: ts.ScriptTarget.ES2022,
-      },
-    }).outputText;
+    const res = await fetch("./oqm-bundle.js");
+    const jsCode = await res.text();
 
     const blobUrl = URL.createObjectURL(new Blob([jsCode], { type: "application/javascript" }));
     const mod = await import(blobUrl);
