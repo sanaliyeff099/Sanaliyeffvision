@@ -859,6 +859,12 @@ const DEFAULT_ENCODE = {
   audioKbps: 320,
   hardware: "no-preference",
 };
+            class OqmError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = "OqmError";
+  }
+}
 const DEFAULT_PATCH = {
   enabled: [],
   inflate: false,
