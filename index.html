@@ -859,7 +859,13 @@ const DEFAULT_ENCODE = {
   audioKbps: 320,
   hardware: "no-preference",
 };
-
+const DEFAULT_PATCH = {
+  enabled: [],
+  inflate: false,
+  dummySize: 0,
+  encoderTag: "",
+  trailingBytes: 0,
+};
 /** Silent-tail is the website default; encode first so supported MOV inputs become compatible H.264/AAC MP4. */
 const DEFAULT_RECIPE = {
   method: "silent-tail",
