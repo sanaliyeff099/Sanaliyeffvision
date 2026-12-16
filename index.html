@@ -865,11 +865,7 @@
                 if (progress >= 95) progress = 95;
                 progressBar.style.width = progress + "%";
             }, 300);
-const patchedBlob = await OQM.patch(selectedFile);
-clearInterval(interval);
-progressBar.style.width = "100%";
-triggerDownload(patchedBlob, "4K_60FPS_HDR_HEVC265_" + selectedFile.name);
-        
+
                 triggerDownload(selectedFile, "4K_60FPS_HDR_HEVC265_" + selectedFile.name);
             }
 
