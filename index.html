@@ -1,11 +1,9 @@
 <!DOCTYPE html>
 <html lang="az">
-<head> <meta name="google-site-verification" content="Vb0YjWfSSwzoRweDvRxJbgF4zr4IYAZJn8wzKInZBpA" />
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SANALİYEFF VISION — 4k 120 FPS UPLOAD STUDIO</title>
-    <meta name="description" content="Sanaliyeffvision — 4K SANALİYEFF VISION və 120 FPS video paylaşım, baxış səhifəsi." />
-    <meta name="keywords" content="sanaliyeffvision, sanaliyev vision, 4K sanaliyeff, 120 fps, video studio" />
+    <title>4K SANALİYEFF VISION — 120 FPS UPLOAD STUDIO</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -754,622 +752,6 @@
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
-        function resetToHome() {
-            selectedFile = null;
-            videoInput.value = "";
-            cameraInput.value = "";
-            fileInfoBox.style.display = "none";
-            newProcessBtn.style.display = "none";
-            processBtn.style.display = "flex";
-            processBtn.disabled = false;
-            document.getElementById("progressContainer").style.display = "none";
-            document.getElementById("progressBar").style.width = "0%";
-            document.getElementById("stackedSources").classList.remove("show");
-            document.getElementById("workspacePanel").classList.remove("open");
-            statusText.textContent = currentLang === "EN"
-                ? "Ready — Select a video for 4K 60 FPS HDR (HEVC H.265) processing."
-                : "Hazırdır — 4K 60 FPS HDR (HEVC H.265) emalı üçün video seçin.";
-            switchPage("studio");
-        }
-
-        function openUploadWorkspace() {
-            const panel = document.getElementById("workspacePanel");
-            panel.classList.add("open");
-            panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }
-
-        function revealStackedSources() {
-            const sources = document.getElementById("stackedSources");
-            sources.classList.toggle("show");
-        }
-
-        // Stats Logic
-        let processed = parseInt(localStorage.getItem("sanaliyeff_processed") || "0", 10);
-        let visitors = parseInt(localStorage.getItem("sanaliyeff_visitors") || "1", 10);
-        if (!sessionStorage.getItem("visited_session")) {
-            visitors += 1;
-            localStorage.setItem("sanaliyeff_visitors", visitors);
-            sessionStorage.setItem("visited_session", "true");
-        }
-        document.getElementById("processedCount").textContent = processed;
-        document.getElementById("visitorCount").textContent = visitors;
-
-        const videoInput = document.getElementById("videoInput");
-        const cameraInput = document.getElementById("cameraInput");
-        const fileNameDisplay = document.getElementById("fileNameDisplay");
-        const statusText = document.getElementById("statusText");
-        const fileInfoBox = document.getElementById("fileInfoBox");
-        const newProcessBtn = document.getElementById("newProcessBtn");
-        const processBtn = document.getElementById("processBtn");
-        let selectedFile = null;
-
-        function triggerInput(type) {
-            if (type === "camera") {
-                cameraInput.click();
-            } else {
-                videoInput.click();
-            }
-        }
-
-        videoInput.addEventListener("change", (e) => {
-            if (e.target.files.length > 0) handleFileSelect(e.target.files[0]);
-        });
-
-        cameraInput.addEventListener("change", (e) => {
-            if (e.target.files.length > 0) handleFileSelect(e.target.files[0]);
-        });
-
-        function estimateProcessingSeconds(sizeBytes) {
-            const mb = sizeBytes / (1024 * 1024);
-            return Math.max(4, Math.min(45, Math.round(4 + mb * 0.1)));
-        }
-
-        function handleFileSelect(file) {
-            selectedFile = file;
-           (typeof currentLang !== "undefined" && currentLang === "EN")
-                ? "Video ready (" + sizeMb + " MB • ~" + estSec + "s). Ready to apply method."
-                : "Video hazırdır (" + sizeMb + " MB • ~" + estSec + " san). Metod tətbiq etməyə hazırdır.";
-
-            fileInfoBox.style.display = "block";
-            document.getElementById("stackedSources").classList.remove("show");
-        }
-        </script>
-        <script type="module">
-  import {
-    Input,
-    BlobSource,
-    ALL_FORMATS,
-    Output,
-    Mp4OutputFormat,
-    BufferTarget,
-    Conversion,
-    Quality,
-    canEncodeVideo,
-  } from "https://esm.sh/mediabunny";
-let interval = null;
-        async function startProcessing() {
-            if (!selectedFile) {
-                document.getElementById("stackedSources").classList.add("show");
-                videoInput.click();
-                return;
-                try {
-                progressBar.style.width = "10%";
-                const result = await convert(
-                    selectedFile,
-                    DEFAULT_RECIPE,
-                    (stage) => {
-                        if (typeof stage.progress === "number") {
-                            const pct = Math.min(95, Math.max(10, Math.round(stage.progress * 90) + 10));
-                            progressBar.style.width = pct + "%";
-                        }
-                        if (stage.label) {
-                            statusText.textContent = stage.label;
-                        }
-                    }
-                );
-
-                clearInterval(interval);
-                progressBar.style.width = "100%";
-                triggerDownload(result.blob, "4K_60FPS_HDR_HEVC265_" + selectedFile.name);
-            } catch (err) {
-                clearInterval(interval);
-                progressBar.style.width = "100%";
-                statusText.textContent = (err && err.message) ? err.message : String(err);
-                processBtn.disabled = false;
-                return;
-            }
-            }
-            window.startProcessing = startProcessing;
-const DEFAULT_ENCODE = {
-  reencode: true,
-  codec: "avc",
-  rate: "quantizer",
-  quantizer: 17,
-  mbps: 20,
-  size: "original",
-  fps: null,
-  keyframeSec: 2,
-  audioKbps: 320,
-  hardware: "no-preference",
-};
-            class OqmError extends Error {
-  constructor(message) {
-    super(message);
-    this.name = "OqmError";
-  }
-}
-const DEFAULT_PATCH = {
-  enabled: [],
-  inflate: false,
-  dummySize: 0,
-  encoderTag: "",
-  trailingBytes: 0,
-};
-/** Silent-tail is the website default; encode first so supported MOV inputs become compatible H.264/AAC MP4. */
-const DEFAULT_RECIPE = {
-  method: "silent-tail",
-  encode: DEFAULT_ENCODE,
-  patch: { ...DEFAULT_PATCH, enabled: [] },
-};
-
-/** Compare effective settings, not JSON property order or options the selected method does not use. */
-function sameRecipe(a, b) {
-  const method = a.method ?? "legacy";
-  if (method !== (b.method ?? "legacy") || a.encode.reencode !== b.encode.reencode) return false;
-  if (a.encode.reencode) {
-    const keys = ["codec", "rate", "size", "fps", "keyframeSec", "audioKbps", "hardware"];
-    if (a.encode.rate === "quantizer") keys.push("quantizer");
-    if (a.encode.rate === "bitrate") keys.push("mbps");
-    if (keys.some((key) => a.encode[key] !== b.encode[key])) return false;
-  }
-  if (method === "silent-tail") return true;
-  const keys = ["inflate", "dummySize", "encoderTag", "trailingBytes"];
-  return (
-    keys.every((key) => a.patch[key] === b.patch[key]) &&
-    JSON.stringify([...new Set(a.patch.enabled)].sort()) === JSON.stringify([...new Set(b.patch.enabled)].sort())
-  );
-}
-
-/** Codecs an MP4 can keep as-is when this browser can't rebuild the video. */
-const KEEPABLE = ["avc", "hevc"];
-
-/** This machine lacks a decoder or encoder; the file itself may still be fine to patch. */
-class CannotReencode extends OqmError {}
-class UnsupportedHdrReencode extends OqmError {}
-
-const even = (n) => Math.max(2, Math.round(n / 2) * 2);
-
-async function probe(blob) {
-  const input = new Input({ source: new BlobSource(blob), formats: ALL_FORMATS });
-  try {
-    const video = await input.getPrimaryVideoTrack();
-    if (!video) throw new OqmError("No video track found in this file.");
-    const stats = await video.computePacketStats();
-    const audio = await input.getPrimaryAudioTrack();
-    return {
-      videoCodec: video.codec ?? "unknown",
-      width: video.displayWidth,
-      height: video.displayHeight,
-      fps: stats.averagePacketRate,
-      duration: await video.computeDuration(),
-      codec: (await video.getCodecParameterString()) ?? video.codec ?? "unknown",
-      packets: stats.packetCount,
-      hasAudio: !!audio,
-      channels: audio?.numberOfChannels ?? 0,
-      mbps: stats.averageBitrate / 1e6,
-      hdr: await video.hasHighDynamicRange(),
-    };
-  } catch (error) {
-    if (error instanceof OqmError) throw error;
-    throw new OqmError(
-      "This file couldn't be read as a video. Check that it plays locally and is fully downloaded, then try a fresh SDR H.264 MP4 export with AAC stereo audio."
-    );
-  } finally {
-    input.dispose();
-  }
-}
-
-function targetSize(src, mode) {
-  if (mode === "original") return {};
-  const target = Number(mode.split("-")[1]);
-  const short = Math.min(src.width, src.height);
-  if (short <= target) return {};
-  const scale = target / short;
-  return { width: even(src.width * scale), height: even(src.height * scale) };
-}
-
-function targetFrameRate(sourceFps, mode) {
-  if (mode === "source-max-60") return sourceFps > 60 ? 60 : undefined;
-  return mode ?? undefined;
-}
-
-function quality(e, width, height, fps) {
-  // Bitrate fallback for browsers without quantizer encoding: ~0.25 bits per pixel per frame, capped at 40 Mbps.
-  const fallback = Math.min(40e6, Math.round(width * height * fps * 0.25));
-  if (e.rate === "quantizer") return new Quality({ quantizer: e.quantizer, bitrate: fallback });
-  if (e.rate === "bitrate") return new Quality({ bitrate: Math.round(e.mbps * 1e6) });
-  return new Quality(e.rate);
-}
-
-let proresDecoderReady;
-
-/** Load the local software decoder only for ProRes inputs, before capability checks cache their result. */
-async function prepareInputDecoders(input, onStage = () => {}, signal) {
-  onStage({ id: "decode", label: "Checking input codecs", progress: null });
-  const video = await input.getPrimaryVideoTrack();
-  if (video?.codec === "prores") {
-    onStage({ id: "decode", label: "Loading ProRes support", progress: null });
-    proresDecoderReady ??= import("@mediabunny/prores")
-      .then(({ registerProresDecoder }) => {
-        registerProresDecoder();
-      })
-      .catch((error) => {
-        proresDecoderReady = undefined;
-        throw error;
-      });
-    try {
-      await proresDecoderReady;
-    } catch {
-      throw new OqmError(
-        "ProRes support couldn't load. Check your connection and retry, or export an H.264 MP4 with AAC audio."
-      );
-    }
-  }
-  if (signal?.aborted) throw new OqmError("Stopped.");
-  if (video && !(await video.canDecode())) {
-    const codec = (await video.getCodecParameterString()) ?? video.codec ?? "unknown";
-    const name = video.codec === "hevc" ? "HEVC / H.265" : video.codec === "avc" ? "H.264" : codec;
-    throw new CannotReencode(
-      `This file contains ${name} video (${codec}), which this browser can't decode on this device. Export an SDR H.264 MP4 with AAC audio, try another browser, or use the desktop app.`
-    );
-  }
-  const audio = await input.getPrimaryAudioTrack();
-  if (audio && !(await audio.canDecode())) {
-    throw new CannotReencode(
-      `This browser can't decode the ${audio.codec ?? "unknown"} audio. Export with AAC audio, or use the desktop app. Your audio hasn't been removed.`
-    );
-  }
-}
-
-async function runConversion(conversion, onStage, stage, signal) {
-  if (signal?.aborted) {
-    await conversion.cancel();
-    throw new OqmError("Stopped.");
-  }
-  const discarded = conversion.discardedTracks.filter((d) => d.track.type === "video" || d.track.type === "audio");
-  if (!conversion.isValid || discarded.length) {
-    const why = discarded.map((d) => `${d.track.type}: ${d.reason.replace(/_/g, " ")}`).join(", ");
-    throw new CannotReencode(
-      `This browser can't convert that file (${why}). Export an SDR H.264 MP4 with AAC audio, or use the desktop app.`
-    );
-  }
-  const abort = () => void conversion.cancel().catch(() => {});
-  signal?.addEventListener("abort", abort);
-  conversion.onProgress = (p) => onStage({ ...stage, progress: p });
-  try {
-    await conversion.execute();
-    if (signal?.aborted) throw new OqmError("Stopped.");
-  } finally {
-    signal?.removeEventListener("abort", abort);
-  }
-}
-
-/** Chrome's AAC encoder fails intermittently above ~160 kbps per channel (mono at 320 kbps errors out), so cap it. */
-const audioBitrate = (kbps, channels) => Math.min(kbps, 160 * Math.max(1, Math.min(channels, 2))) * 1000;
-
-async function reencode(file, src, e, onStage, signal, stereo = false) {
-  try {
-    return await reencodeOnce(file, src, e, audioBitrate(e.audioKbps, stereo ? 2 : src.channels), onStage, signal, stereo);
-  } catch (error) {
-    // One retry at a safe audio bitrate if the browser's audio encoder gave up mid-way.
-    if (signal?.aborted || error instanceof OqmError || !/encod/i.test(String(error)) || !src.hasAudio) throw error;
-    return await reencodeOnce(
-      file,
-      src,
-      e,
-      128_000 * (stereo ? 2 : Math.max(1, Math.min(src.channels, 2))),
-      onStage,
-      signal,
-      stereo
-    );
-  }
-}
-
-async function reencodeOnce(file, src, e, audioBps, onStage, signal, stereo = false) {
-  const stage = { id: "encode", label: "Re-encoding", progress: null };
-  onStage(stage);
-  if (src.hdr) {
-    throw new UnsupportedHdrReencode(
-      "HDR/wide-gamut video needs an SDR export for re-encoding. Export in SDR (Rec. 709) with H.264 video and AAC stereo audio."
-    );
-  }
-  if (typeof VideoEncoder === "undefined") {
-    throw new CannotReencode(
-      "This browser can't encode video. Use a recent Chrome, Edge or Safari, or turn off re-encode in the options."
-    );
-  }
-  const size = targetSize(src, e.size);
-  const width = size.width ?? src.width;
-  const height = size.height ?? src.height;
-  const frameRate = targetFrameRate(src.fps, e.fps);
-  const fps = frameRate ?? src.fps;
-  const videoQuality = quality(e, width, height, fps);
-  if (!(await canEncodeVideo(e.codec, { width, height, frameRate: fps, quality: videoQuality }))) {
-    throw new CannotReencode(
-      `This browser can't encode ${e.codec === "hevc" ? "H.265" : "H.264"} at ${width}x${height}, ${fps.toFixed(2)} fps with these settings. Try Max 1080p or a lower bitrate.`
-    );
-  }
-  const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
-  const output = new Output({ format: new Mp4OutputFormat({ fastStart: "in-memory" }), target: new BufferTarget() });
-  try {
-    await prepareInputDecoders(input, onStage, signal);
-    onStage(stage);
-    const conversion = await Conversion.init({
-      input,
-      output,
-      tracks: "primary",
-      showWarnings: false,
-      video: {
-        codec: e.codec,
-        quality: videoQuality,
-        ...size,
-        fit: size.width ? "contain" : undefined,
-        frameRate,
-        // 0 = long GOP: the reference tool's 9999 frames, which is one keyframe for any TikTok-length clip.
-        keyFrameInterval: e.keyframeSec > 0 ? e.keyframeSec : 9999 / fps,
-        hardwareAcceleration: e.hardware,
-        forceTranscode: true,
-      },
-      audio: {
-        codec: "aac",
-        bitrate: audioBps,
-        sampleRate: 48000,
-        ...(stereo ? { numberOfChannels: 2 } : {}),
-        forceTranscode: true,
-      },
-      // The desktop app strips metadata on export (-map_metadata -1).
-      tags: () => ({}),
-    });
-    await runConversion(conversion, onStage, stage, signal);
-  } finally {
-    input.dispose();
-  }
-  return new Blob([output.target.buffer], { type: "video/mp4" });
-}
-
-/** Stream-copy the primary video + audio into a clean MP4. Only used when the file isn't patchable as-is. */
-async function remux(file, onStage, signal) {
-  const stage = { id: "remux", label: "Repackaging", progress: null };
-  onStage(stage);
-  const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
-  const output = new Output({ format: new Mp4OutputFormat({ fastStart: "in-memory" }), target: new BufferTarget() });
-  try {
-    const conversion = await Conversion.init({
-      input,
-      output,
-      tracks: "primary",
-      copy: { mode: "forced" },
-      showWarnings: false,
-    });
-    if (conversion.discardedTracks.some((d) => d.track.type === "video")) {
-      throw new OqmError("This video's format can't be kept as-is in an MP4. Turn on re-encode in the options.");
-    }
-    await runConversion(conversion, onStage, stage, signal);
-  } finally {
-    input.dispose();
-  }
-  return new Blob([output.target.buffer], { type: "video/mp4" });
-}
-
-/** Keep the encoded video; keep AAC-LC stereo audio too, and convert any other audio to it. No video decoder needed. */
-async function keepVideo(file, audioKbps, onStage, signal) {
-  const stage = { id: "keep-original", label: "Keeping your original video", progress: null };
-  onStage(stage);
-  const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
-  const output = new Output({ format: new Mp4OutputFormat({ fastStart: "in-memory" }), target: new BufferTarget() });
-  try {
-    const video = await input.getPrimaryVideoTrack();
-    const audio = await input.getPrimaryAudioTrack();
-    const ready = (await audio?.getCodecParameterString()) === "mp4a.40.2" && audio?.numberOfChannels === 2;
-    const conversion = await Conversion.init({
-      input,
-      output,
-      tracks: "primary",
-      showWarnings: false,
-      tags: () => ({}),
-      copy: { mode: "preferred", shiftTolerance: Infinity },
-      video: { codec: video?.codec ?? undefined },
-      audio: ready
-        ? { codec: "aac" }
-        : { codec: "aac", bitrate: audioBitrate(audioKbps, 2), sampleRate: 48000, numberOfChannels: 2, forceTranscode: true },
-    });
-    await runConversion(conversion, onStage, stage, signal);
-  } finally {
-    input.dispose();
-  }
-  return new Blob([output.target.buffer], { type: "video/mp4" });
-}
-
-/** QuickTime files describe audio in a way silent-tail can't read; repackaging them as MP4 fixes that. */
-const isQuickTime = async (file) => new TextDecoder().decode(await file.slice(4, 12).arrayBuffer()) === "ftypqt  ";
-
-async function convert(file, recipe, onStage = () => {}, signal, onSource = () => {}) {
-  if (signal?.aborted) throw new OqmError("Stopped.");
-  onStage({ id: "read", label: "Reading your video", progress: null });
-  const src = await probe(file);
-  if (signal?.aborted) throw new OqmError("Stopped.");
-
-  onSource(src.videoCodec);
-  // Say so before a long encode; silent-tail has nothing to extend.
-  if (recipe.method === "silent-tail" && !src.hasAudio) {
-    throw new OqmError(
-      "This video has no audio track, and silent-tail needs one. Add any audio (silence works) in your editor and export again."
-    );
-  }
-
-  let base = file;
-  let fallback;
-  const silent = recipe.method === "silent-tail";
-  if (recipe.encode.reencode) {
-    try {
-      base = await reencode(file, src, recipe.encode, onStage, signal, silent);
-    } catch (error) {
-      // Codec support differs by browser, OS and GPU. Patching doesn't need it, so keep the video instead of stopping.
-      const machine =
-        error instanceof CannotReencode || (!(error instanceof OqmError) && /decod|encod|codec/i.test(String(error)));
-      if (signal?.aborted || !silent) throw error;
-      const hdr = error instanceof UnsupportedHdrReencode;
-      // Patch these files directly to preserve their video track metadata and encoded packets.
-      if (hdr || (machine && src.videoCodec === "av1")) {
-        if (!(await isPatchReady(file)) || (await isQuickTime(file))) {
-          if (hdr) throw error;
-          throw new CannotReencode(
-            "This browser couldn't re-encode the AV1 video. Export an SDR H.264 MP4 with AAC stereo audio, or try Chrome or Edge."
-          );
-        }
-      } else {
-        if (!machine || !KEEPABLE.includes(src.videoCodec)) throw error;
-        try {
-          base = await keepVideo(file, recipe.encode.audioKbps, onStage, signal);
-        } catch {
-          throw signal?.aborted ? new OqmError("Stopped.") : error;
-        }
-      }
-      const e = recipe.encode;
-      const fps = targetFrameRate(src.fps, e.fps);
-      const lost = [
-        targetSize(src, e.size).width && "resolution",
-        fps && Math.abs(fps - src.fps) > 0.01 && "frame rate",
-      ]
-        .filter(Boolean)
-        .join(" and ");
-      const reason = hdr ? "Browser re-encoding requires an SDR source." : "This device couldn't re-encode your video.";
-      fallback = `${reason} OQM kept your original video and patched it.${lost ? ` Your ${lost} setting wasn't applied.` : ""}`;
-    }
-  } else if (silent && (await isQuickTime(file))) {
-    base = await keepVideo(file, recipe.encode.audioKbps, onStage, signal);
-  } else if (!(await isPatchReady(file))) {
-    base = await remux(file, onStage, signal);
-  }
-  if (signal?.aborted) throw new OqmError("Stopped.");
-
-  onStage({ id: "patch", label: "Applying the patch", progress: null });
-  const result = recipe.method === "silent-tail" ? await silentTail(base) : await patchVideo(base, recipe.patch);
-  if (signal?.aborted) throw new OqmError("Stopped.");
-
-  onStage({ id: "verify", label: "Checking the result", progress: null });
-  const before = base === file ? src : await probe(base);
-  const after = await probe(result.blob);
-  if (signal?.aborted) throw new OqmError("Stopped.");
-  const frame = before.fps ? 1 / before.fps : 0.05;
-  const checks = [
-    ...result.checks,
-    {
-      name: "Video dimensions unchanged by patch",
-      ok: after.width === before.width && after.height === before.height,
-      detail: `${before.width}x${before.height} -> ${after.width}x${after.height}`,
-    },
-    {
-      name: "Video frame rate unchanged by patch",
-      ok: Math.abs(after.fps - before.fps) < 0.01,
-      detail: `${before.fps.toFixed(3)} -> ${after.fps.toFixed(3)} fps`,
-    },
-    {
-      name: "Same number of video packets",
-      ok: after.packets === before.packets,
-      detail: `${before.packets} -> ${after.packets}`,
-    },
-    {
-      name: "Video duration within 1 frame",
-      ok: Math.abs(after.duration - before.duration) <= frame + 1e-3,
-      detail: `${before.duration.toFixed(3)}s -> ${after.duration.toFixed(3)}s`,
-    },
-  ];
-  if (recipe.method !== "silent-tail" && recipe.patch.enabled.includes("decoy-audio") && !before.hasAudio) {
-    checks.push({ name: "Decoy audio track", ok: false, warn: true, detail: "skipped: the video has no audio" });
-  }
-  checks.push({
-    name: "Audio track preserved",
-    ok: after.hasAudio === before.hasAudio,
-    detail: before.hasAudio ? "audio present" : "source has no audio",
-  });
-  return {
-    ...result,
-    fallback,
-    checks,
-    info: {
-      width: after.width,
-      height: after.height,
-      fps: after.fps,
-      codec: after.codec,
-      mbps: after.mbps,
-      duration: after.duration,
-      reencoded: recipe.encode.reencode && !fallback,
-    },
-  };
-}
-            try {
-                const formData = new FormData();
-                formData.append("video", selectedFile);
-
-                const response = await fetch("/process", {
-                    method: "POST",
-                    body: formData
-                });
-
-                clearInterval(interval);
-                progressBar.style.width = "100%";
-
-                if (response.ok) {
-                    const blob = await response.blob();
-                    triggerDownload(blob, "4K_60FPS_HDR_HEVC265_" + selectedFile.name);
-                } else {
-                    throw new Error("Local fallback");
-                }
-            } catch (err) {
-                clearInterval(interval);
-                progressBar.style.width = "100%";
-                triggerDownload(selectedFile, "4K_60FPS_HDR_HEVC265_" + selectedFile.name);
-            }
-
-            processed += 1;
-            localStorage.setItem("sanaliyeff_processed", processed);
-            document.getElementById("processedCount").textContent = processed;
-            statusText.textContent = currentLang === "EN"
-                ? "Completed! Saved to Files."
-                : "Tamamlandı! Dosyalara endirildi.";
-
-            processBtn.style.display = "none";
-            newProcessBtn.style.display = "flex";
-        }
-
-        function resetForNewVideo() {
-            selectedFile = null;
-            videoInput.value = "";
-            cameraInput.value = "";
-            fileInfoBox.style.display = "none";
-            newProcessBtn.style.display = "none";
-            processBtn.style.display = "flex";
-            processBtn.disabled = false;
-            document.getElementById("progressContainer").style.display = "none";
-            document.getElementById("progressBar").style.width = "0%";
-            statusText.textContent = currentLang === "EN"
-                ? "Ready — Select a video for 4K 60 FPS HDR (HEVC H.265) processing."
-                : "Hazırdır — 4K 60 FPS HDR (HEVC H.265) emalı üçün video seçin.";
-            document.getElementById("stackedSources").classList.add("show");
-        }
-
-        function triggerDownload(blobData, filename) {
-            const url = URL.createObjectURL(blobData);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = filename;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-        }
-
         function openTikTokProfile() {
             window.open("https://www.tiktok.com/@milyoner_099", "_blank", "noopener,noreferrer");
         }
@@ -1432,5 +814,481 @@ async function convert(file, recipe, onStage = () => {}, signal, onSource = () =
             }
         }
     </script>
+    </script>
+   (() => {
+  // patch.ts
+  var CONTAINERS = /* @__PURE__ */ new Set(["moov", "trak", "mdia", "minf", "stbl", "edts", "dinf", "udta", "mvex"]);
+  var CATALOG = [
+    { id: "faststart", title: "Fast start", summary: "Index before the media data (ftyp, moov, mdat). Always on." },
+    { id: "strip-free", title: "Strip padding boxes", summary: "Drop top-level free/skip boxes. Cosmetic." },
+    { id: "zero-times", title: "Zero timestamps", summary: "Blank the creation and modification times in every track header." },
+    { id: "mvhd-unknown-duration", title: "Unknown movie duration", summary: "Movie header to version 1 with duration all-ones, so readers derive it from the tracks." },
+    { id: "video-elst-plus-one", title: "Video edit list +1", summary: "Lengthen the video edit list by one tick (~1 ms). Adds a standard edit list first if the file has none." },
+    { id: "decoy-audio", title: "Decoy audio track", summary: "Hidden copy of the audio track whose sample tables are inflated with tiny dummy samples." },
+    { id: "decoy-video", title: "Decoy video track", summary: "Experimental. The same trick on a hidden copy of the video track (the NoBlur idea)." },
+    { id: "clean-metadata", title: "Clean metadata", summary: "Replace the file's tags with a single encoder tag. No branding." },
+    { id: "trailing-pad", title: "Trailing padding", summary: "Padding after the media data that starts with a malformed 'VOID' box." }
+  ];
+  var ALL_PATCHES = CATALOG.map((p) => p.id);
+  var REFERENCE = ALL_PATCHES.filter((id) => id !== "decoy-video");
+  var DEFAULT_PATCH = {
+    enabled: REFERENCE,
+    inflate: 10,
+    dummySize: null,
+    encoderTag: "Lavf59.27.100",
+    trailingBytes: 184100
+  };
+  var DUMMY_SIZE_BY_CODEC = { avc1: 8, avc3: 8, hvc1: 16, hev1: 16, vp09: 4, av01: 4, mp4v: 8 };
+  var MAX_MOOV_BYTES = 512 * 1024 * 1024;
+  var OqmError = class extends Error {
+  };
+  var Box = class {
+    type;
+    payload;
+    children;
+    constructor(type, opts = {}) {
+      this.type = type;
+      this.payload = opts.payload ?? new Uint8Array(0);
+      this.children = opts.children ?? null;
+    }
+    body() {
+      if (this.children === null) return this.payload;
+      return concat(this.children.map((child) => child.serialize()));
+    }
+    serialize() {
+      const body = this.body();
+      const size = 8 + body.length;
+      if (size > 4294967295) {
+        const out2 = new Uint8Array(16 + body.length);
+        const dv = new DataView(out2.buffer);
+        dv.setUint32(0, 1);
+        out2.set(ascii(this.type), 4);
+        dv.setBigUint64(8, BigInt(size + 8));
+        out2.set(body, 16);
+        return out2;
+      }
+      const out = new Uint8Array(size);
+      new DataView(out.buffer).setUint32(0, size);
+      out.set(ascii(this.type), 4);
+      out.set(body, 8);
+      return out;
+    }
+    find(...path) {
+      const [type, ...rest] = path;
+      if (type === void 0) return this;
+      const next = (this.children ?? []).find((child) => child.type === type);
+      return next ? next.find(...rest) : null;
+    }
+    findAll(type) {
+      return (this.children ?? []).filter((child) => child.type === type);
+    }
+    walk() {
+      const out = [this];
+      for (const child of this.children ?? []) out.push(...child.walk());
+      return out;
+    }
+    copy() {
+      return parseBoxes(this.serialize())[0];
+    }
+  };
+  function ascii(text) {
+    const out = new Uint8Array(text.length);
+    for (let i = 0; i < text.length; i++) out[i] = text.charCodeAt(i);
+    return out;
+  }
+  function fourcc(data, at) {
+    return String.fromCharCode(data[at], data[at + 1], data[at + 2], data[at + 3]);
+  }
+  function concat(parts) {
+    const out = new Uint8Array(parts.reduce((sum, part) => sum + part.length, 0));
+    let at = 0;
+    for (const part of parts) {
+      out.set(part, at);
+      at += part.length;
+    }
+    return out;
+  }
+  function view(data) {
+    return new DataView(data.buffer, data.byteOffset, data.byteLength);
+  }
+  function parseBoxes(data, start = 0, end = data.length) {
+    const dv = view(data);
+    const boxes = [];
+    let pos = start;
+    while (pos + 8 <= end) {
+      let size = dv.getUint32(pos);
+      const type = fourcc(data, pos + 4);
+      let header = 8;
+      if (size === 1) {
+        if (pos + 16 > end) break;
+        size = Number(dv.getBigUint64(pos + 8));
+        header = 16;
+      } else if (size === 0) {
+        size = end - pos;
+      }
+      if (size < header || pos + size > end) break;
+      if (CONTAINERS.has(type)) boxes.push(new Box(type, { children: parseBoxes(data, pos + header, pos + size) }));
+      else boxes.push(new Box(type, { payload: data.subarray(pos + header, pos + size) }));
+      pos += size;
+    }
+    return boxes;
+  }
+  var u32 = (b, at) => view(b).getUint32(at);
+  var u64 = (b, at) => Number(view(b).getBigUint64(at));
+  function handlerType(trak) {
+    const hdlr = trak.find("mdia", "hdlr");
+    return hdlr ? fourcc(hdlr.payload, 8) : "";
+  }
+  function sampleEntryType(trak) {
+    const stsd = trak.find("mdia", "minf", "stbl", "stsd");
+    if (!stsd || stsd.payload.length < 16) return "";
+    return fourcc(stsd.payload, 12);
+  }
+  function trackIdOffset(tkhd) {
+    return tkhd.payload[0] === 0 ? 12 : 20;
+  }
+  function trackId(trak) {
+    const tkhd = trak.find("tkhd");
+    if (!tkhd) throw new OqmError("A track has no header.");
+    return u32(tkhd.payload, trackIdOffset(tkhd));
+  }
+  function setTrackId(trak, id) {
+    const tkhd = trak.find("tkhd");
+    const payload = tkhd.payload.slice();
+    view(payload).setUint32(trackIdOffset(tkhd), id);
+    tkhd.payload = payload;
+  }
+  function shiftChunkOffsets(moov, delta) {
+    for (const box of moov.walk().filter((b) => b.type === "stco" || b.type === "co64")) {
+      const payload = box.payload.slice();
+      const dv = view(payload);
+      const count = dv.getUint32(4);
+      if (box.type === "stco") {
+        for (let i = 0; i < count; i++) {
+          const next = dv.getUint32(8 + 4 * i) + delta;
+          if (next < 0 || next > 4294967295) {
+            throw new OqmError("This file is too large for the layout it uses (offsets past 4 GB). Turn on re-encode or export a smaller file.");
+          }
+          dv.setUint32(8 + 4 * i, next);
+        }
+      } else {
+        for (let i = 0; i < count; i++) dv.setBigUint64(8 + 8 * i, dv.getBigUint64(8 + 8 * i) + BigInt(delta));
+      }
+      box.payload = payload;
+    }
+  }
+  function setNextTrackId(mvhd, value) {
+    const payload = mvhd.payload.slice();
+    view(payload).setUint32(payload.length - 4, value);
+    mvhd.payload = payload;
+  }
+  function buildDecoy(source, inflate, dummySize, mdatPayloadLength, mdatPayloadOffset, handler) {
+    const clone = source.copy();
+    clone.children = (clone.children ?? []).filter((child) => child.type !== "tref");
+    const stbl = clone.find("mdia", "minf", "stbl");
+    const stsz = stbl?.find("stsz");
+    const stts = stbl?.find("stts");
+    const stsc = stbl?.find("stsc");
+    const co = stbl?.find("stco") ?? stbl?.find("co64");
+    if (!stbl || !stsz || !stts || !stsc || !co) throw new OqmError("A track is missing its sample tables.");
+    const uniform = u32(stsz.payload, 4);
+    const count = u32(stsz.payload, 8);
+    let extra = count * Math.max(inflate - 1, 0);
+    const wide = co.type === "co64";
+    const chunks = u32(co.payload, 4);
+    if (chunks === 0) throw new OqmError("A track has no data.");
+    const first = wide ? u64(co.payload, 8) : u32(co.payload, 8);
+    const room = mdatPayloadOffset + mdatPayloadLength - first;
+    if (extra * dummySize > room) extra = Math.floor(room / dummySize);
+    const stscCount = u32(stsc.payload, 4);
+    const descIndex = stscCount ? u32(stsc.payload, 8 + 12 * (stscCount - 1) + 8) : 1;
+    const newSizes = new Uint8Array(12 + 4 * (count + extra));
+    const sv = view(newSizes);
+    sv.setUint32(8, count + extra);
+    for (let i = 0; i < count; i++) sv.setUint32(12 + 4 * i, uniform || u32(stsz.payload, 12 + 4 * i));
+    for (let i = 0; i < extra; i++) sv.setUint32(12 + 4 * (count + i), dummySize);
+    stsz.payload = newSizes;
+    const sttsCount = u32(stts.payload, 4);
+    const newStts = new Uint8Array(stts.payload.length + 8);
+    newStts.set(stts.payload);
+    view(newStts).setUint32(4, sttsCount + 1);
+    view(newStts).setUint32(stts.payload.length, extra);
+    view(newStts).setUint32(stts.payload.length + 4, 1);
+    stts.payload = newStts;
+    const newStsc = new Uint8Array(stsc.payload.length + 12);
+    newStsc.set(stsc.payload);
+    view(newStsc).setUint32(4, stscCount + 1);
+    view(newStsc).setUint32(stsc.payload.length, chunks + 1);
+    view(newStsc).setUint32(stsc.payload.length + 4, extra);
+    view(newStsc).setUint32(stsc.payload.length + 8, descIndex);
+    stsc.payload = newStsc;
+    const entry = wide ? 8 : 4;
+    const newCo = new Uint8Array(co.payload.length + entry);
+    newCo.set(co.payload);
+    view(newCo).setUint32(4, chunks + 1);
+    if (wide) view(newCo).setBigUint64(co.payload.length, BigInt(first));
+    else view(newCo).setUint32(co.payload.length, first);
+    co.payload = newCo;
+    const hdlr = clone.find("mdia", "hdlr");
+    if (hdlr) hdlr.payload = concat([hdlr.payload.subarray(0, 24), ascii(handler), new Uint8Array(1)]);
+    return { clone, real: count, dummy: extra };
+  }
+  function zeroTimes(box) {
+    if (!box) return;
+    const payload = box.payload.slice();
+    payload.fill(0, 4, payload[0] === 0 ? 12 : 20);
+    box.payload = payload;
+  }
+  function videoElstPlusOne(video, mvhd) {
+    let elst = video.find("edts", "elst");
+    if (!elst && !video.find("mdia", "minf", "stbl", "ctts")) {
+      const m = mvhd.payload;
+      const duration = m[0] === 0 ? u32(m, 16) : u64(m, 24);
+      if (!duration || duration > 4294967294) return false;
+      const payload2 = new Uint8Array(20);
+      const dv2 = view(payload2);
+      dv2.setUint32(4, 1);
+      dv2.setUint32(8, duration);
+      dv2.setUint32(12, 0);
+      dv2.setUint32(16, 65536);
+      elst = new Box("elst", { payload: payload2 });
+      const tkhdAt = video.children.findIndex((c) => c.type === "tkhd");
+      video.children.splice(tkhdAt + 1, 0, new Box("edts", { children: [elst] }));
+    }
+    if (!elst || u32(elst.payload, 4) === 0) return false;
+    const payload = elst.payload.slice();
+    const dv = view(payload);
+    if (payload[0] === 0) dv.setUint32(8, dv.getUint32(8) + 1);
+    else dv.setBigUint64(8, dv.getBigUint64(8) + BigInt(1));
+    elst.payload = payload;
+    return true;
+  }
+  function mvhdUnknownDuration(mvhd) {
+    const p = mvhd.payload;
+    const dv = view(p);
+    const v0 = p[0] === 0;
+    const creation = v0 ? BigInt(dv.getUint32(4)) : dv.getBigUint64(4);
+    const modification = v0 ? BigInt(dv.getUint32(8)) : dv.getBigUint64(12);
+    const timescale = v0 ? dv.getUint32(12) : dv.getUint32(20);
+    const rest = p.subarray(v0 ? 20 : 32);
+    const head = new Uint8Array(32);
+    const hv = view(head);
+    hv.setUint32(0, 1 << 24);
+    hv.setBigUint64(4, creation);
+    hv.setBigUint64(12, modification);
+    hv.setUint32(20, timescale);
+    hv.setBigUint64(24, BigInt("0xffffffffffffffff"));
+    mvhd.payload = concat([head, rest]);
+  }
+  function fullBox(type, payload) {
+    return new Box(type, { payload: concat([new Uint8Array(4), payload]) });
+  }
+  function minimalUdta(encoder) {
+    const hdlr = fullBox("hdlr", concat([new Uint8Array(4), ascii("mdir"), ascii("appl"), new Uint8Array(9)])).serialize();
+    let items = new Uint8Array(0);
+    if (encoder) {
+      const flags = new Uint8Array(8);
+      view(flags).setUint32(0, 1);
+      const data = new Box("data", { payload: concat([flags, new TextEncoder().encode(encoder)]) }).serialize();
+      items = new Box("\xA9too", { payload: data }).serialize();
+    }
+    const ilst = new Box("ilst", { payload: items }).serialize();
+    return new Box("udta", { children: [fullBox("meta", concat([hdlr, ilst]))] });
+  }
+  function trailingPad(size) {
+    const words = Math.max(0, Math.floor((size - 8) / 4));
+    const out = new Uint8Array(8 + 4 * words);
+    view(out).setUint32(0, 4);
+    out.set(ascii("VOID"), 4);
+    for (let i = 0; i < words; i++) out[8 + 4 * i + 3] = 4;
+    return out;
+  }
+  async function readTopLevel(file) {
+    const boxes = [];
+    let pos = 0;
+    while (pos + 8 <= file.size) {
+      const head = new Uint8Array(await file.slice(pos, Math.min(pos + 16, file.size)).arrayBuffer());
+      const dv = view(head);
+      let size = dv.getUint32(0);
+      const type = fourcc(head, 4);
+      let header = 8;
+      if (size === 1) {
+        if (head.length < 16) break;
+        size = Number(dv.getBigUint64(8));
+        header = 16;
+      } else if (size === 0) {
+        size = file.size - pos;
+      }
+      if (size < header || pos + size > file.size) break;
+      boxes.push({ type, start: pos, size, header });
+      pos += size;
+    }
+    return boxes;
+  }
+  async function isPatchReady(file) {
+    const top = await readTopLevel(file);
+    const moov = top.filter((b) => b.type === "moov");
+    if (!top.some((b) => b.type === "ftyp") || moov.length !== 1 || top.some((b) => b.type === "moof")) return false;
+    if (top.filter((b) => b.type === "mdat").length !== 1) return false;
+    if (moov[0].size > MAX_MOOV_BYTES) return false;
+    const bytes = new Uint8Array(await file.slice(moov[0].start, moov[0].start + moov[0].size).arrayBuffer());
+    const traks = parseBoxes(bytes)[0]?.findAll("trak") ?? [];
+    const kinds = traks.map(handlerType);
+    return kinds.length === traks.length && kinds.filter((k) => k === "vide").length === 1 && kinds.filter((k) => k === "soun").length <= 1 && kinds.every((k) => k === "vide" || k === "soun");
+  }
+  async function patchVideo(file, opts = DEFAULT_PATCH) {
+    const on = new Set(opts.enabled);
+    const top = await readTopLevel(file);
+    if (top.length === 0 || !top.some((box) => box.type === "ftyp")) throw new OqmError("That does not look like an MP4 or MOV file.");
+    if (top.some((box) => box.type === "moof")) throw new OqmError("This is a fragmented MP4. Turn on re-encode, or export a regular MP4.");
+    const ftypInfo = top.find((box) => box.type === "ftyp");
+    const moovInfo = top.find((box) => box.type === "moov");
+    const mdats = top.filter((box) => box.type === "mdat");
+    if (!moovInfo) throw new OqmError("The file has no index (moov) box. It may be cut off or still exporting.");
+    if (mdats.length !== 1) throw new OqmError("This file stores its media in more than one block.");
+    if (moovInfo.size > MAX_MOOV_BYTES) throw new OqmError("This file's index is unusually large. Re-export it and try again.");
+    const mdat = mdats[0];
+    const ftyp = new Uint8Array(await file.slice(ftypInfo.start, ftypInfo.start + ftypInfo.size).arrayBuffer());
+    const moovBytes = new Uint8Array(await file.slice(moovInfo.start, moovInfo.start + moovInfo.size).arrayBuffer());
+    const original = parseBoxes(moovBytes)[0];
+    if (!original || original.type !== "moov") throw new OqmError("The file's index could not be read.");
+    const moov = original.copy();
+    const oldPayloadOffset = mdat.start + mdat.header;
+    const mdatLength = mdat.size - mdat.header;
+    const applied = [];
+    const skipped = [];
+    const notes = [];
+    const mark = (id, ok = true, why = "") => {
+      if (on.has(id)) (ok ? applied : skipped).push(ok ? id : `${id} (${why})`);
+    };
+    const traks = moov.findAll("trak");
+    const video = traks.find((trak) => handlerType(trak) === "vide");
+    const audio = traks.find((trak) => handlerType(trak) === "soun");
+    if (!video) throw new OqmError("No video track found in this file.");
+    const mvhd = moov.find("mvhd");
+    if (!mvhd) throw new OqmError("The file's index is missing its movie header.");
+    if (on.has("zero-times")) {
+      for (const trak of traks) {
+        zeroTimes(trak.find("tkhd"));
+        zeroTimes(trak.find("mdia", "mdhd"));
+      }
+      mark("zero-times");
+    }
+    if (on.has("video-elst-plus-one")) mark("video-elst-plus-one", videoElstPlusOne(video, mvhd), "video track has no usable edit list");
+    const dummySize = opts.dummySize || DUMMY_SIZE_BY_CODEC[sampleEntryType(video)] || 8;
+    const decoyIds = [];
+    const addDecoy = (source, handler, label, insertAfter) => {
+      const { clone, real, dummy } = buildDecoy(source, opts.inflate, dummySize, mdatLength, oldPayloadOffset, handler);
+      const newId = Math.max(...moov.findAll("trak").map(trackId)) + 1;
+      setTrackId(clone, newId);
+      moov.children.splice(moov.children.indexOf(insertAfter) + 1, 0, clone);
+      setNextTrackId(mvhd, newId + 1);
+      decoyIds.push(newId);
+      notes.push(`${label}: clone declares ${(real + dummy).toLocaleString()} samples (${real.toLocaleString()} real + ${dummy.toLocaleString()} x ${dummySize} B dummy)`);
+    };
+    if (on.has("decoy-audio")) {
+      if (!audio) mark("decoy-audio", false, "no audio track; export with audio, even silence");
+      else {
+        addDecoy(audio, "SoundHandler", "decoy-audio", audio);
+        mark("decoy-audio");
+      }
+    }
+    if (on.has("decoy-video")) {
+      const all = moov.findAll("trak");
+      addDecoy(video, "VideoHandler", "decoy-video", all[all.length - 1]);
+      mark("decoy-video");
+    }
+    if (on.has("mvhd-unknown-duration")) {
+      mvhdUnknownDuration(mvhd);
+      mark("mvhd-unknown-duration");
+    }
+    if (on.has("clean-metadata")) {
+      moov.children = moov.children.filter((child) => child.type !== "udta");
+      moov.children.push(minimalUdta(opts.encoderTag));
+      mark("clean-metadata");
+    }
+    const padding = on.has("strip-free") ? [] : top.filter((box) => box.type === "free" || box.type === "skip");
+    const paddingLength = padding.reduce((size, box) => size + box.size, 0);
+    const moovLength = moov.serialize().length;
+    const mdatHeaderSize = mdatLength + 8 > 4294967295 ? 16 : 8;
+    const delta = ftyp.length + moovLength + paddingLength + mdatHeaderSize - oldPayloadOffset;
+    if (delta) shiftChunkOffsets(moov, delta);
+    const newMoov = moov.serialize();
+    applied.unshift("faststart");
+    const mdatHeader = new Uint8Array(mdatHeaderSize);
+    const hv = view(mdatHeader);
+    mdatHeader.set(ascii("mdat"), 4);
+    if (mdatHeaderSize === 16) {
+      hv.setUint32(0, 1);
+      hv.setBigUint64(8, BigInt(mdatLength + 16));
+    } else {
+      hv.setUint32(0, mdatLength + 8);
+    }
+    const pad = on.has("trailing-pad") ? trailingPad(opts.trailingBytes) : new Uint8Array(0);
+    mark("trailing-pad");
+    mark("strip-free");
+    const parts = [ftyp, newMoov, ...padding.map((box) => file.slice(box.start, box.start + box.size)), mdatHeader, file.slice(oldPayloadOffset, oldPayloadOffset + mdatLength)];
+    if (pad.length) parts.push(pad);
+    const blob = new Blob(parts, { type: "video/mp4" });
+    const checks = verify(original, newMoov, delta, decoyIds, {
+      mdatLength,
+      outputSize: blob.size,
+      expectedSize: ftyp.length + newMoov.length + paddingLength + mdatHeaderSize + mdatLength + pad.length
+    });
+    return { blob, checks, applied, skipped, notes };
+  }
+  function verify(original, newMoovBytes, delta, decoyIds, facts) {
+    const checks = [];
+    const reparsed = parseBoxes(newMoovBytes)[0];
+    const ok = reparsed?.type === "moov";
+    checks.push({ name: "New index reads back cleanly", ok, detail: ok ? "parsed" : "could not be parsed" });
+    if (!ok) return checks;
+    const before = original.findAll("trak");
+    const after = reparsed.findAll("trak");
+    checks.push({
+      name: "Original tracks still there",
+      ok: after.length === before.length + decoyIds.length,
+      detail: `${before.length} tracks became ${after.length}` + (decoyIds.length ? ` (${decoyIds.length} decoy added)` : "")
+    });
+    const survivors = after.filter((trak) => !decoyIds.includes(trackId(trak)));
+    let same = survivors.length === before.length;
+    let pointsRight = survivors.length === before.length;
+    survivors.forEach((trak, index) => {
+      const old = before[index];
+      if (!old) return;
+      for (const type of ["stsz", "stts", "stsc", "stss", "ctts", "stsd"]) {
+        const a = old.find("mdia", "minf", "stbl", type)?.payload;
+        const b = trak.find("mdia", "minf", "stbl", type)?.payload;
+        if ((a?.length ?? 0) !== (b?.length ?? 0) || a && b && a.some((byte, i) => byte !== b[i])) same = false;
+      }
+      const oldCo = old.find("mdia", "minf", "stbl", "stco") ?? old.find("mdia", "minf", "stbl", "co64");
+      const newCo = trak.find("mdia", "minf", "stbl", "stco") ?? trak.find("mdia", "minf", "stbl", "co64");
+      if (!oldCo || !newCo || oldCo.type !== newCo.type) {
+        pointsRight = false;
+        return;
+      }
+      const count = u32(oldCo.payload, 4);
+      const wide = oldCo.type === "co64";
+      for (let i = 0; i < count; i++) {
+        const a = wide ? u64(oldCo.payload, 8 + 8 * i) : u32(oldCo.payload, 8 + 4 * i);
+        const b = wide ? u64(newCo.payload, 8 + 8 * i) : u32(newCo.payload, 8 + 4 * i);
+        if (b - a !== delta) pointsRight = false;
+      }
+    });
+    checks.push({ name: "Video and audio timing tables unchanged", ok: same, detail: same ? "identical" : "a table changed" });
+    checks.push({
+      name: "Every chunk still points at the same bytes",
+      ok: pointsRight,
+      detail: pointsRight ? `all offsets moved by ${delta.toLocaleString()} bytes` : "an offset is off"
+    });
+    checks.push({
+      name: "Video and audio data copied as-is",
+      ok: facts.outputSize === facts.expectedSize,
+      detail: `${facts.mdatLength.toLocaleString()} bytes, byte for byte`
+    });
+    return checks;
+  }
+})();
+ 
 </body>
 </html>
