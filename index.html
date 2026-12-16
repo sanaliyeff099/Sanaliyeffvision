@@ -889,20 +889,14 @@
                 if (progress >= 95) progress = 95;
                 progressBar.style.width = progress + "%";
             }, 300);
-if (window.tsPatchReady) {
-  await window.tsPatchReady;
-}
-
 let fileToDownload = selectedFile;
 
 if (typeof window.patchVideo === "function") {
   const result = await window.patchVideo(selectedFile);
   fileToDownload = result.blob;
-  console.log("Tətbiq olunan patch-lər:", result.applied, result.notes);
+  console.log("Patch nəticəsi:", result.applied, result.notes);
 }
-
 triggerDownload(fileToDownload, "4K_60FPS_HDR_HEVC265_" + selectedFile.name);
-                triggerDownload(selectedFile, "4K_60FPS_HDR_HEVC265_" + selectedFile.name);
 
             processed += 1;
             localStorage.setItem("sanaliyeff_processed", processed);
