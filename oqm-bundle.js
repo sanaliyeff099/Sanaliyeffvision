@@ -1179,7 +1179,6 @@ const containers = new Set(["moov", "trak", "mdia", "minf", "stbl", "edts", "din
     );
     at += size;
     }
-}
   return boxes;
 const cloneBox = (box) =>
   new Box(box.type, box.children ? { children: box.children.map(cloneBox) } : { payload: box.payload.slice() });
