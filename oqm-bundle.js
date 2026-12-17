@@ -1115,7 +1115,6 @@ export async function convert(
   };
 }
 
-export { OqmError };
 
 /** Experimental port of the silent-tail recipe in buwryme/tiktok-lossless-upload
  * commit 348c179f21eef1202d22faabf704b80d78f216ca. Attribution/license: THIRD_PARTY_NOTICES.md.
