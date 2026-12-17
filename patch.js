@@ -8,12 +8,23 @@
 
 const CONTAINERS = new Set(["moov", "trak", "mdia", "minf", "stbl", "edts", "dinf", "udta", "mvex"]);
 
- const CATALOG = [] 
- const ALL_PATCHES = CATALOG.map((p) => p.id);
-/** The full set the desktop app ships ("reference"): everything except the experimental video decoy. */
- const REFERENCE = ALL_PATCHES.filter((id) => id !== "decoy-video");
+export const CATALOG = [
+  { id: "faststart", title: "Fast start", summary: "Index before the media data (ftyp, moov, mdat). Always on." },
+  { id: "strip-free", title: "Strip padding boxes", summary: "Drop top-level free/skip boxes. Cosmetic." },
+  { id: "zero-times", title: "Zero timestamps", summary: "Blank the creation and modification times in every track header." },
+  { id: "mvhd-unknown-duration", title: "Unknown movie duration", summary: "Movie header to version 1 with duration all-ones, so readers derive it from the tracks." },
+  { id: "video-elst-plus-one", title: "Video edit list +1", summary: "Lengthen the video edit list by one tick (~1 ms). Adds a standard edit list first if the file has none." },
+  { id: "decoy-audio", title: "Decoy audio track", summary: "Hidden copy of the audio track whose sample tables are inflated with tiny dummy samples." },
+  { id: "decoy-video", title: "Decoy video track", summary: "Experimental. The same trick on a hidden copy of the video track (the NoBlur idea)." },
+  { id: "clean-metadata", title: "Clean metadata", summary: "Replace the file's tags with a single encoder tag. No branding." },
+  { id: "trailing-pad", title: "Trailing padding", summary: "Padding after the media data that starts with a malformed 'VOID' box." },
+];
 
- const DEFAULT_PATCH = {
+export const ALL_PATCHES = CATALOG.map((p) => p.id);
+/** The full set the desktop app ships ("reference"): everything except the experimental video decoy. */
+export const REFERENCE = ALL_PATCHES.filter((id) => id !== "decoy-video");
+
+export const DEFAULT_PATCH = {
   enabled: REFERENCE,
   inflate: 10,
   dummySize: null,
@@ -22,20 +33,20 @@ const CONTAINERS = new Set(["moov", "trak", "mdia", "minf", "stbl", "edts", "din
 };
 
 const DUMMY_SIZE_BY_CODEC = { avc1: 8, avc3: 8, hvc1: 16, hev1: 16, vp09: 4, av01: 4, mp4v: 8 };
-/** Refuse a header index bigger than this; a normal  is far smaller. */
+/** Refuse a header index bigger than this; a normal export is far smaller. */
 const MAX_MOOV_BYTES = 512 * 1024 * 1024;
 
- class OqmError extends Error {}
+export class OqmError extends Error {}
 
 // --- box tree ---------------------------------------------------------------
 
- class Box {
- constructor(type, payload, children = null) {
-  this.type = type;
-  this.payload = payload;
-  this.children = children;
-}
-  
+export class Box {
+  constructor(type, opts = {}) {
+    this.type = type;
+    this.payload = opts.payload ?? new Uint8Array(0);
+    this.children = opts.children ?? null;
+  }
+
   body() {
     if (this.children === null) return this.payload;
     return concat(this.children.map((child) => child.serialize()));
@@ -107,7 +118,7 @@ function view(data) {
 }
 
 /** Parse the boxes in data[start:end]. Stops at the first malformed header, like the Python parser. */
- function parseBoxes(data, start = 0, end = data.length) {
+export function parseBoxes(data, start = 0, end = data.length) {
   const dv = view(data);
   const boxes = [];
   let pos = start;
@@ -172,7 +183,7 @@ function shiftChunkOffsets(moov, delta) {
       for (let i = 0; i < count; i++) {
         const next = dv.getUint32(8 + 4 * i) + delta;
         if (next < 0 || next > 0xffffffff) {
-          throw new OqmError("This file is too large for the layout it uses (offsets past 4 GB). Turn on re-encode or  a smaller file.");
+          throw new OqmError("This file is too large for the layout it uses (offsets past 4 GB). Turn on re-encode or export a smaller file.");
         }
         dv.setUint32(8 + 4 * i, next);
       }
@@ -191,20 +202,7 @@ function setNextTrackId(mvhd, value) {
 
 // --- the decoy tracks -------------------------------------------------------
 
-/**
- * Clone a trak and append (inflate - 1) x N dummy samples to its tables. The dummy samples live in one extra chunk
- * that points at the track's first real chunk, so they reference bytes that already exist and nothing is added to
- * mdat. The clone keeps the real track's edit list: dropping it makes the clone's implied duration the untrimmed,
- * longer value, which then becomes the container's reported duration (the "duration drift" bug).
- */
-function buildDecoy(
-  source,
-  inflate,
-  dummySize,
-  mdatPayloadLength,
-  mdatPayloadOffset,
-  handler,
-) {
+function buildDecoy(source, inflate, dummySize, mdatPayloadLength, mdatPayloadOffset, handler) {
   const clone = source.copy();
   clone.children = (clone.children ?? []).filter((child) => child.type !== "tref");
   const stbl = clone.find("mdia", "minf", "stbl");
@@ -222,7 +220,6 @@ function buildDecoy(
   const chunks = u32(co.payload, 4);
   if (chunks === 0) throw new OqmError("A track has no data.");
   const first = wide ? u64(co.payload, 8) : u32(co.payload, 8);
-  // Keep the dummy reads inside mdat.
   const room = mdatPayloadOffset + mdatPayloadLength - first;
   if (extra * dummySize > room) extra = Math.floor(room / dummySize);
 
@@ -274,11 +271,6 @@ function zeroTimes(box) {
   box.payload = payload;
 }
 
-/**
- * Lengthen the video edit list by one movie tick. Browser encoders don't write an edit list, so when there is none
- * and the video has no B-frame reordering (no ctts), add the plain one FFmpeg writes (whole track from time 0), +1.
- * The Python tool only ever sees FFmpeg output, which always has one.
- */
 function videoElstPlusOne(video, mvhd) {
   let elst = video.find("edts", "elst");
   if (!elst && !video.find("mdia", "minf", "stbl", "ctts")) {
@@ -287,14 +279,13 @@ function videoElstPlusOne(video, mvhd) {
     if (!duration || duration > 0xfffffffe) return false;
     const payload = new Uint8Array(20);
     const dv = view(payload);
-    dv.setUint32(4, 1); // one entry
-    dv.setUint32(8, duration); // segment duration, movie timescale
-    dv.setUint32(12, 0); // media time 0
-    dv.setUint32(16, 0x00010000); // rate 1.0
+    dv.setUint32(4, 1);
+    dv.setUint32(8, duration);
+    dv.setUint32(12, 0);
+    dv.setUint32(16, 0x00010000);
     elst = new Box("elst", { payload });
     const tkhdAt = video.children.findIndex((c) => c.type === "tkhd");
-    video.children
-      .splice(tkhdAt + 1, 0, new Box("edts", { children: [elst] }));
+    video.children.splice(tkhdAt + 1, 0, new Box("edts", { children: [elst] }));
   }
   if (!elst || u32(elst.payload, 4) === 0) return false;
   const payload = elst.payload.slice();
@@ -305,7 +296,6 @@ function videoElstPlusOne(video, mvhd) {
   return true;
 }
 
-/** Widen mvhd to version 1 and blank its duration; every other field (rate, volume, matrix, next track id) is kept. */
 function mvhdUnknownDuration(mvhd) {
   const p = mvhd.payload;
   const dv = view(p);
@@ -341,7 +331,6 @@ function minimalUdta(encoder) {
   return new Box("udta", { children: [fullBox("meta", concat([hdlr, ilst]))] });
 }
 
-/** Same bytes as the Python tool: an 8-byte 'VOID' header, then 4-byte words of 00000004. */
 function trailingPad(size) {
   const words = Math.max(0, Math.floor((size - 8) / 4));
   const out = new Uint8Array(8 + 4 * words);
@@ -353,7 +342,7 @@ function trailingPad(size) {
 
 // --- reading the file -------------------------------------------------------
 
- async function readTopLevel(file) {
+export async function readTopLevel(file) {
   const boxes = [];
   let pos = 0;
   while (pos + 8 <= file.size) {
@@ -376,11 +365,7 @@ function trailingPad(size) {
   return boxes;
 }
 
-/**
- * Can this file be patched as-is (no remux first)? True for a plain MP4/MOV with one index, one media block, and
- * at most one video and one audio track, which is what most editors .
- */
- async function isPatchReady(file) {
+export async function isPatchReady(file) {
   const top = await readTopLevel(file);
   const moov = top.filter((b) => b.type === "moov");
   if (!top.some((b) => b.type === "ftyp") || moov.length !== 1 || top.some((b) => b.type === "moof")) return false;
@@ -389,22 +374,25 @@ function trailingPad(size) {
   const bytes = new Uint8Array(await file.slice(moov[0].start, moov[0].start + moov[0].size).arrayBuffer());
   const traks = parseBoxes(bytes)[0]?.findAll("trak") ?? [];
   const kinds = traks.map(handlerType);
-  return kinds.length === traks.length && kinds.filter((k) => k === "vide").length === 1 && kinds.filter((k) => k === "soun").length <= 1
-    && kinds.every((k) => k === "vide" || k === "soun");
+  return (
+    kinds.length === traks.length &&
+    kinds.filter((k) => k === "vide").length === 1 &&
+    kinds.filter((k) => k === "soun").length <= 1 &&
+    kinds.every((k) => k === "vide" || k === "soun")
+  );
+}
 
-
-/** Patch an MP4/MOV. Throws OqmError with a message a person can act on. */
- async function patchVideo(file, opts) {
+export async function patchVideo(file, opts = DEFAULT_PATCH) {
   const on = new Set(opts.enabled);
   const top = await readTopLevel(file);
   if (top.length === 0 || !top.some((box) => box.type === "ftyp")) throw new OqmError("That does not look like an MP4 or MOV file.");
-  if (top.some((box) => box.type === "moof")) throw new OqmError("This is a fragmented MP4. Turn on re-encode, or  a regular MP4.");
+  if (top.some((box) => box.type === "moof")) throw new OqmError("This is a fragmented MP4. Turn on re-encode, or export a regular MP4.");
   const ftypInfo = top.find((box) => box.type === "ftyp");
   const moovInfo = top.find((box) => box.type === "moov");
   const mdats = top.filter((box) => box.type === "mdat");
-  if (!moovInfo) throw new OqmError("The file has no index (moov) box. It may be cut off or still ing.");
+  if (!moovInfo) throw new OqmError("The file has no index (moov) box. It may be cut off or still exporting.");
   if (mdats.length !== 1) throw new OqmError("This file stores its media in more than one block.");
-  if (moovInfo.size > MAX_MOOV_BYTES) throw new OqmError("This file's index is unusually large. Re- it and try again.");
+  if (moovInfo.size > MAX_MOOV_BYTES) throw new OqmError("This file's index is unusually large. Re-export it and try again.");
   const mdat = mdats[0];
 
   const ftyp = new Uint8Array(await file.slice(ftypInfo.start, ftypInfo.start + ftypInfo.size).arrayBuffer());
@@ -452,7 +440,7 @@ function trailingPad(size) {
   };
 
   if (on.has("decoy-audio")) {
-    if (!audio) mark("decoy-audio", false, "no audio track;  with audio, even silence");
+    if (!audio) mark("decoy-audio", false, "no audio track; export with audio, even silence");
     else {
       addDecoy(audio, "SoundHandler", "decoy-audio", audio);
       mark("decoy-audio");
@@ -474,7 +462,6 @@ function trailingPad(size) {
     mark("clean-metadata");
   }
 
-  // Keep padding unless its toggle is on, and shift offsets to the same media bytes.
   const padding = on.has("strip-free") ? [] : top.filter((box) => box.type === "free" || box.type === "skip");
   const paddingLength = padding.reduce((size, box) => size + box.size, 0);
   const moovLength = moov.serialize().length;
@@ -510,13 +497,7 @@ function trailingPad(size) {
   return { blob, checks, applied, skipped, notes };
 }
 
-function verify(
-  original,
-  newMoovBytes,
-  delta,
-  decoyIds,
-  facts
-) {
+function verify(original, newMoovBytes, delta, decoyIds, facts) {
   const checks = [];
   const reparsed = parseBoxes(newMoovBytes)[0];
   const ok = reparsed?.type === "moov";
@@ -531,7 +512,6 @@ function verify(
     detail: `${before.length} tracks became ${after.length}` + (decoyIds.length ? ` (${decoyIds.length} decoy added)` : ""),
   });
 
-  // Every original track keeps its sample tables; only chunk offsets move, by exactly the layout shift.
   const survivors = after.filter((trak) => !decoyIds.includes(trackId(trak)));
   let same = survivors.length === before.length;
   let pointsRight = survivors.length === before.length;
@@ -569,5 +549,4 @@ function verify(
     detail: `${facts.mdatLength.toLocaleString()} bytes, byte for byte`,
   });
   return checks;
-}
 }
