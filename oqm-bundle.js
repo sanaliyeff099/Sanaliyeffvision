@@ -7,7 +7,7 @@ export async function runOqmProcess(file) {
   const part1 = await patchVideo(file);
 
   // 2. Pipeliner vasitəsilə kodlaşdırılır
-  const part2 = await runPipeline(part1);
+  const part2 = await runPipeline(part1.blob);
 
   // 3. Sonda silent tail baytları əlavə olunur
   const result = await silentTail(part2);
