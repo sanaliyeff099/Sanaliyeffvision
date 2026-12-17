@@ -766,8 +766,6 @@ async function reencode(file, src, e, onStage, signal, stereo = false) {
 async function reencodeOnce(file, src, e, audioBps, onStage, signal, stereo = false) {
   const stage = { id: "encode", label: "Re-encoding", progress: null };
   onStage(stage);
-      "HDR/wide-gamut video needs an SDR export for re-encoding. Export in SDR (Rec. 709) with H.264 video and AAC stereo audio."
-    );
   }
   if (typeof VideoEncoder === "undefined") {
     throw new CannotReencode(
