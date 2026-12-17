@@ -1178,9 +1178,9 @@ const containers = new Set(["moov", "trak", "mdia", "minf", "stbl", "edts", "din
       new Box(type, containers.has(type) ? { children: parseBoxes(payload, depth + 1) } : { payload })
     );
     at += size;
-  return boxes;
+    }
 }
-
+  return boxes;
 const cloneBox = (box) =>
   new Box(box.type, box.children ? { children: box.children.map(cloneBox) } : { payload: box.payload.slice() });
 
