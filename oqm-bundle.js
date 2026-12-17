@@ -555,19 +555,6 @@ function verify(original, newMoovBytes, delta, decoyIds, facts) {
  * The whole conversion, in the browser: optional clean re-encode (WebCodecs, through Mediabunny), then the
  * container patches from ./patch, then a read-back check. Mirrors the desktop app's `make` flow and lab mode.
  */
-import {
-  ALL_FORMATS,
-  BlobSource,
-  BufferTarget,
-  Conversion,
-  Input,
-  Mp4OutputFormat,
-  Output,
-  Quality,
-  canEncodeVideo,
-} from "mediabunny";
-import { DEFAULT_PATCH, OqmError, isPatchReady, patchVideo } from "./patch.js";
-import { silentTail } from "./silentTail.js";
 
 export const DEFAULT_ENCODE = {
   reencode: true,
