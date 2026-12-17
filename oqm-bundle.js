@@ -8,12 +8,12 @@
 
 const CONTAINERS = new Set(["moov", "trak", "mdia", "minf", "stbl", "edts", "dinf", "udta", "mvex"]);
 
-export const CATALOG = [] 
-export const ALL_PATCHES = CATALOG.map((p) => p.id);
+ const CATALOG = [] 
+ const ALL_PATCHES = CATALOG.map((p) => p.id);
 /** The full set the desktop app ships ("reference"): everything except the experimental video decoy. */
-export const REFERENCE = ALL_PATCHES.filter((id) => id !== "decoy-video");
+ const REFERENCE = ALL_PATCHES.filter((id) => id !== "decoy-video");
 
-export const DEFAULT_PATCH = {
+ const DEFAULT_PATCH = {
   enabled: REFERENCE,
   inflate: 10,
   dummySize: null,
@@ -22,14 +22,14 @@ export const DEFAULT_PATCH = {
 };
 
 const DUMMY_SIZE_BY_CODEC = { avc1: 8, avc3: 8, hvc1: 16, hev1: 16, vp09: 4, av01: 4, mp4v: 8 };
-/** Refuse a header index bigger than this; a normal export is far smaller. */
+/** Refuse a header index bigger than this; a normal  is far smaller. */
 const MAX_MOOV_BYTES = 512 * 1024 * 1024;
 
-export class OqmError extends Error {}
+ class OqmError extends Error {}
 
 // --- box tree ---------------------------------------------------------------
 
-export class Box {
+ class Box {
  constructor(type, payload, children = null) {
   this.type = type;
   this.payload = payload;
@@ -107,7 +107,7 @@ function view(data) {
 }
 
 /** Parse the boxes in data[start:end]. Stops at the first malformed header, like the Python parser. */
-export function parseBoxes(data, start = 0, end = data.length) {
+ function parseBoxes(data, start = 0, end = data.length) {
   const dv = view(data);
   const boxes = [];
   let pos = start;
@@ -172,7 +172,7 @@ function shiftChunkOffsets(moov, delta) {
       for (let i = 0; i < count; i++) {
         const next = dv.getUint32(8 + 4 * i) + delta;
         if (next < 0 || next > 0xffffffff) {
-          throw new OqmError("This file is too large for the layout it uses (offsets past 4 GB). Turn on re-encode or export a smaller file.");
+          throw new OqmError("This file is too large for the layout it uses (offsets past 4 GB). Turn on re-encode or  a smaller file.");
         }
         dv.setUint32(8 + 4 * i, next);
       }
@@ -353,7 +353,7 @@ function trailingPad(size) {
 
 // --- reading the file -------------------------------------------------------
 
-export async function readTopLevel(file) {
+ async function readTopLevel(file) {
   const boxes = [];
   let pos = 0;
   while (pos + 8 <= file.size) {
@@ -378,9 +378,9 @@ export async function readTopLevel(file) {
 
 /**
  * Can this file be patched as-is (no remux first)? True for a plain MP4/MOV with one index, one media block, and
- * at most one video and one audio track, which is what most editors export.
+ * at most one video and one audio track, which is what most editors .
  */
-export async function isPatchReady(file) {
+ async function isPatchReady(file) {
   const top = await readTopLevel(file);
   const moov = top.filter((b) => b.type === "moov");
   if (!top.some((b) => b.type === "ftyp") || moov.length !== 1 || top.some((b) => b.type === "moof")) return false;
@@ -394,17 +394,17 @@ export async function isPatchReady(file) {
 
 
 /** Patch an MP4/MOV. Throws OqmError with a message a person can act on. */
-export async function patchVideo(file, opts) {
+ async function patchVideo(file, opts) {
   const on = new Set(opts.enabled);
   const top = await readTopLevel(file);
   if (top.length === 0 || !top.some((box) => box.type === "ftyp")) throw new OqmError("That does not look like an MP4 or MOV file.");
-  if (top.some((box) => box.type === "moof")) throw new OqmError("This is a fragmented MP4. Turn on re-encode, or export a regular MP4.");
+  if (top.some((box) => box.type === "moof")) throw new OqmError("This is a fragmented MP4. Turn on re-encode, or  a regular MP4.");
   const ftypInfo = top.find((box) => box.type === "ftyp");
   const moovInfo = top.find((box) => box.type === "moov");
   const mdats = top.filter((box) => box.type === "mdat");
-  if (!moovInfo) throw new OqmError("The file has no index (moov) box. It may be cut off or still exporting.");
+  if (!moovInfo) throw new OqmError("The file has no index (moov) box. It may be cut off or still ing.");
   if (mdats.length !== 1) throw new OqmError("This file stores its media in more than one block.");
-  if (moovInfo.size > MAX_MOOV_BYTES) throw new OqmError("This file's index is unusually large. Re-export it and try again.");
+  if (moovInfo.size > MAX_MOOV_BYTES) throw new OqmError("This file's index is unusually large. Re- it and try again.");
   const mdat = mdats[0];
 
   const ftyp = new Uint8Array(await file.slice(ftypInfo.start, ftypInfo.start + ftypInfo.size).arrayBuffer());
@@ -452,7 +452,7 @@ export async function patchVideo(file, opts) {
   };
 
   if (on.has("decoy-audio")) {
-    if (!audio) mark("decoy-audio", false, "no audio track; export with audio, even silence");
+    if (!audio) mark("decoy-audio", false, "no audio track;  with audio, even silence");
     else {
       addDecoy(audio, "SoundHandler", "decoy-audio", audio);
       mark("decoy-audio");
