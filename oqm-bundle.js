@@ -1180,6 +1180,7 @@ if (data) {
     at += size;
     }
     }
+return boxes;
 const cloneBox = (box) =>
   new Box(box.type, box.children ? { children: box.children.map(cloneBox) } : { payload: box.payload.slice() });
 
