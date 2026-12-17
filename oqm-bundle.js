@@ -557,7 +557,7 @@ function verify(original, newMoovBytes, delta, decoyIds, facts) {
  */
 
 export const DEFAULT_ENCODE = {
-  reencode: true,
+  reencode: false,
   codec: "avc",
   rate: "quantizer",
   quantizer: 17,
