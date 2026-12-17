@@ -570,3 +570,4 @@ function verify(
   });
   return checks;
 }
+}
