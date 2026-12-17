@@ -1178,7 +1178,6 @@ const containers = new Set(["moov", "trak", "mdia", "minf", "stbl", "edts", "din
       new Box(type, containers.has(type) ? { children: parseBoxes(payload, depth + 1) } : { payload })
     );
     at += size;
-  }
   return boxes;
 }
 
