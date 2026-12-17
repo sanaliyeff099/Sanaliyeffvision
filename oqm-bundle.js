@@ -1167,7 +1167,7 @@ const containers = new Set(["moov", "trak", "mdia", "minf", "stbl", "edts", "din
 /** Unlike the legacy parser, reject every truncated child. This port accepts bounded 32-bit index boxes. */
  let data, depth = 0; requireThat(depth < 16, "movie index nesting too deep");
   const boxes = [];
-if (!data) return;
+if (data) {
   for (let at = 0; at < data.length; ) {
     requireThat(at + 8 <= data.length, "truncated child box");
     const size = read(data, at);
@@ -1178,6 +1178,7 @@ if (!data) return;
       new Box(type, containers.has(type) ? { children: parseBoxes(payload, depth + 1) } : { payload })
     );
     at += size;
+    }
     }
 const cloneBox = (box) =>
   new Box(box.type, box.children ? { children: box.children.map(cloneBox) } : { payload: box.payload.slice() });
