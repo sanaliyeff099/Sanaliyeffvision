@@ -498,7 +498,7 @@ function trailingPad(size) {
   mark("trailing-pad");
   mark("strip-free");
 
-  const parts = [ftyp, newMoov as BlobPart, ...padding.map((box) => file.slice(box.start, box.start + box.size)), mdatHeader as BlobPart, file.slice(oldPayloadOffset, oldPayloadOffset + mdatLength)];
+  const parts = [ftyp, newMoov, ...padding.map((box) => file.slice(box.start, box.start + box.size)), mdatHeader, file.slice(oldPayloadOffset, oldPayloadOffset + mdatLength)];
   if (pad.length) parts.push(pad);
   const blob = new Blob(parts, { type: "video/mp4" });
 
