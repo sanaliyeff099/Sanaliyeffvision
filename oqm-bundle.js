@@ -1180,7 +1180,6 @@ const containers = new Set(["moov", "trak", "mdia", "minf", "stbl", "edts", "din
     at += size;
     }
 const cloneBox = (box) =>
-  return boxes;
   new Box(box.type, box.children ? { children: box.children.map(cloneBox) } : { payload: box.payload.slice() });
 
 const tableCount = (box, stride) => {
