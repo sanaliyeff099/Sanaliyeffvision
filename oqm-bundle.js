@@ -117,7 +117,57 @@ const MP4Patcher = (() => {
     for (let i=0,p=16; i<offsets.length; i++,p+=4) w32(b,p,offsets[i]);
     return b;
   }
+function bringMoovToFront(arrayBuffer, onLog) {
+  const buf = new Uint8Array(arrayBuffer);
+  const len = buf.length;
+  const ftypBox = findBox(buf, 0, len, 'ftyp');
+  if (!ftypBox) return arrayBuffer;
 
+  const moovBox = findBox(buf, ftypBox.end, len, 'moov');
+  const mdatBox = findBox(buf, ftypBox.end, len, 'mdat');
+  if (!moovBox || !mdatBox || moovBox.offset < mdatBox.offset) {
+    return arrayBuffer;
+  }
+
+  const moovCopy = buf.slice(moovBox.offset, moovBox.end);
+  const shiftDelta = moovBox.size;
+  const traks = findAll(moovCopy, 8, moovCopy.length, 'trak');
+  for (const trak of traks) {
+    const mdia = findBox(moovCopy, trak.dataOff, trak.end, 'mdia');
+    if (!mdia) continue;
+    const minf = findBox(moovCopy, mdia.dataOff, mdia.end, 'minf');
+    if (!minf) continue;
+    const stbl = findBox(moovCopy, minf.dataOff, minf.end, 'stbl');
+    if (!stbl) continue;
+    const stco = findBox(moovCopy, stbl.dataOff, stbl.end, 'stco');
+    if (stco) {
+      const offs = parseStco(moovCopy, stco);
+      moovCopy.set(buildStco(offs.map(o => o + shiftDelta)), stco.offset);
+    }
+  }
+
+  const out = new Uint8Array(len);
+  let p = 0;
+  out.set(buf.subarray(ftypBox.offset, ftypBox.end), p); p += ftypBox.size;
+  out.set(moovCopy, p); p += moovCopy.length;
+
+  let cur = ftypBox.end;
+  while (cur + 8 <= len) {
+    const sz = r32(buf, cur);
+    if (sz < 8) break;
+    if (cur !== moovBox.offset) {
+      out.set(buf.subarray(cur, cur + sz), p);
+      p += sz;
+    }
+    cur += sz;
+  }
+  if (cur < len) {
+    out.set(buf.subarray(cur, len), p);
+    p += (len - cur);
+  }
+  if (typeof onLog === 'function') onLog('Moved moov before mdat', 'info');
+  return out.slice(0, p).buffer;
+}
   // ── Helpers ──────────────────────────────────────────────────────────────
 
   /** Read video timescale from mdhd box. Handles version 0 and 1. */
@@ -144,6 +194,7 @@ const MP4Patcher = (() => {
    * @returns {ArrayBuffer}  Patched file bytes
    */
   function patch(arrayBuffer, nullCount, nullDuration, nullSize, onLog) {
+    arrayBuffer = bringMoovToFront(arrayBuffer, onLog);
     const buf = new Uint8Array(arrayBuffer);
     const len = buf.length;
 
@@ -155,13 +206,8 @@ const MP4Patcher = (() => {
 
     // moov must come BEFORE mdat (fast-start layout)
     const moovBox = findBox(buf, ftypBox.end, len, 'moov');
-    const mdatScan = findBox(buf, ftypBox.end, len, 'mdat');
     if (!moovBox) throw new Error('No moov box found');
-    if (mdatScan && mdatScan.offset < moovBox.offset)
-      throw new Error(
-        'moov is AFTER mdat — this is not a fast-start MP4.\n' +
-        'Run Mode 2 → FastStart Copy first, then apply Mode 3.'
-      );
+    
 
     const freeBox  = findBox(buf, moovBox.end, len, 'free');
     const mdatBox  = findBox(buf, moovBox.end, len, 'mdat');
