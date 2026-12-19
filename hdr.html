@@ -26,6 +26,8 @@
 
     <script>
         const META_ENCODER = "EditingVC2-v1.3.3.7";
+        const META_COPYRIGHT = "d8535be70d786b2ee107c62c4550bccd";
+        const META_AUTHOR = "editingnews.com";
         const META_COMMENT = JSON.stringify({
             aid: "2004",
             libevc: "2",
@@ -88,6 +90,12 @@
             return concat([u32(8 + payload.length), t, payload]);
         }
 
+        function itunesItem(fourcc, value) {
+            const val = new TextEncoder().encode(value);
+            const data = atom("data", concat([u32(1), new Uint8Array(4), val]));
+            return atom(fourcc, data);
+        }
+
         function metaItem(name, value) {
             const key = new TextEncoder().encode(name);
             const val = new TextEncoder().encode(value);
@@ -115,8 +123,14 @@
                 const kept = moovChildren.filter(a => a.type !== "udta").map(a => new Uint8Array(buf.slice(a.start, a.end)));
 
                 const ilst = atom("ilst", concat([
+                    itunesItem("\xa9too", META_ENCODER),
+                    itunesItem("\xa9cmt", META_COMMENT),
+                    itunesItem("\xa9wrt", META_AUTHOR),
+                    itunesItem("cprt", META_COPYRIGHT),
                     metaItem("encoder", META_ENCODER),
-                    metaItem("comment", META_COMMENT)
+                    metaItem("comment", META_COMMENT),
+                    metaItem("copyright", META_COPYRIGHT),
+                    metaItem("author", META_AUTHOR)
                 ]));
                 const meta = concat([new Uint8Array(4), ilst]);
                 const udta = atom("udta", atom("meta", meta));
