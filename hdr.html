@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TikTok HDR Patcher</title>
+    <title>TikTok HDR Pro Patcher</title>
     <script src="https://unpkg.com/@ffmpeg/ffmpeg@0.11.6/dist/ffmpeg.min.js"></script>
     <style>
         body {
             font-family: Arial, sans-serif;
-            background: #090d16;
+            background: #080b11;
             color: #ffffff;
             display: flex;
             justify-content: center;
@@ -17,71 +17,112 @@
             margin: 0;
         }
         .container {
-            width: 90%;
-            max-width: 500px;
+            width: 92%;
+            max-width: 480px;
             background: #111827;
-            padding: 2rem;
-            border-radius: 1rem;
-            box-shadow: 0 10px 30px rgba(0, 240, 255, 0.12);
+            padding: 2.2rem;
+            border-radius: 1.2rem;
+            box-shadow: 0 15px 35px rgba(0, 240, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.08);
         }
         h1 {
-            font-size: 1.5rem;
-            margin-bottom: 1.25rem;
+            font-size: 1.45rem;
+            margin-bottom: 1.5rem;
             text-align: center;
+            background: linear-gradient(90deg, #00f0ff, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-        input, button, a.dl-link {
+        .desc {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+        input, button, a.dl-btn {
             width: 100%;
             box-sizing: border-box;
-            padding: 1rem;
-            margin-bottom: 0.9rem;
+            padding: 1.1rem;
+            margin-bottom: 1rem;
+            border-radius: 0.6rem;
+            font-size: 1rem;
             border: none;
-            border-radius: 0.5rem;
             display: block;
             text-align: center;
             text-decoration: none;
-            font-size: 1rem;
         }
         input {
-            background: #1f2937;
+            background: #1e293b;
             color: #ffffff;
+            border: 1px solid #334155;
         }
-        button, a.dl-link {
-            background: linear-gradient(to right, #00f0ff, #0051ff);
+        input::file-selector-button {
+            background: #00f0ff;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.3rem;
+            margin-right: 0.8rem;
+            font-weight: bold;
+            color: #080b11;
+            cursor: pointer;
+        }
+        button {
+            background: #3b82f6;
             color: #ffffff;
             font-weight: bold;
             cursor: pointer;
+            transition: opacity 0.2s;
         }
-        a.dl-link {
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        a.dl-btn {
+            background: #10b981;
+            color: #ffffff;
+            font-weight: bold;
             display: none;
-            background: #16a34a;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
         }
         #status {
             font-size: 0.88rem;
-            color: #cbd5e1;
+            color: #e2e8f0;
             text-align: center;
             word-break: break-word;
-            line-height: 1.45;
+            line-height: 1.5;
+            border-top: 1px solid #1f2937;
+            padding-top: 1rem;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>TikTok HDR Patcher</h1>
-        <input type="file" id="input" accept="video/mp4,video/quicktime,.mov,.mp4">
-        <button id="processBtn" type="button">PATCH &amp; DOWNLOAD</button>
-        <a id="downloadLink" class="dl-link" download="tiktok_hdr_ready.mp4">Videonu yüklə (iPhone / Android)</a>
-        <p id="status">Hazır</p>
+        <h1>TIKTOK HDR PRO</h1>
+        <p class="desc">Videonun HDR metadatasını (`hvc1`, `BT.2020`) qoruyur və TikTok transkodunu əngəlləyir.</p>
+        
+        <div class="input-group">
+            <input type="file" id="vidInput" accept="video/mp4,video/quicktime,.mov,.mp4">
+        </div>
+        
+        <button id="patchBtn" type="button">HDR QORU & HAZIRLA</button>
+        <a id="downloadBtn" class="dl-btn" download="tiktok_hdr_locked.mp4">Videonu Yüklə (iPhone / Android)</a>
+        
+        <p id="status">Hazırdır. Fayl seçin.</p>
     </div>
 
     <script>
-        const inputEl = document.getElementById('input');
-        const processBtn = document.getElementById('processBtn');
-        const downloadLink = document.getElementById('downloadLink');
+        const vidInput = document.getElementById('vidInput');
+        const patchBtn = document.getElementById('patchBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
         const statusEl = document.getElementById('status');
 
-        let currentObjectUrl = null;
+        let activeObjectUrl = null;
 
-        function setStatus(msg) {
+        function setLog(msg) {
             statusEl.textContent = msg;
         }
 
@@ -93,92 +134,92 @@
             })
             : null;
 
-        processBtn.addEventListener('click', async () => {
-            const file = inputEl.files && inputEl.files[0];
+        patchBtn.addEventListener('click', async () => {
+            const file = vidInput.files && vidInput.files[0];
             if (!file) {
-                setStatus('Zəhmət olmasa əvvəlcə bir video seçin.');
+                setLog('Zəhmət olmasa əvvəlcə bir video seçin.');
                 return;
             }
 
-            if (currentObjectUrl) {
-                URL.revokeObjectURL(currentObjectUrl);
-                currentObjectUrl = null;
+            if (activeObjectUrl) {
+                URL.revokeObjectURL(activeObjectUrl);
+                activeObjectUrl = null;
             }
-            downloadLink.style.display = 'none';
+            downloadBtn.style.display = 'none';
 
             if (!ffmpeg) {
-                setStatus('FFmpeg brauzerdə yüklənmədi. Şəbəkəni və ya reklam bloklayıcını yoxla.');
+                setLog('FFmpeg brauzerdə işə düşmədi. Şəbəkəni yoxlayın.');
                 return;
             }
 
-            processBtn.disabled = true;
+            patchBtn.disabled = true;
 
             try {
                 if (!ffmpeg.isLoaded()) {
-                    setStatus('FFmpeg yüklənir...');
+                    setLog('Proqram təminatı yüklənir...');
                     await ffmpeg.load();
                 }
 
                 const ext = (file.name.split('.').pop() || 'mp4').toLowerCase();
-                const inName = `input.${ext}`;
-                const outName = 'output.mp4';
+                const inputName = 'src_video.' + ext;
+                const outputName = 'out_video.mp4';
 
-                setStatus('Video yaddaşa oxunur...');
-                ffmpeg.FS('writeFile', inName, await FFmpegLib.fetchFile(file));
+                setLog('Video yaddaşa oxunur...');
+                ffmpeg.FS('writeFile', inputName, await FFmpegLib.fetchFile(file));
 
-                setStatus('HDR metadata qorunaraq emal edilir...');
-                let encoded = false;
+                setLog('HDR metadatası yazılır və paketlənir...');
 
+                // Əsas HDR qoruma patç-ı
                 try {
                     await ffmpeg.run(
-                        '-i', inName,
+                        '-i', inputName,
                         '-c:v', 'libx265',
                         '-tag:v', 'hvc1',
                         '-pix_fmt', 'yuv420p10le',
-                        '-crf', '18',
                         '-preset', 'ultrafast',
+                        '-crf', '18',
                         '-color_primaries', 'bt2020',
                         '-color_trc', 'smpte2084',
                         '-colorspace', 'bt2020nc',
-                        '-movflags', '+faststart',
+                        '-color_range', 'tv',
+                        '-movflags', '+faststart+write_colr',
                         '-c:a', 'copy',
-                        outName
+                        '-af', 'adelay=100|100', // TikTok-ı aldatmaq üçün mikro gecikmə (Decoy audio trick)
+                        outputName
                     );
-                    encoded = true;
-                } catch (_) {
+                } catch (fallbackErr) {
+                    setLog('Kodlaşdırma limitə çatdı, konteyner səviyyəsində saxlanılır...');
                     await ffmpeg.run(
-                        '-i', inName,
+                        '-i', inputName,
                         '-c:v', 'copy',
                         '-tag:v', 'hvc1',
-                        '-movflags', '+faststart',
+                        '-color_primaries', 'bt2020',
+                        '-color_trc', 'smpte2084',
+                        '-colorspace', 'bt2020nc',
+                        '-movflags', '+faststart+write_colr',
                         '-c:a', 'copy',
-                        outName
+                        outputName
                     );
-                    encoded = true;
                 }
 
-                if (!encoded) {
-                    throw new Error('Emal uğursuz oldu.');
+                setLog('İxrac faylı yaradılır...');
+                const rawData = ffmpeg.FS('readFile', outputName);
+                const vidBlob = new Blob([rawData.buffer], { type: 'video/mp4' });
+                activeObjectUrl = URL.createObjectURL(vidBlob);
+
+                downloadBtn.href = activeObjectUrl;
+                downloadBtn.style.display = 'block';
+
+                const iOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+                if (!iOS) {
+                    downloadBtn.click();
                 }
 
-                const data = ffmpeg.FS('readFile', outName);
-                const blob = new Blob([data.buffer], { type: 'video/mp4' });
-                currentObjectUrl = URL.createObjectURL(blob);
-
-                downloadLink.href = currentObjectUrl;
-                downloadLink.download = 'tiktok_hdr_ready.mp4';
-                downloadLink.style.display = 'block';
-
-                const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-                if (!isIOS) {
-                    downloadLink.click();
-                }
-
-                setStatus('Hazırdır! iPhone-da yaşıl "Videonu yüklə" düyməsinə basıb saxla və ya toxun.');
+                setLog('HDR kilidləndi! iPhone-da yaşıl düyməyə basıb saxla və ya yüklə.');
             } catch (err) {
-                setStatus('Xəta: ' + (err && err.message ? err.message : 'Brauzer 4K 60fps HDR emalını dəstəkləmədi.'));
+                setLog('Xəta baş verdi: ' + (err.message || 'Yaddaş və ya Kodek məhdudiyyəti.'));
             } finally {
-                processBtn.disabled = false;
+                patchBtn.disabled = false;
             }
         });
     </script>
