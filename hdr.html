@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok HDR Patcher</title>
+    <script src="https://telegram/js/dist/umd/js/dist/umd/ffmpeg.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #090d16;
+            color: white;
+            display: flex;
+            justify-content:center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            width: 90%;
+            max-width: 500px;
+            background: #111827;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0, 240, 255, 0.1);
+        }
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        input, button {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: none;
+            border-radius: 0.5rem;
+        }
+        button {
+            background: linear-gradient(to right, #00f0ff, #0051ff);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        #status {
+            font-size: 0.85rem;
+            color: #9ca3af;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>TikTok HDR Patcher</h1>
+        <input type="file" id="input" accept="video/mp4,video/quicktime">
+        <button id="processBtn">PATCH & DOWNLOAD</button>
+        <p id="status">Hazır</p>
+    </div>
+
+    <script>
+        const { createFFmpeg, fetchFile } = FFmpeg;
+        const ffmpeg = createFFmpeg({ log: true });
+
+        document.getElementById('processBtn').addEventListener('click', async () => {
+            const input = document.getElementById('input');
+            const file = input.files[0];
+            const status = document.getElementById('status');
+
+            if (!file) {
+                status.innerText = "Zəhmət olmasa bir video seçin.";
+                return;
+            }
+
+            status.innerText = "Yüklənir...";
+            if (!ffmpeg.isLoaded()) {
+                await ffmpeg.load();
+            }
+
+            ffmpeg.FS('writeFile', 'input.mp4', await fetchFile(file));
+            status.innerText = "Emal edilir... (Zəhmət olmasa gözləyin)";
+
+            try {
+                await ffmpeg.run(
+                    '-i', 'input.mp4',
+                    '-c:v', 'libx264',
+                    '-preset', 'fast',
+                    '-crf', '18',
+                    '-pix_fmt', 'yuv420p10le',
+                    '-colorspace', 'bt2020nc',
+                    '-color_primaries', 'bt2020',
+                    '-color_trc', 'smpte2084',
+                    '-c:a', 'copy',
+                    'output.mp4'
+                );
+
+                const data = ffmpeg.FS('readFile', 'output.mp4');
+                const blob = new Blob([data.buffer], { type: 'video/mp4' });
+                const url = URL.createObjectURL(blob);
+
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'tiktok_hdr_ready.mp4';
+                a.click();
+
+                status.innerText = "Uğurla tamamlandı! Yükləndi.";
+            } catch (err) {
+                status.innerText = "Xəta baş verdi: " + err.message;
+            }
+        });
+    </script>
+</body>
+</html>
